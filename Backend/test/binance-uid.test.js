@@ -54,6 +54,14 @@ describe("manual Binance payment (pay to UID)", () => {
     assert.equal(config.body.data.binanceUid.name, "Test_Shop");
   });
 
+  test("admin can set an agent's USDT price", async () => {
+    const agent = await models.Agent.findOne({ slug: "no-usdt" }).lean();
+    const res = await owner.agent.patch(`/api/admin/agents/${agent._id}`).set("origin", ADMIN).send({ priceUsdt: 990 });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal((await models.Agent.findById(agent._id).lean()).priceUsdt, 990);
+    await models.Agent.updateOne({ _id: agent._id }, { priceUsdt: 0 });
+  });
+
   test("needs a signed-in customer, a USDT price and a valid order ID", async () => {
     const anon = await request(ctx.app).post("/api/payments/binance-uid/orders").set("origin", FRONTEND).send({ agentSlug: "usdt-bot", binanceOrderId: "BN12345678" });
     assert.equal(anon.status, 401);

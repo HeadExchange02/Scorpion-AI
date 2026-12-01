@@ -174,8 +174,10 @@ export async function SectionRenderer({ section, settings }) {
       if (faqs.length === 0) return null;
       return (
         <Section id="faq">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHeading eyebrow={t(section.eyebrow)} title={t(section.heading)} body={t(section.body) || "Still unsure? Write to us — we reply within one business day."} />
+          <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="lg:sticky lg:top-28">
+              <SectionHeading eyebrow={t(section.eyebrow)} title={t(section.heading)} body={t(section.body) || "Still unsure? Write to us — we reply within one business day."} />
+            </div>
             <FaqAccordion items={faqs} />
           </div>
         </Section>

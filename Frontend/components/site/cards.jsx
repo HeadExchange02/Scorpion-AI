@@ -111,13 +111,9 @@ export function PortfolioCard({ item }) {
     <article className="card card-hover group flex h-full flex-col overflow-hidden">
       <Link href={`/portfolio/${item.slug}`} className="block">
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a1020]">
-          {item.imageUrl ? (
-            <img src={item.imageUrl} alt={t(item.title)} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-[1.03]" />
-          ) : (
-            <div className="flex h-full items-center justify-center text-[#64748b]">
-              <Sparkles size={22} aria-hidden />
-            </div>
-          )}
+          {/* The branded panel sits underneath, so a missing or slow image never leaves an empty box. */}
+          <PortfolioPlaceholder item={item} />
+          {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-[1.03]" /> : null}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#05070f] via-transparent to-transparent" />
         </div>
       </Link>
@@ -153,6 +149,22 @@ export function FaqAccordion({ items }) {
           <p className="mt-3 max-w-3xl text-[0.88rem] leading-relaxed text-[#94a3b8]">{t(faq.answer)}</p>
         </details>
       ))}
+    </div>
+  );
+}
+
+/** Shown when a portfolio item has no image yet: a branded panel instead of an empty box. */
+function PortfolioPlaceholder({ item }) {
+  const Icon = item.kind === "client" ? Target : item.kind === "internal" ? Database : Workflow;
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(124,92,255,0.28),transparent_60%),radial-gradient(circle_at_85%_90%,rgba(64,92,255,0.18),transparent_55%)]">
+      <div aria-hidden className="circuit-grid absolute inset-0 opacity-80" />
+      <div className="relative flex h-full flex-col items-center justify-center gap-3">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(164,140,255,0.35)] bg-[rgba(124,92,255,0.16)] text-[#c9bcff] shadow-[0_10px_30px_-12px_rgba(124,92,255,0.8)] transition-transform duration-500 group-hover:scale-110">
+          <Icon size={22} aria-hidden />
+        </span>
+        <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#8b9ab1]">{initials(t(item.title)) || "SA"}</span>
+      </div>
     </div>
   );
 }

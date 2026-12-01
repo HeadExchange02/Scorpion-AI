@@ -9,7 +9,7 @@
    },
    "announcementEnabled": true,
    "announcement": {
-    "en": "Phase 1 is live. New agent builds are open for scoping calls.",
+    "en": "Scorpion Core is live. Buy it with bKash or Binance, or book a scoping call for a custom agent.",
     "bn": "ফেজ ১ চালু হয়েছে। নতুন এজেন্ট প্রকল্পের স্কোপিং কল নেওয়া হচ্ছে।"
    },
    "contactEmail": "hello@scorpion.ai",
@@ -66,7 +66,7 @@
     "bn": "স্করপিয়ন এআই একটি এআই অটোমেশন স্টুডিও। আপনার ব্যবসা যেভাবে বিক্রি, সাপোর্ট ও পরিচালনা করে তার সঙ্গে মিলিয়ে আমরা এজেন্ট ও ওয়ার্কফ্লো বানাই, আর চালু রাখি ও উন্নত করি।"
    },
    "body": {
-    "en": "We start with the bottleneck, not the technology. A scoping call maps your current workflow, the tools you already pay for and the one outcome worth automating first.\n\nThen we build in small, verifiable steps: an agent or workflow in staging, a review with your team, a measured pilot, and a documented handover. You keep ownership of the accounts, data and prompts.\n\nWe do not publish client names, testimonials or performance numbers unless the client has approved the exact wording. Work on this site is labelled client, internal or demo so you always know what you are looking at.\n\nPhase 1 is this site and its administration. A client portal with per-agent access is planned for Phase 2 and is not being sold as available today.",
+    "en": "We start with the bottleneck, not the technology. A scoping call maps your current workflow, the tools you already pay for and the one outcome worth automating first.\n\nThen we build in small, verifiable steps: an agent or workflow in staging, a review with your team, a measured pilot, and a documented handover. You keep ownership of the accounts, data and prompts.\n\nWe do not publish client names, testimonials or performance numbers unless the client has approved the exact wording. Work on this site is labelled client, internal or demo so you always know what you are looking at.\n\nCustomers sign in to a private portal where they run only the agents they have bought. Access is checked on our server on every run.",
     "bn": "আমরা টেকনোলজি নয়, আগে বোতলনেক খুঁজি। এক স্কোপিং কলে বর্তমান ওয়ার্কফ্লো, ব্যবহৃত টুল ও প্রথমে অটোমেট করার মতো একটি ফলাফল চিহ্নিত করি।\n\nএরপর ছোট ধাপে যাচাইযোগ্য নির্মাণ: স্টেজিংয়ে এজেন্ট বা ওয়ার্কফ্লো, আপনার টিমের রিভিউ, পরিমাপযোগ্য পাইলট এবং ডকুমেন্টেড হ্যান্ডওভার। অ্যাকাউন্ট, ডেটা ও প্রম্পটের মালিকানা আপনারই থাকে।\n\nক্লায়েন্টের নাম, প্রশংসাপত্র বা পারফরম্যান্স সংখ্যা অনুমোদন ছাড়া আমরা প্রকাশ করি না। এই সাইটের কাজ ক্লায়েন্ট, ইন্টারনাল বা ডেমো হিসেবে চিহ্নিত।\n\nফেজ ১ হলো এই সাইট ও এর অ্যাডমিন। ক্লায়েন্ট পোর্টাল ও প্রতি-এজেন্ট অ্যাক্সেস ফেজ ২-এর পরিকল্পনা—আজকের জন্য বিক্রয়যোগ্য নয়।"
    },
    "status": "published"
@@ -260,7 +260,7 @@
      "href": "/agents"
     },
     "note": {
-     "en": "Phase 1 · portfolio + private admin. No public AI tooling is sold on this site yet.",
+     "en": "Only agents marked Available can be bought today. Everything else is in development.",
      "bn": "ফেজ ১ · পোর্টফোলিও + প্রাইভেট অ্যাডমিন। এই সাইটে এখনো কোনো পাবলিক এআই টুল বিক্রি হয় না।"
     }
    }
@@ -755,7 +755,7 @@
     "bn": "দ্রুত, অ্যাক্সেসিবল, সম্পাদনাযোগ্য সাইট—যা পরে প্রোডাক্ট সারফেসে বাড়ানো যায়।"
    },
    "description": {
-    "en": "Designed mobile-first, with a private admin for your team, structured data, honest performance budgets and a content model built to extend into Phase 2.",
+    "en": "Designed mobile-first, with a private admin for your team, structured data, honest performance budgets and a content model built to grow with your business.",
     "bn": "মোবাইল-ফার্স্ট ডিজাইন, টিমের জন্য প্রাইভেট অ্যাডমিন, স্ট্রাকচার্ড ডেটা, বাস্তব পারফরম্যান্স বাজেট এবং ফেজ ২-এ বাড়ানোর উপযোগী কনটেন্ট মডেল।"
    },
    "icon": "monitor-smartphone",
@@ -1264,7 +1264,7 @@
    "imageUrl": "https://images.pexels.com/photos/8108728/pexels-photo-8108728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
    "year": "2026",
    "details": {
-    "en": "Phase 1 internal build. Next.js App Router, PostgreSQL, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property.",
+    "en": "Internal build. Next.js App Router, Express, MongoDB, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property.",
     "bn": "ফেজ ১ ইন্টারনাল নির্মাণ। নেক্সট.জেএস অ্যাপ রাউটার, পোস্টগ্রেসকিউএল, রোল-ভিত্তিক অ্যাডমিন, ড্রাফট/পাবলিশ ওয়ার্কফ্লো, সিএসভি এক্সপোর্টসহ লিড ইনবক্স, সেকশন অর্ডারিং ও অডিট লগ। নিজস্ব সম্পত্তি হওয়ায় কোনো ক্লায়েন্ট মেট্রিক দাবি করা হয়নি।"
    },
    "position": 0,
@@ -1300,7 +1300,7 @@
     "bn": "এনটাইটেলমেন্ট-রেডি এজেন্ট ডেটা মডেল"
    },
    "summary": {
-    "en": "Agents are modelled as first-class records with stable IDs, slugs and price references so Phase 2 access control can be added without a rebuild.",
+    "en": "Agents are modelled as first-class records with stable IDs, slugs and price references so per-customer access control works without a rebuild.",
     "bn": "এজেন্ট স্থায়ী আইডি, স্লাগ ও প্রাইস রেফারেন্সসহ আলাদা রেকর্ড—ফেজ ২-এ পুনর্নির্মাণ ছাড়াই অ্যাক্সেস নিয়ন্ত্রণ যোগ করা যাবে।"
    },
    "kind": "internal",
@@ -1308,7 +1308,7 @@
    "imageUrl": "https://images.pexels.com/photos/8108715/pexels-photo-8108715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
    "year": "2026",
    "details": {
-    "en": "Architecture note, not a product demo. The agent table carries availability, status, price-from and currency, and leads store a future customer reference by ID. No client portal or purchase flow is built or advertised in Phase 1.",
+    "en": "Architecture note, not a product demo. Each agent carries availability, status and price, and every customer has an access record that admin can lock, unlock or expire at any time. The server checks it on every run.",
     "bn": "এটি স্থাপত্য নোট, প্রোডাক্ট ডেমো নয়। এজেন্ট টেবিলে উপলব্ধতা, স্ট্যাটাস, প্রারম্ভিক মূল্য ও কারেন্সি আছে এবং লিডে ভবিষ্যৎ কাস্টমার রেফারেন্স আইডি হিসেবে সংরক্ষিত। ফেজ ১-এ কোনো ক্লায়েন্ট পোর্টাল বা ক্রয় প্রবাহ নির্মিত বা বিজ্ঞাপিত নয়।"
    },
    "position": 2,

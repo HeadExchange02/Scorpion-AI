@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Bot, CalendarClock, Lock } from "lucide-react";
-import { Badge, ButtonLink } from "@/components/ui";
+import { Badge, ButtonLink, EmptyState } from "@/components/ui";
 import { BuyButton } from "@/components/portal/BuyButton";
 import { Notice } from "@/components/portal/Notice";
 import { STATE } from "@/components/portal/states";
@@ -34,12 +34,7 @@ export default async function MyAgentsPage() {
       {status !== 200 ? <Notice tone="error" className="mt-6">Your agents could not be loaded right now. Please refresh in a minute.</Notice> : null}
 
       {status === 200 && items.length === 0 ? (
-        <div className="card mt-8 flex flex-col items-start gap-3 p-6">
-          <Bot size={22} className="text-[#a48cff]" aria-hidden />
-          <h2 className="text-lg font-semibold text-white">No agents yet</h2>
-          <p className="text-[0.9rem] text-[#9aa8bd]">When you buy an agent it appears here, ready to run.</p>
-          <ButtonLink href="/agents">See available agents</ButtonLink>
-        </div>
+        <EmptyState className="mt-8" icon={Bot} title="No agents yet" body="When you buy an agent it appears here, ready to run. Paid with Binance? It shows up as soon as we confirm the payment." action={<ButtonLink href="/agents">See available agents</ButtonLink>} />
       ) : null}
 
       <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -47,7 +42,9 @@ export default async function MyAgentsPage() {
           const state = STATE[item.state] ?? { label: item.state, tone: "muted" };
           const left = daysLeft(item.expiresAt);
           const canRun = item.state === "active" && item.agent.runnable;
-          const canRenew = payments.bkash && (item.state === "expired" || (item.state === "active" && left !== null && left <= 7));
+          const renewDue = item.state === "expired" || (item.state === "active" && left !== null && left <= 7);
+          const canRenew = payments.bkash && renewDue;
+          const canRenewBinance = payments.binanceUid?.enabled && renewDue;
           return (
             <li key={item.id} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-3">
@@ -89,6 +86,11 @@ export default async function MyAgentsPage() {
                   </Link>
                 ) : null}
                 {canRenew ? <BuyButton slug={item.agent.slug} label="Renew with bKash" variant={canRun ? "secondary" : "primary"} /> : null}
+                {canRenewBinance ? (
+                  <ButtonLink href={`/agents/${item.agent.slug}`} variant="secondary">
+                    Renew with Binance
+                  </ButtonLink>
+                ) : null}
               </div>
             </li>
           );

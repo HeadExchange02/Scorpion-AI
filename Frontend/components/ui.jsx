@@ -170,3 +170,24 @@ export function Logo({ compact = false }) {
     </span>
   );
 }
+
+/** One look for "nothing here yet" across the site and portal. */
+export function EmptyState({ icon: Icon, title, body, action, className }) {
+  return (
+    <div className={cx("card flex flex-col items-start gap-3 p-6 sm:p-7", className)}>
+      {Icon ? (
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(164,140,255,0.3)] bg-[rgba(124,92,255,0.12)] text-[#c2b4ff]">
+          <Icon size={18} aria-hidden />
+        </span>
+      ) : null}
+      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      {body ? <p className="max-w-lg text-[0.9rem] leading-relaxed text-[#9aa8bd]">{body}</p> : null}
+      {action ? <div className="pt-1">{action}</div> : null}
+    </div>
+  );
+}
+
+/** Loading placeholder blocks (shimmer is disabled for reduced motion). */
+export function SkeletonBlock({ className }) {
+  return <div aria-hidden className={cx("skeleton rounded-xl", className)} />;
+}
