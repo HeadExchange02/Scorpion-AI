@@ -21,7 +21,13 @@ export function teamRoutes({ adminAuth, staff }) {
   router.post("/me/password", staff(), validate(changePasswordSchema), async (req, res) => {
     const { currentPassword, newPassword } = req.valid.body;
     if (currentPassword === newPassword) throw badRequest("Choose a new password, not the current one.");
-    const { headers } = await adminAuth.api.changePassword({ body: { currentPassword, newPassword, revokeOtherSessions: true }, headers: fromNodeHeaders(req.headers), returnHeaders: true });
+    const { headers } = await adminAuth.api
+      .changePassword({ body: { currentPassword, newPassword, revokeOtherSessions: true }, headers: fromNodeHeaders(req.headers), returnHeaders: true })
+      .catch((err) => {
+        // Better Auth throws its own APIError for a wrong current password; without this it surfaced as a 500.
+        if (err?.body?.code === "INVALID_PASSWORD") throw badRequest("Your current password is incorrect.", { fields: { currentPassword: "Your current password is incorrect." } });
+        throw err;
+      });
     // Better Auth issues a fresh session cookie when other sessions are revoked; pass it on.
     const cookies = headers.getSetCookie?.() ?? [];
     if (cookies.length) res.append("set-cookie", cookies);

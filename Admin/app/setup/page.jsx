@@ -116,7 +116,7 @@ function EnableMfa({ onDone }) {
     setPending(true);
     setError("");
     try {
-      const result = await api("/api/admin-auth/two-factor/enable", { method: "POST", body: { password } });
+      const result = await api("/api/admin-auth/two-factor/enable", { method: "POST", body: { password }, redirectOn401: false });
       const qr = await QRCode.toDataURL(result.totpURI, { margin: 1, width: 220 });
       setSetup({ ...result, qr, secret: new URL(result.totpURI).searchParams.get("secret") });
       setPassword("");
@@ -132,7 +132,7 @@ function EnableMfa({ onDone }) {
     setPending(true);
     setError("");
     try {
-      await api("/api/admin-auth/two-factor/verify-totp", { method: "POST", body: { code: code.trim() } });
+      await api("/api/admin-auth/two-factor/verify-totp", { method: "POST", body: { code: code.trim() }, redirectOn401: false });
       onDone();
     } catch (err) {
       setError(err.status === 401 ? "That code is not valid. Check the time on your phone and try again." : err.message);

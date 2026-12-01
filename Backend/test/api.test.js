@@ -99,6 +99,9 @@ describe("admin auth: separate session, mandatory MFA", () => {
     const admin2 = await staffSignIn(ctx.app, { email: "admin2@example.com", password: temp });
     const blocked = await admin2.agent.get("/api/admin/stats");
     assert.equal(blocked.body.error.code, "PASSWORD_CHANGE_REQUIRED");
+    const wrong = await admin2.agent.post("/api/admin/me/password").set("origin", ADMIN).send({ currentPassword: "not-the-temp-password-1", newPassword: "Admin2-New-Password-99" });
+    assert.equal(wrong.status, 400, "a wrong current password is a 400, not a 500");
+    assert.equal(wrong.body.error.message, "Your current password is incorrect.");
     const changed = await admin2.agent.post("/api/admin/me/password").set("origin", ADMIN).send({ currentPassword: temp, newPassword: "Admin2-New-Password-99" });
     assert.equal(changed.status, 200, JSON.stringify(changed.body));
     assert.equal((await admin2.agent.get("/api/admin/stats")).status, 200);
