@@ -51,6 +51,15 @@ export async function setup() {
   const { createAdminAuth, createCustomerAuth } = await import("../src/auth/index.js");
   const { createApp } = await import("../src/app.js");
   const db = await connectDatabase();
+  // Run every test under the production $jsonSchema validators from docs/database.
+  const { buildSpec } = await import("../scripts/export-schema.js");
+  const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((item) => item.name));
+  for (const c of buildSpec().collections) {
+    const options = { validator: c.validator, validationLevel: "moderate", validationAction: "error" };
+    if (existing.has(c.name)) await db.command({ collMod: c.name, ...options });
+    else await db.createCollection(c.name, options).catch((error) => (error.codeName === "NamespaceExists" ? db.command({ collMod: c.name, ...options }) : Promise.reject(error)));
+    for (const index of c.indexes) await db.collection(c.name).createIndex(index.key, index.options);
+  }
   const customerAuth = createCustomerAuth(db);
   const adminAuth = createAdminAuth(db);
   const app = createApp({ customerAuth, adminAuth });

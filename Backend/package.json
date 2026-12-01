@@ -10,7 +10,8 @@
     "migrate": "node --env-file-if-exists=.env scripts/migrate.js up",
     "migrate:status": "node --env-file-if-exists=.env scripts/migrate.js status",
     "migrate:down": "node --env-file-if-exists=.env scripts/migrate.js down",
-    "migrate:create": "node scripts/migrate.js create"
+    "migrate:create": "node scripts/migrate.js create",
+    "schema:export": "node scripts/export-schema.js"
   },
   "type": "module",
   "dependencies": {

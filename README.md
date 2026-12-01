@@ -29,6 +29,12 @@ npm test          # 28 tests on an in-memory MongoDB
 
 `MONGODB_DB=scorpion_ai` on the Atlas cluster.
 
+### Database schema
+
+Full schema (every collection, field, validator and index): [`docs/database/SCHEMA.md`](docs/database/SCHEMA.md).
+To create it directly in Atlas: `mongosh "<Atlas URI>" --file docs/database/create-schema.mongosh.js` (safe to re-run),
+or just run `npm run migrate`, which applies the same validators and indexes. After changing a model: `npm --prefix Backend run schema:export`.
+
 ### Database migrations
 
 Schema changes are versioned files in `Backend/migrations/` (each exports `up` and `down`), recorded in the `_migrations` collection.

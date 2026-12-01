@@ -1,0 +1,4159 @@
+{
+  "database": "scorpion_ai",
+  "generatedAt": "2026-12-01",
+  "collections": [
+    {
+      "name": "_migrations",
+      "owner": "system",
+      "note": "Applied migrations (npm run migrate)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "name",
+            "appliedAt"
+          ],
+          "properties": {
+            "name": {
+              "bsonType": "string"
+            },
+            "appliedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "name": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "account",
+      "owner": "better-auth",
+      "note": "Customer credentials (hashed password)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "accountId",
+            "providerId",
+            "userId"
+          ],
+          "properties": {
+            "accountId": {
+              "bsonType": "string"
+            },
+            "providerId": {
+              "bsonType": "string"
+            },
+            "userId": {
+              "bsonType": "objectId"
+            },
+            "password": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "accessToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "idToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "accessTokenExpiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "refreshTokenExpiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "scope": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "agentruns",
+      "model": "AgentRun",
+      "owner": "app",
+      "note": "Every agent run (who, which agent, status, duration, output)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "userId",
+            "agentId",
+            "agentSlug"
+          ],
+          "properties": {
+            "userId": {
+              "bsonType": "string"
+            },
+            "agentId": {
+              "bsonType": "objectId"
+            },
+            "agentSlug": {
+              "bsonType": "string"
+            },
+            "source": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "web",
+                "mcp",
+                "api",
+                "admin_test",
+                null
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "denied",
+                null
+              ]
+            },
+            "input": {},
+            "output": {},
+            "error": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "httpStatus": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "durationMs": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "finishedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "agentId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "userId": 1,
+            "createdAt": -1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "agentId": 1,
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "agents",
+      "model": "Agent",
+      "owner": "app",
+      "note": "Agents = finished n8n workflows offered on the site",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug",
+            "name"
+          ],
+          "properties": {
+            "slug": {
+              "bsonType": "string"
+            },
+            "name": {
+              "bsonType": "string"
+            },
+            "tagline": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "description": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "capabilities": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": "array"
+                },
+                "bn": {
+                  "bsonType": "array"
+                }
+              }
+            },
+            "useCases": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": "array"
+                },
+                "bn": {
+                  "bsonType": "array"
+                }
+              }
+            },
+            "category": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "icon": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "imageUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "price": {
+              "bsonType": "object",
+              "properties": {
+                "amount": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 3
+                }
+              }
+            },
+            "billing": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "one_time",
+                "month",
+                "year",
+                "custom",
+                null
+              ]
+            },
+            "availability": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "available",
+                "coming_soon",
+                "retired",
+                null
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "runMode": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "sync",
+                "async",
+                null
+              ]
+            },
+            "n8n": {
+              "bsonType": "object",
+              "properties": {
+                "webhookPath": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "method": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "POST",
+                    "GET",
+                    null
+                  ]
+                },
+                "timeoutMs": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal",
+                    "null"
+                  ],
+                  "minimum": 1000,
+                  "maximum": 300000
+                }
+              }
+            },
+            "inputSchema": {},
+            "seo": {
+              "bsonType": "object",
+              "properties": {
+                "title": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "availability": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "apikeys",
+      "model": "ApiKey",
+      "owner": "app",
+      "note": "Hashed API keys (for the future MCP server / integrations)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "ownerType",
+            "ownerId",
+            "name",
+            "prefix",
+            "keyHash"
+          ],
+          "properties": {
+            "ownerType": {
+              "bsonType": "string",
+              "enum": [
+                "customer",
+                "staff"
+              ]
+            },
+            "ownerId": {
+              "bsonType": "string"
+            },
+            "name": {
+              "bsonType": "string",
+              "maxLength": 80
+            },
+            "prefix": {
+              "bsonType": "string"
+            },
+            "keyHash": {
+              "bsonType": "string"
+            },
+            "scopes": {
+              "bsonType": "array"
+            },
+            "lastUsedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "expiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "revokedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "ownerId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "keyHash": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "auditlogs",
+      "model": "AuditLog",
+      "owner": "app",
+      "note": "Who did what in admin / sensitive actions",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "action",
+            "entity"
+          ],
+          "properties": {
+            "actorType": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "staff",
+                "customer",
+                "system",
+                "public",
+                null
+              ]
+            },
+            "actorId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "actorEmail": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "action": {
+              "bsonType": "string"
+            },
+            "entity": {
+              "bsonType": "string"
+            },
+            "entityId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "summary": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "maxLength": 400
+            },
+            "ipHash": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "actorId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "action": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "casestudies",
+      "model": "CaseStudy",
+      "owner": "app",
+      "note": "Case studies",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "title": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "clientName": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "challenge": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "solution": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "results": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": "array"
+                },
+                "bn": {
+                  "bsonType": "array"
+                }
+              }
+            },
+            "imageUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "consents",
+      "model": "Consent",
+      "owner": "app",
+      "note": "Privacy consent records",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "leadId": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "userId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "bsonType": "string"
+            },
+            "granted": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "policyVersion": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": []
+    },
+    {
+      "name": "contentversions",
+      "model": "ContentVersion",
+      "owner": "app",
+      "note": "Page snapshots for restore",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "entity",
+            "entityId",
+            "snapshot"
+          ],
+          "properties": {
+            "entity": {
+              "bsonType": "string"
+            },
+            "entityId": {
+              "bsonType": "objectId"
+            },
+            "label": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "snapshot": {},
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "entityId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "entitlementevents",
+      "model": "EntitlementEvent",
+      "owner": "app",
+      "note": "History of every grant / lock / unlock / expiry change",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "entitlementId",
+            "userId",
+            "agentId",
+            "action"
+          ],
+          "properties": {
+            "entitlementId": {
+              "bsonType": "objectId"
+            },
+            "userId": {
+              "bsonType": "string"
+            },
+            "agentId": {
+              "bsonType": "objectId"
+            },
+            "action": {
+              "bsonType": "string",
+              "enum": [
+                "grant",
+                "lock",
+                "unlock",
+                "set_expiry",
+                "revoke",
+                "expire"
+              ]
+            },
+            "before": {},
+            "after": {},
+            "reason": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "actorId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "actorEmail": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "entitlementId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "entitlements",
+      "model": "Entitlement",
+      "owner": "app",
+      "note": "Which customer can use which agent (status, start, expiry)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "userId",
+            "agentId"
+          ],
+          "properties": {
+            "userId": {
+              "bsonType": "string"
+            },
+            "agentId": {
+              "bsonType": "objectId"
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "active",
+                "locked",
+                "revoked",
+                null
+              ]
+            },
+            "startsAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "expiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "source": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "purchase",
+                "admin",
+                "trial",
+                null
+              ]
+            },
+            "orderId": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "lockedReason": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "grantedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "expiryNotifiedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "agentId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "expiresAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "userId": 1,
+            "agentId": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "faqs",
+      "model": "Faq",
+      "owner": "app",
+      "note": "FAQs",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "properties": {
+            "question": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "answer": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "category": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "leadactivities",
+      "model": "LeadActivity",
+      "owner": "app",
+      "note": "Lead status changes and notes",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "leadId",
+            "type"
+          ],
+          "properties": {
+            "leadId": {
+              "bsonType": "objectId"
+            },
+            "type": {
+              "bsonType": "string",
+              "enum": [
+                "status",
+                "note",
+                "system"
+              ]
+            },
+            "note": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "staffId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "staffEmail": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "leadId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "leads",
+      "model": "Lead",
+      "owner": "app",
+      "note": "Contact form enquiries",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "name",
+            "email",
+            "message"
+          ],
+          "properties": {
+            "name": {
+              "bsonType": "string",
+              "maxLength": 120
+            },
+            "email": {
+              "bsonType": "string",
+              "maxLength": 200
+            },
+            "phone": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "company": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "service": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "agentSlug": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "budget": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "message": {
+              "bsonType": "string",
+              "maxLength": 4000
+            },
+            "locale": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "en",
+                "bn",
+                null
+              ]
+            },
+            "source": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "NEW",
+                "CONTACTED",
+                "QUALIFIED",
+                "PROPOSAL",
+                "NEGOTIATION",
+                "WON",
+                "LOST",
+                null
+              ]
+            },
+            "notes": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "ownerId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "consent": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "consentAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "ipHash": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "userAgent": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "notificationStatus": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "pending",
+                "sent",
+                "failed",
+                "not_configured",
+                null
+              ]
+            },
+            "notificationDetail": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "isTest": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "ipHash": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "createdAt": -1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "mediaassets",
+      "model": "MediaAsset",
+      "owner": "app",
+      "note": "Media library (image/video URLs)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "bsonType": "string"
+            },
+            "kind": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "image",
+                "video",
+                "file",
+                null
+              ]
+            },
+            "alt": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "width": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "height": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "bytes": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "provider": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "providerId": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "model": "Order",
+      "owner": "app",
+      "note": "Payments (manual for now)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "userId",
+            "agentId"
+          ],
+          "properties": {
+            "userId": {
+              "bsonType": "string"
+            },
+            "agentId": {
+              "bsonType": "objectId"
+            },
+            "amount": {
+              "bsonType": "object",
+              "properties": {
+                "amount": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 3
+                }
+              }
+            },
+            "method": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "manual",
+                "bkash",
+                "nagad",
+                "bank",
+                "card",
+                "sslcommerz",
+                "stripe",
+                "other",
+                null
+              ]
+            },
+            "reference": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "pending",
+                "paid",
+                "refunded",
+                "cancelled",
+                null
+              ]
+            },
+            "periodDays": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "note": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "recordedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "pages",
+      "model": "Page",
+      "owner": "app",
+      "note": "Pages with embedded homepage sections",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "title": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "intro": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "body": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "seo": {
+              "bsonType": "object",
+              "properties": {
+                "title": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "sections": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": [
+                  "key",
+                  "type"
+                ],
+                "properties": {
+                  "key": {
+                    "bsonType": "string"
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "hero",
+                      "problems",
+                      "services",
+                      "agents",
+                      "workflow",
+                      "work",
+                      "portfolio",
+                      "testimonials",
+                      "caseStudies",
+                      "pricing",
+                      "faq",
+                      "cta",
+                      "richText"
+                    ]
+                  },
+                  "name": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "visible": {
+                    "bsonType": [
+                      "bool",
+                      "null"
+                    ]
+                  },
+                  "status": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "draft",
+                      "published",
+                      null
+                    ]
+                  },
+                  "eyebrow": {
+                    "bsonType": "object",
+                    "properties": {
+                      "en": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "bn": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "heading": {
+                    "bsonType": "object",
+                    "properties": {
+                      "en": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "bn": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "body": {
+                    "bsonType": "object",
+                    "properties": {
+                      "en": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "bn": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "note": {
+                    "bsonType": "object",
+                    "properties": {
+                      "en": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "bn": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "imageUrl": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "primaryCta": {
+                    "bsonType": "object",
+                    "properties": {
+                      "label": {
+                        "bsonType": "object",
+                        "properties": {
+                          "en": {
+                            "bsonType": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "bn": {
+                            "bsonType": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      },
+                      "href": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "secondaryCta": {
+                    "bsonType": "object",
+                    "properties": {
+                      "label": {
+                        "bsonType": "object",
+                        "properties": {
+                          "en": {
+                            "bsonType": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "bn": {
+                            "bsonType": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      },
+                      "href": {
+                        "bsonType": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "items": {
+                    "bsonType": "array"
+                  }
+                }
+              }
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "portfolioitems",
+      "model": "PortfolioItem",
+      "owner": "app",
+      "note": "Portfolio items",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "title": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "body": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "kind": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "client",
+                "internal",
+                "demo",
+                null
+              ]
+            },
+            "clientName": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "tags": {
+              "bsonType": "array"
+            },
+            "imageUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "projectUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "featured": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "model": "Post",
+      "owner": "app",
+      "note": "Blog posts",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "title": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "excerpt": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "body": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "coverUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "tags": {
+              "bsonType": "array"
+            },
+            "authorName": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "publishedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "seo": {
+              "bsonType": "object",
+              "properties": {
+                "title": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pricingplans",
+      "model": "PricingPlan",
+      "owner": "app",
+      "note": "Pricing plans",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "name": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "description": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "price": {
+              "bsonType": "object",
+              "properties": {
+                "amount": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 3
+                }
+              }
+            },
+            "interval": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "one_time",
+                "month",
+                "year",
+                "custom",
+                null
+              ]
+            },
+            "features": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": "array"
+                },
+                "bn": {
+                  "bsonType": "array"
+                }
+              }
+            },
+            "highlighted": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "ctaLabel": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "ctaHref": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "rateLimit",
+      "owner": "better-auth",
+      "note": "Customer auth rate limits",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "key": {
+              "bsonType": "string"
+            },
+            "count": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal"
+              ]
+            },
+            "lastRequest": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "key": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "model": "Service",
+      "owner": "app",
+      "note": "Services",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "slug"
+          ],
+          "properties": {
+            "title": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "summary": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "body": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "features": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": "array"
+                },
+                "bn": {
+                  "bsonType": "array"
+                }
+              }
+            },
+            "startingPrice": {
+              "bsonType": "object",
+              "properties": {
+                "amount": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 3
+                }
+              }
+            },
+            "icon": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "imageUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "seo": {
+              "bsonType": "object",
+              "properties": {
+                "title": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "slug": {
+              "bsonType": "string"
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "slug": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "owner": "better-auth",
+      "note": "Customer sessions",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "token",
+            "userId",
+            "expiresAt"
+          ],
+          "properties": {
+            "token": {
+              "bsonType": "string"
+            },
+            "userId": {
+              "bsonType": "objectId"
+            },
+            "expiresAt": {
+              "bsonType": "date"
+            },
+            "ipAddress": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "userAgent": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "token": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "sitesettings",
+      "model": "SiteSettings",
+      "owner": "app",
+      "note": "Site-wide settings (single document key=site)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "properties": {
+            "key": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "brandName": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "tagline": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "contactEmail": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "contactPhone": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "whatsappNumber": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "bookingUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "location": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "socials": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "properties": {
+                  "label": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "href": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "seo": {
+              "bsonType": "object",
+              "properties": {
+                "title": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": {
+                  "bsonType": "object",
+                  "properties": {
+                    "en": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bn": {
+                      "bsonType": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "footerNote": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "pricingNote": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "announcement": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "announcementEnabled": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "accentColor": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "key": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "staff_accounts",
+      "owner": "better-auth",
+      "note": "Staff credentials (hashed password)",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "accountId",
+            "providerId",
+            "userId"
+          ],
+          "properties": {
+            "accountId": {
+              "bsonType": "string"
+            },
+            "providerId": {
+              "bsonType": "string"
+            },
+            "userId": {
+              "bsonType": "objectId"
+            },
+            "password": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "accessToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "idToken": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "accessTokenExpiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "refreshTokenExpiresAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "scope": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "staff_rate_limits",
+      "owner": "better-auth",
+      "note": "Staff auth rate limits",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "key": {
+              "bsonType": "string"
+            },
+            "count": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal"
+              ]
+            },
+            "lastRequest": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "key": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "staff_sessions",
+      "owner": "better-auth",
+      "note": "Staff sessions",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "token",
+            "userId",
+            "expiresAt"
+          ],
+          "properties": {
+            "token": {
+              "bsonType": "string"
+            },
+            "userId": {
+              "bsonType": "objectId"
+            },
+            "expiresAt": {
+              "bsonType": "date"
+            },
+            "ipAddress": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "userAgent": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "token": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "staff_two_factors",
+      "owner": "better-auth",
+      "note": "Staff TOTP secrets + backup codes",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "secret",
+            "backupCodes",
+            "userId"
+          ],
+          "properties": {
+            "secret": {
+              "bsonType": "string"
+            },
+            "backupCodes": {
+              "bsonType": "string"
+            },
+            "userId": {
+              "bsonType": "objectId"
+            },
+            "verified": {
+              "bsonType": "bool"
+            },
+            "failedVerificationCount": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "secret": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "userId": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "staff_users",
+      "owner": "better-auth",
+      "note": "Staff accounts",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "name",
+            "email",
+            "emailVerified",
+            "createdAt",
+            "updatedAt"
+          ],
+          "properties": {
+            "name": {
+              "bsonType": "string"
+            },
+            "email": {
+              "bsonType": "string"
+            },
+            "emailVerified": {
+              "bsonType": "bool"
+            },
+            "image": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            },
+            "role": {
+              "bsonType": "string",
+              "enum": [
+                "SUPER_ADMIN",
+                "ADMIN",
+                "MANAGER",
+                "STAFF"
+              ]
+            },
+            "status": {
+              "bsonType": "string",
+              "enum": [
+                "active",
+                "disabled"
+              ]
+            },
+            "mustChangePassword": {
+              "bsonType": "bool"
+            },
+            "invitedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "twoFactorEnabled": {
+              "bsonType": "bool"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "email": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "staff_verifications",
+      "owner": "better-auth",
+      "note": "Staff verification tokens",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "identifier",
+            "value",
+            "expiresAt"
+          ],
+          "properties": {
+            "identifier": {
+              "bsonType": "string"
+            },
+            "value": {
+              "bsonType": "string"
+            },
+            "expiresAt": {
+              "bsonType": "date"
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "identifier": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "model": "Testimonial",
+      "owner": "app",
+      "note": "Testimonials",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "author"
+          ],
+          "properties": {
+            "quote": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "author": {
+              "bsonType": "string"
+            },
+            "role": {
+              "bsonType": "object",
+              "properties": {
+                "en": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bn": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "company": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "avatarUrl": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "verified": {
+              "bsonType": [
+                "bool",
+                "null"
+              ]
+            },
+            "_id": {
+              "bsonType": [
+                "objectId",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "draft",
+                "published",
+                null
+              ]
+            },
+            "position": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ]
+            },
+            "deletedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "createdBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "updatedBy": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            },
+            "updatedAt": {
+              "bsonType": [
+                "date",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "status": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "position": 1
+          },
+          "options": {}
+        },
+        {
+          "key": {
+            "deletedAt": 1
+          },
+          "options": {}
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "owner": "better-auth",
+      "note": "Customers",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "name",
+            "email",
+            "emailVerified",
+            "createdAt",
+            "updatedAt"
+          ],
+          "properties": {
+            "name": {
+              "bsonType": "string"
+            },
+            "email": {
+              "bsonType": "string"
+            },
+            "emailVerified": {
+              "bsonType": "bool"
+            },
+            "image": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            },
+            "phone": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "company": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "bsonType": "string",
+              "enum": [
+                "active",
+                "suspended"
+              ]
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "email": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "verification",
+      "owner": "better-auth",
+      "note": "Customer email / reset tokens",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "identifier",
+            "value",
+            "expiresAt"
+          ],
+          "properties": {
+            "identifier": {
+              "bsonType": "string"
+            },
+            "value": {
+              "bsonType": "string"
+            },
+            "expiresAt": {
+              "bsonType": "date"
+            },
+            "createdAt": {
+              "bsonType": "date"
+            },
+            "updatedAt": {
+              "bsonType": "date"
+            }
+          }
+        }
+      },
+      "indexes": [
+        {
+          "key": {
+            "identifier": 1
+          },
+          "options": {}
+        }
+      ]
+    }
+  ]
+}
