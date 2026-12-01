@@ -4,7 +4,7 @@ AI agents platform: customers buy agents (each one an n8n workflow) and run only
 access (grant, lock, unlock, expiry) on the server. English public website and a separate admin app.
 
 **Status:** Phase 1 (server and database), Phase 2 (public website + admin app) and Phase 3 (customer portal, agent
-run form, bKash payments) are built. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
+run form, bKash and Binance Pay payments) are built. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 The public website is **English only** (decision 2026-12-01). The database keeps its `{ en, bn }` fields, and the admin
 app edits the English text and leaves any Bangla text untouched, so Bangla can be added later without a migration.
@@ -97,7 +97,9 @@ npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-
 - **Run history** (`/portal/runs`) and **Account & orders** (`/portal/account`: profile, change password, orders).
 - **bKash**: see [`docs/payments-bkash.md`](docs/payments-bkash.md). Admin **Orders** shows online orders and a
   **Re-check with bKash** button for payments that were not confirmed.
-- After pulling: run `npm run migrate` once (adds the orders index for bKash payments).
+- **Binance Pay**: see [`docs/payments-binance.md`](docs/payments-binance.md). Set a **Binance Pay price (USDT)** on an
+  agent to sell it with Binance Pay; admin **Orders** has **Re-check with Binance Pay**.
+- After pulling: run `npm run migrate` once (adds the orders index for bKash payments, and the Binance Pay fields).
 
 ### Deploy the website and admin app (Vercel or any Node host)
 

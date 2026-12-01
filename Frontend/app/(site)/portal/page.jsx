@@ -47,7 +47,9 @@ export default async function MyAgentsPage() {
           const state = STATE[item.state] ?? { label: item.state, tone: "muted" };
           const left = daysLeft(item.expiresAt);
           const canRun = item.state === "active" && item.agent.runnable;
-          const canRenew = payments.bkash && (item.state === "expired" || (item.state === "active" && left !== null && left <= 7));
+          const renewDue = item.state === "expired" || (item.state === "active" && left !== null && left <= 7);
+          const canRenew = renewDue && payments.bkash && item.agent.price?.amount > 0 && (item.agent.price?.currency ?? "BDT") === "BDT";
+          const canRenewBinance = renewDue && payments.binancePay && item.agent.priceUsdt > 0;
           return (
             <li key={item.id} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-3">
@@ -88,7 +90,8 @@ export default async function MyAgentsPage() {
                     Open agent <ArrowRight size={15} aria-hidden />
                   </Link>
                 ) : null}
-                {canRenew ? <BuyButton slug={item.agent.slug} label="Renew with bKash" variant={canRun ? "secondary" : "primary"} /> : null}
+                {canRenew ? <BuyButton slug={item.agent.slug} method="bkash" label="Renew with bKash" variant={canRun ? "secondary" : "primary"} /> : null}
+                {canRenewBinance ? <BuyButton slug={item.agent.slug} method="binance" label="Renew with Binance Pay" variant={canRun || canRenew ? "secondary" : "primary"} /> : null}
               </div>
             </li>
           );

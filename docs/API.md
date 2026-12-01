@@ -27,12 +27,17 @@ Admin writes must come from `ADMIN_URL` (`BAD_ORIGIN` otherwise).
 - `GET /api/me/runs`, `GET /api/me/runs/:id`
 - `GET /api/me/orders` → `[{ id, agent: { slug, name }, amount, method, status, reference, periodDays, createdAt }]`
 
-## Payments (bKash, see `docs/payments-bkash.md`)
-- `GET /api/payments/config` → `{ bkash: true|false }`
+## Payments (bKash and Binance Pay, see `docs/payments-bkash.md` and `docs/payments-binance.md`)
+- `GET /api/payments/config` → `{ bkash: true|false, binancePay: true|false }`
 - `POST /api/payments/bkash/checkout` `{ agentSlug }` (customer session, from `FRONTEND_URL`) → `{ orderId, bkashURL }`.
   Errors: `NOT_PURCHASABLE` 409, `ALREADY_OWNED` 409, `ACCESS_ON_HOLD` 403 (locked/revoked), `PAYMENTS_DISABLED` 503.
 - `GET /api/payments/bkash/callback?paymentID=&status=` (bKash redirects the browser here) → 303 to
-  `FRONTEND_URL/portal/payment?result=paid|cancelled|failed|pending|unknown&agent=&order=`
+  `FRONTEND_URL/portal/payment?result=paid|cancelled|failed|pending|unknown&agent=&order=&via=bkash`
+- `POST /api/payments/binance/checkout` `{ agentSlug }` (customer session, from `FRONTEND_URL`) → `{ orderId, checkoutUrl }`. Same errors as bKash.
+- `GET /api/payments/binance/return/:orderId` and `/cancel/:orderId` (Binance sends the browser here; the API queries
+  Binance for the real status) → 303 to `FRONTEND_URL/portal/payment?...&via=binance`
+- `POST /api/payments/binance/webhook` (Binance server-to-server, RSA-signed; bad signature → 401) →
+  `{ returnCode: "SUCCESS" }`. The webhook only triggers an order query; the query decides.
 
 ## Admin (`/api/admin`, staff session + MFA; permission in brackets)
 - Own account: `GET /me`, `POST /me/password`
@@ -45,7 +50,7 @@ Admin writes must come from `ADMIN_URL` (`BAD_ORIGIN` otherwise).
 - Agents [agents:write]: `GET|POST /agents`, `GET|PATCH|DELETE /agents/:id`, `POST /agents/:id/test`, `POST /agents/:id/move`, `POST /agents/:id/lock-all` [access:write], `GET /agents/:id/runs`
 - Customers: `GET /customers`, `GET /customers/:id`, `PATCH /customers/:id/status` [customers:write]
 - Access [access:write]: `GET|POST /entitlements` (`GET` filters by `userId` or `agentId` and adds `customer: { email, name }` to each row), `POST /entitlements/:id/lock|unlock|expiry|revoke`, `GET /entitlements/:id/history`
-- Orders [orders:write]: `GET|POST /orders` (paid order can grant access for `periodDays`), `POST /orders/:id/recheck` (asks bKash about a pending online order and grants access if it was paid)
+- Orders [orders:write]: `GET|POST /orders` (paid order can grant access for `periodDays`), `POST /orders/:id/recheck` (asks bKash or Binance Pay about a pending online order and grants access if it was paid)
 - `GET /audit` [audit:read], `GET /stats`
 
 ## n8n callback

@@ -21,7 +21,8 @@ export function formatMoney(money) {
   try {
     return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount / 100);
   } catch {
-    return `${(amount / 100).toFixed(0)} ${currency}`;
+    // Crypto codes such as USDT are not ISO currencies: show cents.
+    return `${(amount / 100).toFixed(2)} ${currency}`;
   }
 }
 

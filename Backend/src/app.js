@@ -45,7 +45,15 @@ export function createApp({ customerAuth, adminAuth }) {
   app.all("/api/admin-auth/{*any}", toNodeHandler(adminAuth));
 
   app.use("/api/hooks", hooksRoutes());
-  app.use(express.json({ limit: "512kb" }));
+  app.use(
+    express.json({
+      limit: "512kb",
+      // Binance Pay webhooks are signed over the exact bytes received.
+      verify: (req, _res, buf) => {
+        if (req.originalUrl.startsWith("/api/payments/binance/webhook")) req.rawBody = buf.toString("utf8");
+      },
+    }),
+  );
 
   app.use("/api", publicRoutes());
   app.use("/api", customerRoutes({ customerAuth }));

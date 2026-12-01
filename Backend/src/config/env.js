@@ -59,6 +59,18 @@ const schema = z.object({
   /** Where bKash sends the customer back. Defaults to FRONTEND_URL + /api/payments/bkash/callback. */
   BKASH_CALLBACK_URL: z.union([z.literal(""), z.url()]).default(""),
   BKASH_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+
+  /**
+   * Binance Pay (merchant API). Leave the key, secret or base URL empty to switch it off.
+   * There is no built-in default URL: set the test URL Binance gives you, or the live
+   * one (https://bpay.binanceapi.com) only when you are ready to take real payments.
+   */
+  BINANCE_PAY_BASE_URL: z.union([z.literal(""), z.url()]).default(""),
+  BINANCE_PAY_API_KEY: z.string().default(""),
+  BINANCE_PAY_SECRET_KEY: z.string().default(""),
+  /** Where Binance Pay posts payment notices. Defaults to API_URL + /api/payments/binance/webhook. */
+  BINANCE_PAY_WEBHOOK_URL: z.union([z.literal(""), z.url()]).default(""),
+  BINANCE_PAY_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
 });
 
 function load() {
@@ -76,6 +88,7 @@ function load() {
       throw new Error("N8N_SIGNING_SECRET (32+ characters) is required in production.");
     }
     if (!env.BKASH_BASE_URL.startsWith("https://")) throw new Error("BKASH_BASE_URL must use https in production.");
+    if (env.BINANCE_PAY_BASE_URL && !env.BINANCE_PAY_BASE_URL.startsWith("https://")) throw new Error("BINANCE_PAY_BASE_URL must use https in production.");
     for (const key of ["API_URL", "FRONTEND_URL", "ADMIN_URL"]) {
       if (!env[key].startsWith("https://")) throw new Error(`${key} must use https in production.`);
     }
@@ -85,6 +98,7 @@ function load() {
     isProd: env.NODE_ENV === "production",
     isTest: env.NODE_ENV === "test",
     bkashEnabled: Boolean(env.BKASH_APP_KEY && env.BKASH_APP_SECRET && env.BKASH_USERNAME && env.BKASH_PASSWORD),
+    binancePayEnabled: Boolean(env.BINANCE_PAY_BASE_URL && env.BINANCE_PAY_API_KEY && env.BINANCE_PAY_SECRET_KEY),
     corsOrigins: [env.FRONTEND_URL, env.ADMIN_URL, ...csv(process.env.EXTRA_CORS_ORIGINS)],
   });
 }

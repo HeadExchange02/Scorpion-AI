@@ -365,9 +365,19 @@
                     "string",
                     "null"
                   ],
-                  "maxLength": 3
+                  "maxLength": 5
                 }
               }
+            },
+            "priceUsdt": {
+              "bsonType": [
+                "double",
+                "int",
+                "long",
+                "decimal",
+                "null"
+              ],
+              "minimum": 0
             },
             "billing": {
               "bsonType": [
@@ -1850,7 +1860,7 @@
                     "string",
                     "null"
                   ],
-                  "maxLength": 3
+                  "maxLength": 5
                 }
               }
             },
@@ -1862,6 +1872,7 @@
               "enum": [
                 "manual",
                 "bkash",
+                "binance_pay",
                 "nagad",
                 "bank",
                 "card",
@@ -2876,7 +2887,7 @@
                     "string",
                     "null"
                   ],
-                  "maxLength": 3
+                  "maxLength": 5
                 }
               }
             },
@@ -3163,7 +3174,7 @@
                     "string",
                     "null"
                   ],
-                  "maxLength": 3
+                  "maxLength": 5
                 }
               }
             },

@@ -51,7 +51,7 @@ export function OrderForm({ userId, agents, onDone }) {
         </label>
         <div className="join w-full">
           <input id="o-amount" type="number" min="0" step="0.01" required className="input input-sm join-item w-full" value={form.amount} onChange={(e) => set({ amount: e.target.value })} />
-          <input aria-label="Currency" className="input input-sm join-item w-20 uppercase" maxLength={3} value={form.currency} onChange={(e) => set({ currency: e.target.value })} />
+          <input aria-label="Currency" className="input input-sm join-item w-20 uppercase" maxLength={5} value={form.currency} onChange={(e) => set({ currency: e.target.value })} />
         </div>
       </div>
       <div>
