@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHmac, generateKeyPairSync, sign as rsaSign } from "node:crypto";
 import http from "node:http";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
@@ -79,10 +79,71 @@ export async function startFakeBkash() {
   return { server, state, url: `http://127.0.0.1:${server.address().port}/checkout` };
 }
 
+/**
+ * Fake Binance Pay merchant API. Checks our HMAC-SHA512 request signature, keeps
+ * orders in memory, and can sign webhooks with its own RSA key.
+ * Tests change an order's status / amount / currency directly in `state.orders`.
+ */
+export const BINANCE_CREDS = { BINANCE_PAY_API_KEY: "test-binance-key", BINANCE_PAY_SECRET_KEY: "test-binance-secret" };
+export async function startFakeBinance() {
+  const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const certSerial = "ABCDEF0123456789ABCDEF0123456789";
+  const state = { orders: new Map(), calls: [], badSignatures: 0, certCalls: 0, down: false };
+  const server = http.createServer((req, res) => {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const send = (json, status = 200) => res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(json));
+      const ts = req.headers["binancepay-timestamp"];
+      const nonce = req.headers["binancepay-nonce"];
+      const expected = createHmac("sha512", BINANCE_CREDS.BINANCE_PAY_SECRET_KEY).update(`${ts}\n${nonce}\n${body}\n`).digest("hex").toUpperCase();
+      if (req.headers["binancepay-certificate-sn"] !== BINANCE_CREDS.BINANCE_PAY_API_KEY || req.headers["binancepay-signature"] !== expected || String(nonce ?? "").length !== 32) {
+        state.badSignatures += 1;
+        return send({ status: "FAIL", code: "400002", errorMessage: "Signature for this request is not valid." }, 400);
+      }
+      const data = body ? JSON.parse(body) : {};
+      state.calls.push({ path: req.url, data });
+      if (state.down) return send({ status: "FAIL", code: "400000", errorMessage: "Service unavailable" }, 503);
+      if (req.url === "/binancepay/openapi/certificates-new") {
+        state.certCalls += 1;
+        return send({ status: "SUCCESS", code: "000000", data: [{ certSerial, certPublic: publicKey.export({ type: "spki", format: "pem" }) }] });
+      }
+      if (req.url === "/binancepay/openapi/certificates") return send({ status: "SUCCESS", code: "000000", data: [] });
+      if (req.url === "/binancepay/openapi/v3/order") {
+        if (state.orders.has(data.merchantTradeNo)) return send({ status: "FAIL", code: "400201", errorMessage: "merchantTradeNo is invalid or duplicated" }, 400);
+        const prepayId = String(29000000000000 + state.orders.size + 1);
+        state.orders.set(data.merchantTradeNo, { ...data, prepayId, status: "INITIAL" });
+        return send({ status: "SUCCESS", code: "000000", data: { prepayId, terminalType: "WEB", checkoutUrl: `https://pay.binance.example/checkout/${prepayId}`, currency: data.currency, totalFee: data.orderAmount } });
+      }
+      if (req.url === "/binancepay/openapi/v2/order/query") {
+        const order = state.orders.get(data.merchantTradeNo);
+        if (!order) return send({ status: "FAIL", code: "400202", errorMessage: "Order not found." }, 400);
+        return send({
+          status: "SUCCESS",
+          code: "000000",
+          data: { merchantTradeNo: data.merchantTradeNo, prepayId: order.prepayId, transactionId: order.status === "PAID" ? `BTX${order.prepayId}` : null, status: order.status, currency: order.paidCurrency ?? order.currency, orderAmount: order.paidAmount ?? order.orderAmount, openUserId: "buyer-open-id" },
+        });
+      }
+      send({ status: "FAIL", code: "404", errorMessage: "Not found" }, 404);
+    });
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  /** Builds a webhook the way Binance does: returns { headers, body } (body is the exact string to send). */
+  function webhook(merchantTradeNo, { bizStatus = "PAY_SUCCESS", key = privateKey, serial = certSerial, extra = {} } = {}) {
+    const body = JSON.stringify({ bizType: "PAY", bizId: 29383937493038367292, bizIdStr: "29383937493038367292", bizStatus, data: JSON.stringify({ merchantTradeNo, totalFee: 999, currency: "USDT", ...extra }) });
+    const timestamp = String(Date.now());
+    const nonce = "abcdefghijABCDEFGHIJabcdefghijAB";
+    const signature = rsaSign("RSA-SHA256", Buffer.from(`${timestamp}\n${nonce}\n${body}\n`), key).toString("base64");
+    return { body, headers: { "content-type": "application/json", "BinancePay-Timestamp": timestamp, "BinancePay-Nonce": nonce, "BinancePay-Certificate-SN-New": serial, "BinancePay-Signature-New": signature } };
+  }
+  return { server, state, webhook, url: `http://127.0.0.1:${server.address().port}` };
+}
+
 export async function setup() {
   const mongo = await MongoMemoryServer.create();
   const n8n = await startFakeN8n();
   const bkash = await startFakeBkash();
+  const binance = await startFakeBinance();
   Object.assign(process.env, {
     NODE_ENV: "test",
     MONGODB_URI: mongo.getUri(),
@@ -97,6 +158,8 @@ export async function setup() {
     N8N_LEAD_WEBHOOK_URL: `${n8n.url}lead`,
     BKASH_BASE_URL: bkash.url,
     ...BKASH_CREDS,
+    BINANCE_PAY_BASE_URL: binance.url,
+    ...BINANCE_CREDS,
   });
   const { resetEnvCache } = await import("../src/config/env.js");
   resetEnvCache();
@@ -123,11 +186,13 @@ export async function setup() {
     adminAuth,
     n8n,
     bkash,
+    binance,
     async teardown() {
       await mongoose.disconnect();
       await mongo.stop();
       n8n.server.close();
       bkash.server.close();
+      binance.server.close();
     },
   };
 }

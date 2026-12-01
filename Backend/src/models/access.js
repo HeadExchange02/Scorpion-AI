@@ -41,7 +41,7 @@ const EntitlementEventSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
-/** Online gateway details (bKash). `paymentId` is bKash's id; `invoice` is ours. */
+/** Online gateway details (bKash, Binance Pay). `paymentId` is the gateway's id (bKash paymentID, Binance prepayId); `invoice` is ours. */
 const GatewaySchema = new Schema(
   {
     provider: { type: String, default: "" },
@@ -56,13 +56,13 @@ const GatewaySchema = new Schema(
   { _id: false },
 );
 
-/** Payments: recorded by admin (manual) or created by the bKash checkout. */
+/** Payments: recorded by admin (manual) or created by the bKash / Binance Pay checkout. */
 const OrderSchema = new Schema(
   {
     userId: { type: String, required: true, index: true },
     agentId: { type: Schema.Types.ObjectId, ref: "Agent", required: true },
     amount: { type: Money, default: () => ({}) },
-    method: { type: String, enum: ["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"], default: "manual" },
+    method: { type: String, enum: ["manual", "bkash", "binance_pay", "nagad", "bank", "card", "sslcommerz", "stripe", "other"], default: "manual" },
     reference: { type: String, default: "" },
     status: { type: String, enum: ["pending", "paid", "refunded", "cancelled", "failed"], default: "paid", index: true },
     periodDays: { type: Number, default: null },

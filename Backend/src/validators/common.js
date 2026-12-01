@@ -26,7 +26,7 @@ export const slug = z
 export const objectId = z.string().refine((value) => mongoose.isValidObjectId(value), "Invalid id.");
 export const status = z.enum(["draft", "published"]);
 export const seo = z.object({ title: localized(200).default({ en: "", bn: "" }), description: localized(400).default({ en: "", bn: "" }) });
-export const money = z.object({ amount: z.coerce.number().int().min(0).max(1_000_000_000), currency: z.string().trim().toUpperCase().length(3).default("BDT") });
+export const money = z.object({ amount: z.coerce.number().int().min(0).max(1_000_000_000), currency: z.string().trim().toUpperCase().regex(/^[A-Z]{3,5}$/, "Use a 3 to 5 letter currency code").default("BDT") });
 export const isoDate = z.union([z.iso.datetime({ offset: true }), z.iso.date(), z.null()]);
 export const pagination = z.object({ page: z.coerce.number().int().min(1).default(1), limit: z.coerce.number().int().min(1).max(100).default(25), q: text(100).optional(), status: z.string().max(40).optional() });
 

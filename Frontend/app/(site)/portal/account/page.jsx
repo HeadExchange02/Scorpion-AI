@@ -39,7 +39,7 @@ export default async function AccountPage() {
                   <th className="px-4 py-3 font-semibold">Agent</th>
                   <th className="px-4 py-3 font-semibold">Amount</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">bKash transaction</th>
+                  <th className="px-4 py-3 font-semibold">Transaction</th>
                 </tr>
               </thead>
               <tbody>

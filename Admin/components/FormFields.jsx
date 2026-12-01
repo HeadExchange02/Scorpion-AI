@@ -120,6 +120,14 @@ function Input({ field, value, onChange, doc }) {
           <input aria-label={`${field.label} currency`} className="input join-item w-24 uppercase" maxLength={3} value={value?.currency ?? "USD"} onChange={(e) => onChange({ amount: value?.amount ?? 0, currency: e.target.value.toUpperCase() })} />
         </div>
       );
+    case "usdt":
+      // Stored as USDT cents (integer), typed as a decimal: 5.00 -> 500.
+      return (
+        <div className="join w-full">
+          <input id={id} type="number" min="0" step="0.01" className="input join-item w-full" value={value ? value / 100 : ""} onChange={(e) => onChange(Math.round(Number(e.target.value || 0) * 100))} />
+          <span className="btn join-item no-animation pointer-events-none">USDT</span>
+        </div>
+      );
     case "select":
       return (
         <select id={id} className="select w-full" value={value ?? field.options[0]?.[0] ?? ""} onChange={(e) => onChange(e.target.value)}>

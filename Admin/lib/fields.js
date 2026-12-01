@@ -134,7 +134,8 @@ export const AGENT_FIELDS = [
   { key: "description", label: "Description", type: "larea", rows: 5 },
   { key: "capabilities", label: "Capabilities", type: "llist" },
   { key: "useCases", label: "Use cases", type: "llist" },
-  { key: "price", label: "Price", type: "money" },
+  { key: "price", label: "Price (BDT for bKash)", type: "money" },
+  { key: "priceUsdt", label: "Binance Pay price (USDT)", type: "usdt", help: "0 or empty = not sold with Binance Pay." },
   { key: "billing", label: "Billing", type: "select", options: INTERVALS },
   { key: "imageUrl", label: "Image URL", type: "url" },
   { key: "seo", label: "SEO", type: "seo" },
@@ -206,4 +207,4 @@ export const SECTION_FIELDS = [
 
 export const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "PROPOSAL", "NEGOTIATION", "WON", "LOST"];
 export const ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"];
-export const ORDER_METHODS = ["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"];
+export const ORDER_METHODS = ["manual", "bkash", "binance_pay", "nagad", "bank", "card", "sslcommerz", "stripe", "other"];

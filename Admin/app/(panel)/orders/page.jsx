@@ -5,6 +5,8 @@ import { api, useApi } from "@/lib/api";
 import { formatDate, formatMoney } from "@/lib/format";
 import { Empty, ErrorAlert, PageHeader, Skeleton, StatusBadge, useAction, useToast } from "@/components/ui";
 
+const GATEWAY = { bkash: "bKash", binance_pay: "Binance Pay" };
+
 export default function OrdersPage() {
   const { data, error, loading, reload } = useApi("/orders");
   const { pending, run } = useAction();
@@ -13,13 +15,14 @@ export default function OrdersPage() {
   async function recheck(order) {
     const { ok, result } = await run(() => api(`/orders/${order._id}/recheck`, { method: "POST", body: {} }));
     if (!ok) return;
-    toast(result?.status === "paid" ? "Payment confirmed by bKash. Access granted." : `bKash says: ${result?.gateway?.transactionStatus || result?.status || "no answer yet"}`);
+    const name = GATEWAY[order.method] ?? "The gateway";
+    toast(result?.status === "paid" ? `Payment confirmed by ${name}. Access granted.` : `${name} says: ${result?.gateway?.transactionStatus || result?.status || "no answer yet"}`);
     reload();
   }
 
   return (
     <>
-      <PageHeader title="Orders" description="bKash payments from the website appear here automatically. To record a manual payment, open the customer." />
+      <PageHeader title="Orders" description="bKash and Binance Pay payments from the website appear here automatically. To record a manual payment, open the customer." />
       <ErrorAlert error={error} onRetry={reload} />
       {loading && !data ? <Skeleton /> : null}
       {data && data.length === 0 ? <Empty title="No orders yet" body="Open a customer under Customers & access to record a payment." /> : null}
@@ -54,13 +57,13 @@ export default function OrdersPage() {
                   <td>
                     <StatusBadge value={order.status} />
                     {order.gateway?.lastError ? <p className="mt-1 max-w-[16rem] text-[0.7rem] text-error">{order.gateway.lastError}</p> : null}
-                    {order.method === "bkash" && order.gateway?.paymentId && order.status === "pending" ? (
+                    {GATEWAY[order.method] && order.gateway?.paymentId && order.status === "pending" ? (
                       <button type="button" className="btn btn-xs btn-outline mt-1" disabled={pending} onClick={() => recheck(order)}>
-                        Re-check with bKash
+                        Re-check with {GATEWAY[order.method]}
                       </button>
                     ) : null}
                   </td>
-                  <td className="text-xs">{order.recordedBy ?? (order.gateway?.provider === "bkash" ? "Website (bKash)" : "—")}</td>
+                  <td className="text-xs">{order.recordedBy ?? (GATEWAY[order.gateway?.provider] ? `Website (${GATEWAY[order.gateway.provider]})` : "—")}</td>
                 </tr>
               ))}
             </tbody>

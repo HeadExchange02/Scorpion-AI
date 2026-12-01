@@ -39,8 +39,13 @@ export default async function AgentDetailPage({ params }) {
   const available = agent.availability === "available";
   const related = agents.filter((item) => item.id !== agent.id).slice(0, 3);
   const useCases = tl(agent.useCases);
-  // Same rule as the API (it checks again): available, priced in BDT, standard billing.
-  const buyable = payments.bkash && available && agent.price?.amount > 0 && (agent.price?.currency ?? "BDT") === "BDT" && ["month", "year", "one_time"].includes(agent.billing);
+  // Same rules as the API (it checks again): available, standard billing, and a price for the method
+  // (BDT price for bKash, USDT price for Binance Pay).
+  const standard = available && ["month", "year", "one_time"].includes(agent.billing);
+  const bkashBuyable = payments.bkash && standard && agent.price?.amount > 0 && (agent.price?.currency ?? "BDT") === "BDT";
+  const binanceBuyable = payments.binancePay && standard && agent.priceUsdt > 0;
+  const buyable = bkashBuyable || binanceBuyable;
+  const usdtPrice = { amount: agent.priceUsdt ?? 0, currency: "USDT" };
 
   return (
     <>
@@ -121,11 +126,13 @@ export default async function AgentDetailPage({ params }) {
               <div className="card p-5">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">Buy this agent</p>
                 <p className="mt-2 text-2xl font-semibold text-white">
-                  {formatMoney(agent.price)} <span className="text-[0.85rem] font-medium text-[#9aa8bd]">{BILLING[agent.billing] ?? ""}</span>
+                  {bkashBuyable ? formatMoney(agent.price) : formatMoney(usdtPrice)} <span className="text-[0.85rem] font-medium text-[#9aa8bd]">{BILLING[agent.billing] ?? ""}</span>
                 </p>
+                {bkashBuyable && binanceBuyable ? <p className="mt-1 text-[0.82rem] text-[#9aa8bd]">or {formatMoney(usdtPrice)} with Binance Pay</p> : null}
                 <p className="mt-2 text-[0.85rem] leading-relaxed text-[#9aa8bd]">{agent.billing === "one_time" ? "Pay once and keep access." : `Access for ${agent.billing === "year" ? "1 year" : "30 days"}. Renew any time; unused days carry over.`}</p>
-                <BuyButton slug={agent.slug} className="mt-4" returnTo={`/agents/${agent.slug}`} />
-                <p className="mt-3 text-[0.72rem] leading-relaxed text-[#6f7d92]">You pay on bKash&apos;s secure page. The agent unlocks in your account as soon as bKash confirms the payment.</p>
+                {bkashBuyable ? <BuyButton slug={agent.slug} method="bkash" className="mt-4" returnTo={`/agents/${agent.slug}`} /> : null}
+                {binanceBuyable ? <BuyButton slug={agent.slug} method="binance" variant={bkashBuyable ? "secondary" : "primary"} className={bkashBuyable ? "mt-2" : "mt-4"} returnTo={`/agents/${agent.slug}`} /> : null}
+                <p className="mt-3 text-[0.72rem] leading-relaxed text-[#6f7d92]">You pay on {bkashBuyable && binanceBuyable ? "bKash's or Binance Pay's" : bkashBuyable ? "bKash's" : "Binance Pay's"} secure page. The agent unlocks in your account as soon as the payment is confirmed.</p>
                 <Link href="/portal" className="mt-3 inline-block text-[0.8rem] text-[#c2b4ff] hover:text-white">
                   Already bought it? Open My agents
                 </Link>

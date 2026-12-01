@@ -62,13 +62,13 @@ export const getTestimonials = () => getCollection("testimonials");
 export const getFaqs = () => getCollection("faqs");
 export const getPosts = () => getCollection("posts");
 
-/** Whether online bKash payment is switched on in the API. */
+/** Which online payment methods (bKash, Binance Pay) are switched on in the API. */
 export async function getPaymentsConfig() {
   try {
     const res = await fetch(`${API()}/api/payments/config`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.json())?.data ?? { bkash: false };
+    return { bkash: false, binancePay: false, ...((await res.json())?.data ?? {}) };
   } catch {
-    return { bkash: false };
+    return { bkash: false, binancePay: false };
   }
 }
