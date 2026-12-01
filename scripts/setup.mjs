@@ -36,6 +36,6 @@ if (existsSync(envFile)) {
 console.log(`
 Next steps:
   1. Open Backend/.env and set MONGODB_URI (your Atlas connection string).
-  2. Set SEED_ADMIN_EMAIL and a strong SEED_ADMIN_PASSWORD (16+ characters), then run:  npm run seed
+  2. Set SEED_ADMIN_EMAIL and a strong SEED_ADMIN_PASSWORD (16+ characters), then run:  npm run migrate  and  npm run seed
   3. Start the API:  npm run dev   ->  http://localhost:4000/api/health
 `);

@@ -8,7 +8,8 @@
     "predev": "node scripts/check-setup.mjs",
     "dev": "concurrently -n api -c magenta \"npm --prefix Backend run dev\"",
     "test": "npm --prefix Backend test",
-    "seed": "npm --prefix Backend run seed"
+    "seed": "npm --prefix Backend run seed",
+    "migrate": "npm --prefix Backend run migrate"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
