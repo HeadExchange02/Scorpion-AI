@@ -38,6 +38,11 @@ const schema = z.object({
   AGENT_RUNS_PER_MINUTE: z.coerce.number().int().positive().default(10),
   TURNSTILE_SECRET_KEY: z.string().default(""),
   LEAD_NOTIFICATION_EMAIL: z.string().default(""),
+
+  /** Shared with the Frontend: lets admin saves refresh the public site's cache. Empty = timed refresh only. */
+  REVALIDATE_SECRET: z.union([z.literal(""), z.string().min(16, "REVALIDATE_SECRET must be at least 16 characters")]).default(""),
+  /** Where the API reaches the Frontend for revalidation (defaults to FRONTEND_URL). */
+  FRONTEND_REVALIDATE_URL: z.union([z.literal(""), z.url()]).default(""),
 });
 
 function load() {

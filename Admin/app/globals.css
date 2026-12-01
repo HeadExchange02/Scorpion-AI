@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "scorpion";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0c1120;
+  --color-base-200: #080c18;
+  --color-base-300: #05070f;
+  --color-base-content: #dbe3ef;
+  --color-primary: #7c5cff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #38bdf8;
+  --color-secondary-content: #04121c;
+  --color-accent: #a48cff;
+  --color-accent-content: #0b0720;
+  --color-neutral: #1b2236;
+  --color-neutral-content: #dbe3ef;
+  --color-info: #38bdf8;
+  --color-info-content: #04121c;
+  --color-success: #34d399;
+  --color-success-content: #03140d;
+  --color-warning: #fbbf24;
+  --color-warning-content: #1c1302;
+  --color-error: #f87171;
+  --color-error-content: #1f0505;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.6rem;
+  --radius-box: 0.9rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.admin-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #cbd5e1;
+}

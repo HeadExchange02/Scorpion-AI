@@ -36,7 +36,7 @@ Admin writes must come from `ADMIN_URL` (`BAD_ORIGIN` otherwise).
 - Leads: `GET /leads`, `GET|PATCH|DELETE /leads/:id`, `GET /leads/export.csv` [leads:export]
 - Agents [agents:write]: `GET|POST /agents`, `GET|PATCH|DELETE /agents/:id`, `POST /agents/:id/test`, `POST /agents/:id/move`, `POST /agents/:id/lock-all` [access:write], `GET /agents/:id/runs`
 - Customers: `GET /customers`, `GET /customers/:id`, `PATCH /customers/:id/status` [customers:write]
-- Access [access:write]: `GET|POST /entitlements`, `POST /entitlements/:id/lock|unlock|expiry|revoke`, `GET /entitlements/:id/history`
+- Access [access:write]: `GET|POST /entitlements` (`GET` filters by `userId` or `agentId` and adds `customer: { email, name }` to each row), `POST /entitlements/:id/lock|unlock|expiry|revoke`, `GET /entitlements/:id/history`
 - Orders [orders:write]: `GET|POST /orders` (paid order can grant access for `periodDays`)
 - `GET /audit` [audit:read], `GET /stats`
 

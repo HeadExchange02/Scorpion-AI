@@ -1365,7 +1365,7 @@
     "bn": "বাংলা ও ইংরেজিতে কাজ করেন?"
    },
    "answer": {
-    "en": "Yes. This site is bilingual, and agents can be configured for Bangla, English or mixed conversations with an escalation path when language confidence drops.",
+    "en": "Yes. We work in Bangla and English, and agents can be configured for Bangla, English or mixed conversations with an escalation path when language confidence drops.",
     "bn": "হ্যাঁ। সাইট দ্বিভাষিক, এবং এজেন্ট বাংলা, ইংরেজি বা মিশ্র কথোপকথনের জন্য কনফিগার করা যায়—ভাষায় আত্মবিশ্বাস কমলে এস্কেলেশন পথসহ।"
    },
    "position": 3,
