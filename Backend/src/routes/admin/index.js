@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireStaff } from "../../middleware/auth.js";
+import { revalidateOnContentWrite } from "../../services/revalidate.service.js";
 import { accessRoutes } from "./access.routes.js";
 import { agentsRoutes } from "./agents.routes.js";
 import { contentRoutes } from "./content.routes.js";
@@ -15,6 +16,7 @@ export function adminRoutes({ adminAuth, customerAuth }) {
     res.set({ "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" });
     next();
   });
+  router.use(revalidateOnContentWrite);
   const deps = { adminAuth, customerAuth, staff };
   router.use(teamRoutes(deps));
   router.use(contentRoutes(deps));

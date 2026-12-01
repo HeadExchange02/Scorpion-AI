@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { readFile } from "node:fs/promises";
+import http from "node:http";
+import { setTimeout as wait } from "node:timers/promises";
 import request from "supertest";
 import { ADMIN, FRONTEND, setup, signUpCustomer, staffSignIn, totp } from "./helpers.js";
 
@@ -156,6 +158,13 @@ describe("agents and access (the server-side gate)", () => {
     assert.equal(call.payload.user.id, customer.user.id);
   });
 
+  test("the agent's access list shows who each customer is", async () => {
+    const res = await owner.agent.get(`/api/admin/entitlements?agentId=${agentDoc._id}`);
+    assert.equal(res.status, 200);
+    const row = res.body.data.find((item) => item._id === entitlementId);
+    assert.equal(row.customer.email, customer.user.email);
+  });
+
   test("inputs are validated against the agent's schema", async () => {
     const res = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "x", extra: true } });
     assert.equal(res.status, 400);
@@ -248,6 +257,35 @@ describe("admin content and leads", () => {
     const home = pages.body.data.find((page) => page.slug === "home");
     const res = await owner.agent.post(`/api/admin/pages/${home._id}/sections`).set("origin", ADMIN).send({ type: "cta", primaryCta: { label: { en: "Click" }, href: "javascript:alert(1)" } });
     assert.equal(res.status, 400);
+  });
+
+  test("content writes tell the website to refresh its cache (secret header, successful writes only)", async () => {
+    const hits = [];
+    const site = http.createServer((req, res) => {
+      hits.push({ url: req.url, method: req.method, secret: req.headers["x-revalidate-secret"] });
+      res.writeHead(200).end("{}");
+    });
+    await new Promise((resolve) => site.listen(0, "127.0.0.1", resolve));
+    const { resetEnvCache } = await import("../src/config/env.js");
+    Object.assign(process.env, { REVALIDATE_SECRET: "revalidate-secret-0123456789", FRONTEND_REVALIDATE_URL: `http://127.0.0.1:${site.address().port}` });
+    resetEnvCache();
+    try {
+      const bad = await owner.agent.post("/api/admin/collections/faqs").set("origin", ADMIN).send({});
+      assert.equal(bad.status, 400);
+      await owner.agent.get("/api/admin/settings");
+      await wait(800);
+      assert.equal(hits.length, 0, "failed writes and reads do not revalidate");
+      const saved = await owner.agent.post("/api/admin/collections/faqs").set("origin", ADMIN).send({ question: { en: "Is there a free trial?", bn: "" }, answer: { en: "Ask us.", bn: "" } });
+      assert.equal(saved.status, 201, JSON.stringify(saved.body));
+      await wait(800);
+      assert.equal(hits.length, 1);
+      assert.deepEqual(hits[0], { url: "/api/revalidate", method: "POST", secret: "revalidate-secret-0123456789" });
+    } finally {
+      delete process.env.REVALIDATE_SECRET;
+      delete process.env.FRONTEND_REVALIDATE_URL;
+      resetEnvCache();
+      site.close();
+    }
   });
 
   test("audit log records sensitive actions", async () => {

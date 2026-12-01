@@ -56,7 +56,11 @@ export function accessRoutes({ customerAuth, staff }) {
     if (req.query.agentId && mongoose.isValidObjectId(req.query.agentId)) filter.agentId = req.query.agentId;
     if (req.query.userId) filter.userId = String(req.query.userId);
     const items = await Entitlement.find(filter).populate({ path: "agentId", select: "slug name" }).sort({ updatedAt: -1 }).limit(500).lean();
-    res.json({ data: items.map((item) => ({ ...item, state: entitlementState(item) })) });
+    // Attach each customer's email/name so the admin app can show who has access.
+    const ids = [...new Set(items.map((item) => item.userId))].filter((id) => mongoose.isValidObjectId(id)).map((id) => new mongoose.Types.ObjectId(id));
+    const users = ids.length ? await customers().find({ _id: { $in: ids } }, { projection: { email: 1, name: 1 } }).toArray() : [];
+    const byId = Object.fromEntries(users.map((user) => [String(user._id), { email: user.email, name: user.name }]));
+    res.json({ data: items.map((item) => ({ ...item, state: entitlementState(item), customer: byId[item.userId] ?? null })) });
   });
 
   router.post("/entitlements", staff("access:write"), validate(grantSchema), async (req, res) => {

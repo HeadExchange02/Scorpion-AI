@@ -112,16 +112,19 @@ Goal: the site people see, plus the panel Maisha uses to run it. Both talk only 
 ### 4.1 Frontend: public site (`yourdomain.com`)
 Port the current design and content to JSX: home (built from CMS sections), agents list and detail, solutions,
 services, how it works, portfolio, case studies, pricing, about, blog, contact, privacy, terms, 404, sitemap, robots.
-English and Bangla (`/bn/...` routes with hreflang, if confirmed), a lead form with captcha, SEO metadata, and caching that is
-refreshed when admin publishes.
+English only (decided 2026-12-01: no Bangla pages, no `/bn/` routes; `bn` fields stay in the database for later), a lead
+form with optional captcha (Cloudflare Turnstile), SEO metadata, and caching that is refreshed when admin publishes.
 
 ### 4.2 Admin app (`admin.yourdomain.com`)
 Login → mandatory MFA → dashboard (KPIs, charts). Leads inbox, homepage section editor (add/reorder/hide/duplicate,
 draft→publish, versions), page and SEO editor, catalogue editors, media library (Cloudinary signed uploads), settings, team
 and roles, audit log. `noindex`, its own session, never linked from the public site.
 
+Built (Phase 2): the media library stores https links with alt text; Cloudinary signed uploads are left for later.
+UI: daisyUI in the admin app; the public site keeps its own design CSS.
+
 ### 4.3 Done when
-- The public site matches the current design in both languages, and the lead form reaches the admin inbox and n8n.
+- The public site matches the current design (English), and the lead form reaches the admin inbox and n8n.
 - Admin can change content and see it live without a deploy; MFA cannot be skipped.
 - Both apps deployed to Vercel on their domains.
 
@@ -188,8 +191,8 @@ Goal: let customers (and later Maisha) use Scorpion agents from AI assistants li
 
 1. Code location: should I create a new private GitHub repo?
 2. MongoDB: use your existing Atlas cluster (new database), or a new cluster?
-3. UI library: HeroUI or daisyUI? (needed by Phase 2)
-4. Bangla: separate `/bn/...` addresses for Google, or keep the language cookie?
+3. UI library: HeroUI or daisyUI? → daisyUI for the admin app (Phase 2).
+4. Bangla: separate `/bn/...` addresses for Google, or keep the language cookie? → English-only site for now (2026-12-01).
 5. Payments: manual granting first, or a gateway in the first version?
 6. Customer login: email + password only, or also Google / phone OTP?
 7. Agent use: a form on the site that returns a result, or agents that run in the background (WhatsApp, email…), or both?

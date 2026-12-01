@@ -1,0 +1,63 @@
+import { cache } from "react";
+
+/**
+ * Server-side reads from the Express content API. Responses are cached with
+ * the "content" tag; the API calls /api/revalidate when admin saves, so changes
+ * appear without a deploy. If the API is unreachable the page still renders
+ * with safe fallbacks instead of crashing.
+ */
+const API = () => (process.env.API_INTERNAL_URL || "http://localhost:4000").replace(/\/$/, "");
+export const CONTENT_TAG = "content";
+const REVALIDATE_SECONDS = 300;
+
+async function get(path, fallback) {
+  try {
+    const res = await fetch(`${API()}/api/content${path}`, {
+      next: { revalidate: REVALIDATE_SECONDS, tags: [CONTENT_TAG] },
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 404) return fallback;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    return body?.data ?? fallback;
+  } catch (error) {
+    console.error(`[content] ${path} failed: ${error.message}`);
+    return fallback;
+  }
+}
+
+export const FALLBACK_SETTINGS = {
+  brandName: "Scorpion AI",
+  tagline: { en: "Your Business. Powered by AI Agents." },
+  contactEmail: "",
+  contactPhone: "",
+  whatsappNumber: "",
+  bookingUrl: "",
+  location: { en: "" },
+  socials: [],
+  seo: {
+    title: { en: "Scorpion AI — Your Business. Powered by AI Agents." },
+    description: { en: "Scorpion AI designs, deploys and manages AI agents, automation workflows and digital business systems." },
+  },
+  footerNote: { en: "" },
+  pricingNote: { en: "" },
+  announcement: { en: "" },
+  announcementEnabled: false,
+  accentColor: "#7c5cff",
+};
+
+export const getSettings = cache(async () => ({ ...FALLBACK_SETTINGS, ...(await get("/settings", {})) }));
+export const getPage = cache((slug) => get(`/pages/${encodeURIComponent(slug)}`, null));
+export const getAgents = cache(() => get("/agents", []));
+export const getAgent = cache((slug) => get(`/agents/${encodeURIComponent(slug)}`, null));
+export const getCollection = cache((collection) => get(`/${collection}`, []));
+export const getItem = cache((collection, slug) => get(`/${collection}/${encodeURIComponent(slug)}`, null));
+
+export const getServices = () => getCollection("services");
+export const getPricingPlans = () => getCollection("pricing");
+export const getPortfolioItems = () => getCollection("portfolio");
+export const getCaseStudies = () => getCollection("case-studies");
+export const getTestimonials = () => getCollection("testimonials");
+export const getFaqs = () => getCollection("faqs");
+export const getPosts = () => getCollection("posts");
