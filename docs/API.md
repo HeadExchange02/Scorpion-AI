@@ -25,6 +25,14 @@ Admin writes must come from `ADMIN_URL` (`BAD_ORIGIN` otherwise).
 - `POST /api/agents/:slug/run` `{ input }` → `200 { runId, status: "succeeded", output }` or `202 { runId, status: "queued" }`.
   Denied with `403` and code `ACCESS_NONE | ACCESS_LOCKED | ACCESS_EXPIRED | ACCESS_SCHEDULED | ACCESS_REVOKED | AGENT_UNAVAILABLE`.
 - `GET /api/me/runs`, `GET /api/me/runs/:id`
+- `GET /api/me/orders` → `[{ id, agent: { slug, name }, amount, method, status, reference, periodDays, createdAt }]`
+
+## Payments (bKash, see `docs/payments-bkash.md`)
+- `GET /api/payments/config` → `{ bkash: true|false }`
+- `POST /api/payments/bkash/checkout` `{ agentSlug }` (customer session, from `FRONTEND_URL`) → `{ orderId, bkashURL }`.
+  Errors: `NOT_PURCHASABLE` 409, `ALREADY_OWNED` 409, `ACCESS_ON_HOLD` 403 (locked/revoked), `PAYMENTS_DISABLED` 503.
+- `GET /api/payments/bkash/callback?paymentID=&status=` (bKash redirects the browser here) → 303 to
+  `FRONTEND_URL/portal/payment?result=paid|cancelled|failed|pending|unknown&agent=&order=`
 
 ## Admin (`/api/admin`, staff session + MFA; permission in brackets)
 - Own account: `GET /me`, `POST /me/password`
@@ -37,7 +45,7 @@ Admin writes must come from `ADMIN_URL` (`BAD_ORIGIN` otherwise).
 - Agents [agents:write]: `GET|POST /agents`, `GET|PATCH|DELETE /agents/:id`, `POST /agents/:id/test`, `POST /agents/:id/move`, `POST /agents/:id/lock-all` [access:write], `GET /agents/:id/runs`
 - Customers: `GET /customers`, `GET /customers/:id`, `PATCH /customers/:id/status` [customers:write]
 - Access [access:write]: `GET|POST /entitlements` (`GET` filters by `userId` or `agentId` and adds `customer: { email, name }` to each row), `POST /entitlements/:id/lock|unlock|expiry|revoke`, `GET /entitlements/:id/history`
-- Orders [orders:write]: `GET|POST /orders` (paid order can grant access for `periodDays`)
+- Orders [orders:write]: `GET|POST /orders` (paid order can grant access for `periodDays`), `POST /orders/:id/recheck` (asks bKash about a pending online order and grants access if it was paid)
 - `GET /audit` [audit:read], `GET /stats`
 
 ## n8n callback

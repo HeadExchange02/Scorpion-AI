@@ -1817,7 +1817,7 @@
       "name": "orders",
       "model": "Order",
       "owner": "app",
-      "note": "Payments (manual for now)",
+      "note": "Payments (manual by admin, or bKash checkout)",
       "validator": {
         "$jsonSchema": {
           "bsonType": "object",
@@ -1887,6 +1887,7 @@
                 "paid",
                 "refunded",
                 "cancelled",
+                "failed",
                 null
               ]
             },
@@ -1910,6 +1911,59 @@
                 "string",
                 "null"
               ]
+            },
+            "gateway": {
+              "bsonType": "object",
+              "properties": {
+                "provider": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "paymentId": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "invoice": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "trxId": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "transactionStatus": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "payerAccount": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastError": {
+                  "bsonType": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "completedAt": {
+                  "bsonType": [
+                    "date",
+                    "null"
+                  ]
+                }
+              }
             },
             "_id": {
               "bsonType": [
@@ -1944,6 +1998,19 @@
             "status": 1
           },
           "options": {}
+        },
+        {
+          "key": {
+            "gateway.paymentId": 1
+          },
+          "options": {
+            "unique": true,
+            "partialFilterExpression": {
+              "gateway.paymentId": {
+                "$type": "string"
+              }
+            }
+          }
         }
       ]
     },

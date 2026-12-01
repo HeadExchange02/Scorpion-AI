@@ -5,7 +5,8 @@ import { ArrowLink, AvailabilityBadge, Badge, ButtonLink, Container, Section, Se
 import { PageIntro } from "@/components/site/PageIntro";
 import { AgentCard, accentFor } from "@/components/site/cards";
 import { CtaBand } from "@/components/site/CtaBand";
-import { getAgent, getAgents, getSettings } from "@/lib/content";
+import { BuyButton } from "@/components/portal/BuyButton";
+import { getAgent, getAgents, getPaymentsConfig, getSettings } from "@/lib/content";
 import { formatMoney, t, tl } from "@/lib/format";
 
 export const revalidate = 300;
@@ -32,12 +33,14 @@ const BILLING = { month: "/ month", year: "/ year", one_time: "one-time", custom
 
 export default async function AgentDetailPage({ params }) {
   const { slug } = await params;
-  const [agent, agents, settings] = await Promise.all([getAgent(slug), getAgents(), getSettings()]);
+  const [agent, agents, settings, payments] = await Promise.all([getAgent(slug), getAgents(), getSettings(), getPaymentsConfig()]);
   if (!agent) notFound();
 
   const available = agent.availability === "available";
   const related = agents.filter((item) => item.id !== agent.id).slice(0, 3);
   const useCases = tl(agent.useCases);
+  // Same rule as the API (it checks again): available, priced in BDT, standard billing.
+  const buyable = payments.bkash && available && agent.price?.amount > 0 && (agent.price?.currency ?? "BDT") === "BDT" && ["month", "year", "one_time"].includes(agent.billing);
 
   return (
     <>
@@ -114,13 +117,27 @@ export default async function AgentDetailPage({ params }) {
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            {buyable ? (
+              <div className="card p-5">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">Buy this agent</p>
+                <p className="mt-2 text-2xl font-semibold text-white">
+                  {formatMoney(agent.price)} <span className="text-[0.85rem] font-medium text-[#9aa8bd]">{BILLING[agent.billing] ?? ""}</span>
+                </p>
+                <p className="mt-2 text-[0.85rem] leading-relaxed text-[#9aa8bd]">{agent.billing === "one_time" ? "Pay once and keep access." : `Access for ${agent.billing === "year" ? "1 year" : "30 days"}. Renew any time; unused days carry over.`}</p>
+                <BuyButton slug={agent.slug} className="mt-4" returnTo={`/agents/${agent.slug}`} />
+                <p className="mt-3 text-[0.72rem] leading-relaxed text-[#6f7d92]">You pay on bKash&apos;s secure page. The agent unlocks in your account as soon as bKash confirms the payment.</p>
+                <Link href="/portal" className="mt-3 inline-block text-[0.8rem] text-[#c2b4ff] hover:text-white">
+                  Already bought it? Open My agents
+                </Link>
+              </div>
+            ) : null}
             <div className="card p-5">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">Request this agent</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">{buyable ? "Need something custom?" : "Request this agent"}</p>
               <p className="mt-2 text-[0.87rem] leading-relaxed text-[#9aa8bd]">{available ? "Tell us the job to be done — we reply within one business day." : "Join the early-access list and we will contact you when it is ready."}</p>
-              <ButtonLink href={`/contact?agent=${agent.slug}`} className="mt-4 w-full">
-                {available ? "Request this agent" : "Request early access"}
+              <ButtonLink href={`/contact?agent=${agent.slug}`} variant={buyable ? "secondary" : "primary"} className="mt-4 w-full">
+                {available ? (buyable ? "Talk to us" : "Request this agent") : "Request early access"}
               </ButtonLink>
-              <p className="mt-3 text-[0.72rem] leading-relaxed text-[#6f7d92]">Access is granted to your account after purchase is confirmed. There is no instant online checkout yet.</p>
+              {!buyable ? <p className="mt-3 text-[0.72rem] leading-relaxed text-[#6f7d92]">Access is granted to your account after purchase is confirmed.</p> : null}
             </div>
             {related.length > 0 ? (
               <div className="card p-5">

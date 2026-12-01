@@ -24,7 +24,7 @@ To create everything in Atlas: `mongosh "<Atlas URI>" --file docs/database/creat
 | `leadactivities` | Lead status changes and notes | app (Mongoose) |
 | `leads` | Contact form enquiries | app (Mongoose) |
 | `mediaassets` | Media library (image/video URLs) | app (Mongoose) |
-| `orders` | Payments (manual for now) | app (Mongoose) |
+| `orders` | Payments (manual by admin, or bKash checkout) | app (Mongoose) |
 | `pages` | Pages with embedded homepage sections | app (Mongoose) |
 | `portfolioitems` | Portfolio items | app (Mongoose) |
 | `posts` | Blog posts | app (Mongoose) |
@@ -381,7 +381,7 @@ Indexes: `{"deletedAt":1}`
 
 ## `orders`
 
-Payments (manual for now)
+Payments (manual by admin, or bKash checkout)
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -392,14 +392,23 @@ Payments (manual for now)
 | `amount.currency` | string | null |  |
 | `method` | string | null (manual, bkash, nagad, bank, card, sslcommerz, stripe, other) |  |
 | `reference` | string | null |  |
-| `status` | string | null (pending, paid, refunded, cancelled) |  |
+| `status` | string | null (pending, paid, refunded, cancelled, failed) |  |
 | `periodDays` | number | null |  |
 | `note` | string | null |  |
 | `recordedBy` | string | null |  |
+| `gateway` | object |  |
+| `gateway.provider` | string | null |  |
+| `gateway.paymentId` | string | null |  |
+| `gateway.invoice` | string | null |  |
+| `gateway.trxId` | string | null |  |
+| `gateway.transactionStatus` | string | null |  |
+| `gateway.payerAccount` | string | null |  |
+| `gateway.lastError` | string | null |  |
+| `gateway.completedAt` | date | null |  |
 | `createdAt` | date | null |  |
 | `updatedAt` | date | null |  |
 
-Indexes: `{"userId":1}`, `{"status":1}`
+Indexes: `{"userId":1}`, `{"status":1}`, `{"gateway.paymentId":1}` unique (active docs only)
 
 ## `pages`
 

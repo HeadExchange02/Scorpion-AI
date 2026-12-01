@@ -36,7 +36,7 @@ export function requireCustomer(customerAuth, { scope } = {}) {
       const session = await customerAuth.api.getSession({ headers: fromNodeHeaders(req.headers) });
       if (!session) throw unauthorized();
       if (session.user.status && session.user.status !== "active") throw forbidden("This account is disabled. Contact support.");
-      req.customer = { id: session.user.id, email: session.user.email, name: session.user.name, via: "session" };
+      req.customer = { id: session.user.id, email: session.user.email, name: session.user.name, phone: session.user.phone ?? "", company: session.user.company ?? "", via: "session" };
       next();
     } catch (error) {
       next(error);

@@ -9,6 +9,7 @@ import { apiLimiter } from "./middleware/rateLimit.js";
 import { adminRoutes } from "./routes/admin/index.js";
 import { customerRoutes } from "./routes/customer.routes.js";
 import { hooksRoutes } from "./routes/hooks.routes.js";
+import { paymentsRoutes } from "./routes/payments.routes.js";
 import { publicRoutes } from "./routes/public.routes.js";
 
 /**
@@ -48,6 +49,7 @@ export function createApp({ customerAuth, adminAuth }) {
 
   app.use("/api", publicRoutes());
   app.use("/api", customerRoutes({ customerAuth }));
+  app.use("/api", paymentsRoutes({ customerAuth }));
   app.use("/api/admin", adminRoutes({ adminAuth, customerAuth }));
 
   app.use(notFoundHandler);
