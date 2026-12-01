@@ -26,12 +26,18 @@ npm run setup     # installs everything; creates Backend/.env, Frontend/.env.loc
 # open Backend/.env: set MONGODB_URI (Atlas), SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
 npm run migrate   # create collections/indexes (versioned migrations)
 npm run seed      # site content + first super admin (refuses weak passwords)
-npm run dev       # API :4000, website http://localhost:3000, admin http://localhost:3001
+npm run dev       # starts all three: API :4000, website http://localhost:3000, admin http://localhost:3001
 npm test          # 30 API tests on an in-memory MongoDB
 npm run build     # production build of the website and the admin app
 ```
 
 `MONGODB_DB=scorpion_ai` on the Atlas cluster.
+
+`npm run dev` first checks that setup is done and that ports 4000, 3000 and 3001 are free, and warns if
+`MONGODB_URI` still points to a local MongoDB that is not running. To start one part only: `npm run dev:api`,
+`npm run dev:web` or `npm run dev:admin`. After `git pull`, run `npm install` (updates every part) and `npm run migrate`.
+Env files (`Backend/.env`, `Frontend/.env.local`, `Admin/.env.local`) are never in git; `npm run setup` makes them from
+the `.env.example` files.
 
 ### Database schema
 

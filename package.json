@@ -8,10 +8,16 @@
     "predev": "node scripts/check-setup.mjs",
     "dev": "concurrently -n api,web,admin -c magenta,cyan,yellow \"npm --prefix Backend run dev\" \"npm --prefix Frontend run dev\" \"npm --prefix Admin run dev\"",
     "dev:api": "npm --prefix Backend run dev",
+    "dev:web": "npm --prefix Frontend run dev",
+    "dev:admin": "npm --prefix Admin run dev",
     "build": "npm --prefix Frontend run build && npm --prefix Admin run build",
     "test": "npm --prefix Backend test",
     "seed": "npm --prefix Backend run seed",
-    "migrate": "npm --prefix Backend run migrate"
+    "migrate": "npm --prefix Backend run migrate",
+    "migrate:status": "npm --prefix Backend run migrate:status",
+    "migrate:down": "npm --prefix Backend run migrate:down",
+    "migrate:create": "npm --prefix Backend run migrate:create --",
+    "schema:export": "npm --prefix Backend run schema:export"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
