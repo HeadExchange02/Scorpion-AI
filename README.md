@@ -6,6 +6,8 @@ access (grant, lock, unlock, expiry) on the server. English public website and a
 **Status:** Phase 1 (server and database), Phase 2 (public website + admin app) and Phase 3 (customer portal, agent
 run form, bKash payments) are built. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
 
+**Project log:** [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md) records what is built in each part, what is pending, and a dated change log. Every change must add an entry there in the same commit or PR.
+
 The public website is **English only** (decision 2026-12-01). The database keeps its `{ en, bn }` fields, and the admin
 app edits the English text and leaves any Bangla text untouched, so Bangla can be added later without a migration.
 
@@ -14,7 +16,7 @@ Backend/   Express 5 + MongoDB (Mongoose) + Better Auth — REST API          (P
 Frontend/  Next.js public site + customer portal                           (Phase 2 + 3, done)
 Admin/     Next.js admin app on admin.yourdomain.com                          (Phase 2, done)
 MCP/       MCP server, reserved                                               (later)
-docs/      PLAN.md, API.md, n8n.md
+docs/      PROJECT_LOG.md, PLAN.md, API.md, n8n.md, payments, database schema
 ```
 
 ## Run locally
