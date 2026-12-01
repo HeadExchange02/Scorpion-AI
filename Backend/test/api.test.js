@@ -1,0 +1,258 @@
+import assert from "node:assert/strict";
+import { after, before, describe, test } from "node:test";
+import { readFile } from "node:fs/promises";
+import request from "supertest";
+import { ADMIN, FRONTEND, setup, signUpCustomer, staffSignIn, totp } from "./helpers.js";
+
+const OWNER = { email: "owner@example.com", password: "Owner-Strong-Pass-2026!", name: "Owner" };
+let ctx;
+let owner; // { agent, secret }
+let customer; // { agent, user }
+let agentDoc;
+
+before(async () => {
+  ctx = await setup();
+  const { seedContent, seedSuperAdmin } = await import("../scripts/seed.js");
+  const data = JSON.parse(await readFile(new URL("../scripts/seed-data/content.json", import.meta.url), "utf8"));
+  await seedContent(data);
+  await seedSuperAdmin(ctx.adminAuth, OWNER);
+});
+after(async () => ctx?.teardown());
+
+describe("public API", () => {
+  test("health reports the database", async () => {
+    const res = await request(ctx.app).get("/api/health");
+    assert.equal(res.status, 200);
+    assert.equal(res.body.database, "connected");
+  });
+
+  test("seeded content is served, published only, without n8n details", async () => {
+    const home = await request(ctx.app).get("/api/content/pages/home");
+    assert.equal(home.status, 200);
+    assert.ok(home.body.data.sections.length >= 5);
+    const agents = await request(ctx.app).get("/api/content/agents");
+    assert.equal(agents.body.data.length, 8);
+    assert.ok(agents.body.data.every((agent) => agent.n8n === undefined));
+    const services = await request(ctx.app).get("/api/content/services");
+    assert.equal(services.body.data.length, 9);
+    const missing = await request(ctx.app).get("/api/content/nope");
+    assert.equal(missing.status, 404);
+  });
+
+  test("lead form: validation, honeypot, timing, success + n8n notification", async () => {
+    const base = { name: "Ayesha", email: "ayesha@example.com", message: "We need a support agent for WhatsApp.", consent: true, elapsedMs: 8000 };
+    assert.equal((await request(ctx.app).post("/api/leads").send({ ...base, consent: false })).status, 400);
+    assert.equal((await request(ctx.app).post("/api/leads").send({ ...base, elapsedMs: 0 })).status, 400, "missing timer counts as too fast");
+    const honeypot = await request(ctx.app).post("/api/leads").send({ ...base, website: "spam.com" });
+    assert.equal(honeypot.status, 201);
+    const ok = await request(ctx.app).post("/api/leads").send(base);
+    assert.equal(ok.status, 201);
+    const { Lead } = await import("../src/models/index.js");
+    assert.equal(await Lead.countDocuments(), 1, "honeypot lead is not saved");
+    const lead = await Lead.findOne().lean();
+    assert.equal(lead.notificationStatus, "sent");
+    assert.ok(ctx.n8n.calls.some((call) => call.url === "/lead" && call.signatureValid));
+  });
+});
+
+describe("admin auth: separate session, mandatory MFA", () => {
+  test("owner without MFA is blocked from admin APIs", async () => {
+    const { agent } = await staffSignIn(ctx.app, { ...OWNER, enableMfa: false });
+    const me = await agent.get("/api/admin/me");
+    assert.equal(me.status, 200, "onboarding route works before MFA");
+    const stats = await agent.get("/api/admin/stats");
+    assert.equal(stats.status, 403);
+    assert.equal(stats.body.error.code, "MFA_REQUIRED");
+  });
+
+  test("after TOTP setup the owner can use admin APIs; sign-in then requires the code", async () => {
+    owner = await staffSignIn(ctx.app, OWNER);
+    assert.equal((await owner.agent.get("/api/admin/stats")).status, 200);
+    const fresh = request.agent(ctx.app);
+    const first = await fresh.post("/api/admin-auth/sign-in/email").set("origin", ADMIN).send({ email: OWNER.email, password: OWNER.password });
+    assert.equal(first.body.twoFactorRedirect, true);
+    assert.equal((await fresh.get("/api/admin/stats")).status, 401, "no session before the second factor");
+    await fresh.post("/api/admin-auth/two-factor/verify-totp").set("origin", ADMIN).send({ code: totp(owner.secret) });
+    assert.equal((await fresh.get("/api/admin/stats")).status, 200);
+  });
+
+  test("MFA cannot be switched off and admin sign-up is closed", async () => {
+    const disable = await owner.agent.post("/api/admin-auth/two-factor/disable").set("origin", ADMIN).send({ password: OWNER.password });
+    assert.equal(disable.status, 403);
+    const signUp = await request(ctx.app).post("/api/admin-auth/sign-up/email").set("origin", ADMIN).send({ email: "x@example.com", password: "whatever-long-pass", name: "x" });
+    assert.equal(signUp.status, 403);
+  });
+
+  test("cross-site writes to admin APIs are rejected", async () => {
+    const res = await owner.agent.post("/api/admin/media").set("origin", "https://evil.example").send({ url: "https://x.com/a.png", alt: { en: "alt text" } });
+    assert.equal(res.status, 403);
+    assert.equal(res.body.error.code, "BAD_ORIGIN");
+  });
+
+  test("invited staff must change the temporary password; admins cannot create admins", async () => {
+    const invite = await owner.agent.post("/api/admin/team").set("origin", ADMIN).send({ email: "admin2@example.com", name: "Second Admin", role: "ADMIN" });
+    assert.equal(invite.status, 201);
+    const temp = invite.body.data.temporaryPassword;
+    assert.ok(temp.length >= 20);
+    const admin2 = await staffSignIn(ctx.app, { email: "admin2@example.com", password: temp });
+    const blocked = await admin2.agent.get("/api/admin/stats");
+    assert.equal(blocked.body.error.code, "PASSWORD_CHANGE_REQUIRED");
+    const changed = await admin2.agent.post("/api/admin/me/password").set("origin", ADMIN).send({ currentPassword: temp, newPassword: "Admin2-New-Password-99" });
+    assert.equal(changed.status, 200, JSON.stringify(changed.body));
+    assert.equal((await admin2.agent.get("/api/admin/stats")).status, 200);
+
+    const peer = await admin2.agent.post("/api/admin/team").set("origin", ADMIN).send({ email: "admin3@example.com", name: "Third", role: "ADMIN" });
+    assert.equal(peer.status, 403);
+    const staffInvite = await admin2.agent.post("/api/admin/team").set("origin", ADMIN).send({ email: "staff1@example.com", name: "Staff One", role: "STAFF" });
+    assert.equal(staffInvite.status, 201);
+    const promote = await admin2.agent.patch(`/api/admin/team/${staffInvite.body.data.id}`).set("origin", ADMIN).send({ role: "ADMIN" });
+    assert.equal(promote.status, 403, "admin cannot promote staff to admin");
+  });
+
+  test("a customer session never works on admin routes", async () => {
+    customer = await signUpCustomer(ctx.app, { email: "buyer@example.com" });
+    assert.equal((await customer.agent.get("/api/admin/stats")).status, 401);
+  });
+});
+
+describe("agents and access (the server-side gate)", () => {
+  test("admin registers a finished n8n workflow as an agent", async () => {
+    const res = await owner.agent.post("/api/admin/agents").set("origin", ADMIN).send({
+      slug: "faq-bot",
+      name: "FAQ Bot",
+      tagline: { en: "Answers questions", bn: "" },
+      description: { en: "Test agent", bn: "" },
+      capabilities: { en: [], bn: [] },
+      useCases: { en: [], bn: [] },
+      status: "published",
+      availability: "available",
+      n8n: { webhookPath: "webhook/faq-bot" },
+      inputSchema: { type: "object", required: ["question"], properties: { question: { type: "string", minLength: 3, maxLength: 500 } }, additionalProperties: false },
+    });
+    assert.equal(res.status, 201, JSON.stringify(res.body));
+    agentDoc = res.body.data;
+    const publicAgent = await request(ctx.app).get("/api/content/agents/faq-bot");
+    assert.equal(publicAgent.body.data.n8n, undefined, "webhook path never public");
+  });
+
+  test("a customer who has not bought the agent is refused", async () => {
+    const res = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "Hello there" } });
+    assert.equal(res.status, 403);
+    assert.equal(res.body.error.code, "ACCESS_NONE");
+  });
+
+  let entitlementId;
+  test("after admin grants access the run goes to n8n (signed) and returns the result", async () => {
+    const grant = await owner.agent.post("/api/admin/entitlements").set("origin", ADMIN).send({ userId: customer.user.id, agentId: agentDoc._id, durationDays: 30 });
+    assert.equal(grant.status, 201, JSON.stringify(grant.body));
+    entitlementId = grant.body.data._id;
+    const mine = await customer.agent.get("/api/me/agents");
+    assert.equal(mine.body.data[0].state, "active");
+    const run = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "Hello there" } });
+    assert.equal(run.status, 200, JSON.stringify(run.body));
+    assert.equal(run.body.data.output.reply, "Echo: Hello there");
+    const call = ctx.n8n.calls.find((item) => item.url === "/webhook/faq-bot");
+    assert.ok(call.signatureValid);
+    assert.equal(call.payload.user.id, customer.user.id);
+  });
+
+  test("inputs are validated against the agent's schema", async () => {
+    const res = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "x", extra: true } });
+    assert.equal(res.status, 400);
+  });
+
+  test("lock → refused, unlock → allowed, expired → refused (enforced on the server)", async () => {
+    const run = () => customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "Again please" } });
+    await owner.agent.post(`/api/admin/entitlements/${entitlementId}/lock`).set("origin", ADMIN).send({ reason: "Payment overdue" });
+    let res = await run();
+    assert.equal(res.status, 403);
+    assert.equal(res.body.error.code, "ACCESS_LOCKED");
+    await owner.agent.post(`/api/admin/entitlements/${entitlementId}/unlock`).set("origin", ADMIN).send({});
+    assert.equal((await run()).status, 200);
+    const { Entitlement } = await import("../src/models/index.js");
+    await Entitlement.updateOne({ _id: entitlementId }, { startsAt: new Date(Date.now() - 2 * 86_400_000) });
+    await owner.agent.post(`/api/admin/entitlements/${entitlementId}/expiry`).set("origin", ADMIN).send({ expiresAt: new Date(Date.now() - 60_000).toISOString() });
+    res = await run();
+    assert.equal(res.status, 403);
+    assert.equal(res.body.error.code, "ACCESS_EXPIRED");
+    const history = await owner.agent.get(`/api/admin/entitlements/${entitlementId}/history`);
+    assert.deepEqual(history.body.data.map((event) => event.action).reverse(), ["grant", "lock", "unlock", "set_expiry"]);
+  });
+
+  test("manual order grants access for the paid period", async () => {
+    const res = await owner.agent.post("/api/admin/orders").set("origin", ADMIN).send({ userId: customer.user.id, agentId: agentDoc._id, amount: { amount: 150000, currency: "BDT" }, method: "bkash", reference: "TX123", periodDays: 30 });
+    assert.equal(res.status, 201, JSON.stringify(res.body));
+    assert.equal(res.body.data.entitlement.status, "active");
+    const run = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "Paid now" } });
+    assert.equal(run.status, 200);
+  });
+
+  test("API keys (for the future MCP server) use the same gate", async () => {
+    const { ApiKey } = await import("../src/models/index.js");
+    const { sha256 } = await import("../src/utils/crypto.js");
+    const raw = "sk_test_customer_key_123";
+    await ApiKey.create({ ownerType: "customer", ownerId: customer.user.id, name: "test", prefix: "sk_test", keyHash: sha256(raw), scopes: ["agents:run"] });
+    const res = await request(ctx.app).post("/api/agents/faq-bot/run").set("authorization", `Bearer ${raw}`).send({ input: { question: "From a key" } });
+    assert.equal(res.status, 200);
+    const bad = await request(ctx.app).post("/api/agents/faq-bot/run").set("authorization", "Bearer sk_wrong").send({ input: { question: "From a key" } });
+    assert.equal(bad.status, 401);
+  });
+
+  test("async agents finish through a signed n8n callback only", async () => {
+    await owner.agent.patch(`/api/admin/agents/${agentDoc._id}`).set("origin", ADMIN).send({ runMode: "async", n8n: { webhookPath: "webhook/async-bot" } });
+    const queued = await customer.agent.post("/api/agents/faq-bot/run").set("origin", FRONTEND).send({ input: { question: "Long job" } });
+    assert.equal(queued.status, 202);
+    const runId = queued.body.data.runId;
+    const body = JSON.stringify({ runId, status: "succeeded", output: { done: true } });
+    const forged = await request(ctx.app).post("/api/hooks/n8n/run-complete").set("content-type", "application/json").set("x-scorpion-timestamp", String(Math.floor(Date.now() / 1000))).set("x-scorpion-signature", "bad").send(body);
+    assert.equal(forged.status, 401);
+    const { signPayload } = await import("../src/services/n8n.service.js");
+    const { timestamp, signature } = signPayload(body);
+    const ok = await request(ctx.app).post("/api/hooks/n8n/run-complete").set("content-type", "application/json").set("x-scorpion-timestamp", String(timestamp)).set("x-scorpion-signature", signature).send(body);
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    const run = await customer.agent.get(`/api/me/runs/${runId}`);
+    assert.equal(run.body.data.status, "succeeded");
+    assert.deepEqual(run.body.data.output, { done: true });
+  });
+
+  test("suspended customers lose access immediately", async () => {
+    await owner.agent.patch(`/api/admin/customers/${customer.user.id}/status`).set("origin", ADMIN).send({ status: "suspended" });
+    assert.equal((await customer.agent.get("/api/me/agents")).status, 401);
+  });
+});
+
+describe("admin content and leads", () => {
+  test("CSV export neutralises formulas from public input", async () => {
+    await request(ctx.app).post("/api/leads").send({ name: "=HYPERLINK(\"http://evil\")", email: "evil@example.com", message: "Totally normal message", consent: true, elapsedMs: 9000 });
+    const csv = await owner.agent.get("/api/admin/leads/export.csv");
+    assert.equal(csv.status, 200);
+    assert.ok(csv.text.includes(`"'=HYPERLINK(""http://evil"")"`));
+  });
+
+  test("catalogue CRUD with draft → publish and soft delete", async () => {
+    const created = await owner.agent.post("/api/admin/collections/faqs").set("origin", ADMIN).send({ question: { en: "Do you offer refunds?", bn: "" }, answer: { en: "Within 7 days.", bn: "" } });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const id = created.body.data._id;
+    let faqs = await request(ctx.app).get("/api/content/faqs");
+    assert.ok(!faqs.body.data.some((faq) => faq._id === id), "draft is hidden");
+    await owner.agent.patch(`/api/admin/collections/faqs/${id}`).set("origin", ADMIN).send({ status: "published" });
+    faqs = await request(ctx.app).get("/api/content/faqs");
+    assert.ok(faqs.body.data.some((faq) => faq._id === id));
+    await owner.agent.delete(`/api/admin/collections/faqs/${id}`).set("origin", ADMIN);
+    faqs = await request(ctx.app).get("/api/content/faqs");
+    assert.ok(!faqs.body.data.some((faq) => faq._id === id));
+  });
+
+  test("section links reject javascript: URLs", async () => {
+    const pages = await owner.agent.get("/api/admin/pages");
+    const home = pages.body.data.find((page) => page.slug === "home");
+    const res = await owner.agent.post(`/api/admin/pages/${home._id}/sections`).set("origin", ADMIN).send({ type: "cta", primaryCta: { label: { en: "Click" }, href: "javascript:alert(1)" } });
+    assert.equal(res.status, 400);
+  });
+
+  test("audit log records sensitive actions", async () => {
+    const res = await owner.agent.get("/api/admin/audit");
+    const actions = new Set(res.body.data.map((entry) => entry.action));
+    for (const action of ["team.invite", "access.grant", "access.lock", "agent.create", "lead.export", "order.create"]) assert.ok(actions.has(action), action);
+  });
+});

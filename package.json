@@ -1,0 +1,14 @@
+{
+  "name": "scorpion-ai",
+  "private": true,
+  "description": "Scorpion AI: Backend (Express + MongoDB), Frontend and Admin (Next.js). Root orchestration only.",
+  "scripts": {
+    "install:all": "npm install && npm --prefix Backend install",
+    "dev": "concurrently -n api -c magenta \"npm --prefix Backend run dev\"",
+    "test": "npm --prefix Backend test",
+    "seed": "npm --prefix Backend run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

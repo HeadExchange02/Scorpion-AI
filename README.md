@@ -1,0 +1,44 @@
+# Scorpion AI
+
+AI agents platform: customers buy agents (each one an n8n workflow) and run only what they bought; admin controls
+access (grant, lock, unlock, expiry) on the server. Bilingual (English / Bangla) public site and a separate admin app.
+
+**Status:** Phase 1 (server and database) built and tested. Phase 2 (website + admin app) and Phase 3 (customer portal,
+selling) are next. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
+
+```
+Backend/   Express 5 + MongoDB (Mongoose) + Better Auth — REST API          (Phase 1, done)
+Frontend/  Next.js public site + customer portal                             (Phase 2–3)
+Admin/     Next.js admin app on admin.yourdomain.com                          (Phase 2)
+MCP/       MCP server, reserved                                               (later)
+docs/      PLAN.md, API.md, n8n.md
+```
+
+## Run locally
+
+```bash
+npm install && npm --prefix Backend install
+cp Backend/.env.example Backend/.env     # fill MONGODB_URI, the two auth secrets, SEED_ADMIN_*
+npm run seed                             # content + first super admin (refuses weak passwords)
+npm run dev                              # API on http://localhost:4000
+npm test                                 # 27 tests, uses an in-memory MongoDB
+```
+
+Generate secrets with `openssl rand -base64 48`. `MONGODB_DB=scorpion_ai` on the Atlas cluster.
+
+## Security model (Phase 1)
+
+- Two separate Better Auth instances: customers (`/api/auth`) and staff (`/api/admin-auth`), different secrets, cookies and collections.
+- Staff: invite-only, strong one-time temporary password, forced change on first sign-in, **TOTP 2FA mandatory** (cannot be disabled; only a super admin can reset it), role hierarchy (staff can only manage ranks below them), last-super-admin protection, sessions revoked on disable/role change.
+- Agent runs: every call checks the entitlement in the database (active, started, not expired, not locked) before n8n is called; n8n URLs never reach the browser; requests to n8n and callbacks are HMAC-signed.
+- Rate limits per IP (lead form, auth) and per user (agent runs); trusted client IP only (`TRUST_PROXY_HOPS` / `CLIENT_IP_HEADER`).
+- Zod validation everywhere; links restricted to https/mailto/tel/relative; CSV export neutralises formulas; Helmet headers + strict CSP for the API; audit log for sensitive actions.
+- Seed has no default password and refuses weak ones.
+
+## Deploy the API (Render / Railway)
+
+1. Atlas: create database user + allow the host's IPs; connection string → `MONGODB_URI`, `MONGODB_DB=scorpion_ai`.
+2. New web service from this repo, root `Backend`, build `npm ci`, start `npm start`, health check `/api/health`.
+3. Env: everything in `Backend/.env.example` with https URLs, `NODE_ENV=production`, `TRUST_PROXY_HOPS=1`, a 32+ char `N8N_SIGNING_SECRET`.
+4. Run `npm run seed` once (Render shell), sign in to the admin app, set up 2FA.
+5. Recommended: put the Frontend and Admin apps in front of the API with a `/api` rewrite so each app's cookies stay on its own domain (Phase 2).

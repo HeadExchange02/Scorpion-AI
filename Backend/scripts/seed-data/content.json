@@ -1,0 +1,1512 @@
+{
+ "siteSettings": [
+  {
+   "id": "id1",
+   "brandName": "Scorpion AI",
+   "tagline": {
+    "en": "Your Business. Powered by AI Agents.",
+    "bn": "আপনার ব্যবসা। এআই এজেন্টের শক্তিতে।"
+   },
+   "announcementEnabled": true,
+   "announcement": {
+    "en": "Phase 1 is live. New agent builds are open for scoping calls.",
+    "bn": "ফেজ ১ চালু হয়েছে। নতুন এজেন্ট প্রকল্পের স্কোপিং কল নেওয়া হচ্ছে।"
+   },
+   "contactEmail": "hello@scorpion.ai",
+   "contactPhone": null,
+   "whatsappNumber": "",
+   "bookingUrl": "",
+   "location": {
+    "en": "Remote-first · Bangladesh",
+    "bn": "রিমোট-ফার্স্ট · বাংলাদেশ"
+   },
+   "socials": [],
+   "seoTitle": {
+    "en": "Scorpion AI — Your Business. Powered by AI Agents.",
+    "bn": "স্করপিয়ন এআই — আপনার ব্যবসা। এআই এজেন্টের শক্তিতে।"
+   },
+   "seoDescription": {
+    "en": "Scorpion AI designs, deploys and manages AI agents, automation workflows and digital business systems that help you get customers, sell, support and operate smarter.",
+    "bn": "স্করপিয়ন এআই এআই এজেন্ট, অটোমেশন ওয়ার্কফ্লো ও ডিজিটাল ব্যবসায়িক সিস্টেম ডিজাইন, ডিপ্লয় ও ম্যানেজ করে—যাতে আপনি গ্রাহক পান, বিক্রি করেন, সাপোর্ট দেন ও বেশি স্মার্টভাবে চলেন।"
+   },
+   "footerNote": {
+    "en": "We build systems we would run in our own business.",
+    "bn": "আমরা এমন সিস্টেম বানাই যা নিজেদের ব্যবসায় ব্যবহার করি।"
+   },
+   "pricingNote": {
+    "en": "Indicative starting points in USD. Every engagement is quoted after a free 30-minute scoping call; final scope, timeline and price are confirmed in writing.",
+    "bn": "মার্কিন ডলারে প্রারম্ভিক মূল্য। প্রতিটি কাজের আগে ফ্রি ৩০ মিনিটের স্কোপিং কল হয়; চূড়ান্ত পরিধি, সময় ও মূল্য লিখিতভাবে নিশ্চিত করা হয়।"
+   },
+   "accentColor": "#7c5cff"
+  }
+ ],
+ "pages": [
+  {
+   "id": "id2",
+   "slug": "home",
+   "title": {
+    "en": "Your Business. Powered by AI Agents.",
+    "bn": "আপনার ব্যবসা। এআই এজেন্টের শক্তিতে।"
+   },
+   "intro": {
+    "en": "Scorpion AI designs, deploys and manages AI agents, automation workflows and digital business systems.",
+    "bn": "স্করপিয়ন এআই এআই এজেন্ট, অটোমেশন ওয়ার্কফ্লো ও ডিজিটাল ব্যবসায়িক সিস্টেম ডিজাইন, ডিপ্লয় ও ম্যানেজ করে।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id3",
+   "slug": "about",
+   "title": {
+    "en": "A small team that ships systems, not slide decks.",
+    "bn": "ছোট দল, বাস্তব সিস্টেম—শুধু স্লাইড নয়।"
+   },
+   "intro": {
+    "en": "Scorpion AI is an AI automation studio. We design agents and workflows around how your business already sells, supports and operates, then stay involved to run and improve them.",
+    "bn": "স্করপিয়ন এআই একটি এআই অটোমেশন স্টুডিও। আপনার ব্যবসা যেভাবে বিক্রি, সাপোর্ট ও পরিচালনা করে তার সঙ্গে মিলিয়ে আমরা এজেন্ট ও ওয়ার্কফ্লো বানাই, আর চালু রাখি ও উন্নত করি।"
+   },
+   "body": {
+    "en": "We start with the bottleneck, not the technology. A scoping call maps your current workflow, the tools you already pay for and the one outcome worth automating first.\n\nThen we build in small, verifiable steps: an agent or workflow in staging, a review with your team, a measured pilot, and a documented handover. You keep ownership of the accounts, data and prompts.\n\nWe do not publish client names, testimonials or performance numbers unless the client has approved the exact wording. Work on this site is labelled client, internal or demo so you always know what you are looking at.\n\nPhase 1 is this site and its administration. A client portal with per-agent access is planned for Phase 2 and is not being sold as available today.",
+    "bn": "আমরা টেকনোলজি নয়, আগে বোতলনেক খুঁজি। এক স্কোপিং কলে বর্তমান ওয়ার্কফ্লো, ব্যবহৃত টুল ও প্রথমে অটোমেট করার মতো একটি ফলাফল চিহ্নিত করি।\n\nএরপর ছোট ধাপে যাচাইযোগ্য নির্মাণ: স্টেজিংয়ে এজেন্ট বা ওয়ার্কফ্লো, আপনার টিমের রিভিউ, পরিমাপযোগ্য পাইলট এবং ডকুমেন্টেড হ্যান্ডওভার। অ্যাকাউন্ট, ডেটা ও প্রম্পটের মালিকানা আপনারই থাকে।\n\nক্লায়েন্টের নাম, প্রশংসাপত্র বা পারফরম্যান্স সংখ্যা অনুমোদন ছাড়া আমরা প্রকাশ করি না। এই সাইটের কাজ ক্লায়েন্ট, ইন্টারনাল বা ডেমো হিসেবে চিহ্নিত।\n\nফেজ ১ হলো এই সাইট ও এর অ্যাডমিন। ক্লায়েন্ট পোর্টাল ও প্রতি-এজেন্ট অ্যাক্সেস ফেজ ২-এর পরিকল্পনা—আজকের জন্য বিক্রয়যোগ্য নয়।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id4",
+   "slug": "solutions",
+   "title": {
+    "en": "Systems that earn, serve and operate.",
+    "bn": "আয়, সেবা ও পরিচালনার সিস্টেম।"
+   },
+   "intro": {
+    "en": "Three places where automation pays for itself fastest: winning customers, supporting them well, and removing repetitive internal work.",
+    "bn": "দ্রুততম লাভ আসে তিন জায়গায়: গ্রাহক পাওয়া, ভালোভাবে সাপোর্ট দেওয়া এবং অভ্যন্তরীণ পুনরাবৃত্ত কাজ সরানো।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id5",
+   "slug": "services",
+   "title": {
+    "en": "Services built around one measurable outcome.",
+    "bn": "একটি পরিমাপযোগ্য ফলাফলকে ঘিরে সেবা।"
+   },
+   "intro": {
+    "en": "Everything we do is scoped as a system: what goes in, what the agent decides, who approves, and how we know it worked.",
+    "bn": "আমাদের প্রতিটি কাজ একটি সিস্টেম হিসেবে স্কোপ করা হয়: কী ঢুকছে, এজেন্ট কী সিদ্ধান্ত নেবে, কে অনুমোদন দেবে এবং সফলতা কীভাবে মাপব।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id6",
+   "slug": "how-it-works",
+   "title": {
+    "en": "From scoping call to a running system.",
+    "bn": "স্কোপিং কল থেকে চালু সিস্টেম।"
+   },
+   "intro": {
+    "en": "A deliberate five-step process with a review at every hand-off. No long discovery phases and no invisible progress.",
+    "bn": "প্রতিটি ধাপে রিভিউসহ পাঁচ ধাপের প্রক্রিয়া। দীর্ঘ ডিসকভারি ফেজ নেই, অদৃশ্য অগ্রগতিও নেই।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id7",
+   "slug": "portfolio",
+   "title": {
+    "en": "What we have built — labelled honestly.",
+    "bn": "আমরা যা বানিয়েছি—সৎভাবে চিহ্নিত।"
+   },
+   "intro": {
+    "en": "Every item states whether it is client work, an internal build or a demo. No borrowed screenshots and no invented results.",
+    "bn": "প্রতিটি আইটেমে লেখা থাকে তা ক্লায়েন্টের কাজ, আমাদের নিজস্ব নির্মাণ নাকি ডেমো। ধার করা স্ক্রিনশট বা বানানো ফলাফল নেই।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id8",
+   "slug": "case-studies",
+   "title": {
+    "en": "Case studies, only when they are real.",
+    "bn": "কেস স্টাডি, শুধু যখন সত্যি।"
+   },
+   "intro": {
+    "en": "This section stays empty until a client approves publication of their outcome. When that happens, the numbers, timeframe and attribution appear here.",
+    "bn": "ক্লায়েন্ট ফলাফল প্রকাশে সম্মতি না দেওয়া পর্যন্ত এই অংশ খালি থাকবে। সম্মতি পেলে সংখ্যা, সময়সীমা ও কৃতিত্ব এখানে প্রকাশ পাবে।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id9",
+   "slug": "pricing",
+   "title": {
+    "en": "Clear starting points. No surprise invoices.",
+    "bn": "স্পষ্ট প্রারম্ভিক মূল্য। অপ্রত্যাশিত বিল নেই।"
+   },
+   "intro": {
+    "en": "Choose a starting package, then we scope it in writing. You will know what is included, what is not, and what happens after launch.",
+    "bn": "একটি প্রারম্ভিক প্যাকেজ বাছুন, তারপর লিখিতভাবে স্কোপ করি। কী থাকছে, কী থাকছে না এবং লঞ্চের পরে কী হবে—সব জানবেন।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id10",
+   "slug": "blog",
+   "title": {
+    "en": "Field notes on building AI systems.",
+    "bn": "এআই সিস্টেম নির্মাণের নোট।"
+   },
+   "intro": {
+    "en": "Practical notes on scoping agents, auditing workflows and running automation without losing control of your business.",
+    "bn": "এজেন্ট স্কোপিং, ওয়ার্কফ্লো অডিট এবং ব্যবসার নিয়ন্ত্রণ না হারিয়ে অটোমেশন চালানোর ব্যবহারিক নোট।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id11",
+   "slug": "agents",
+   "title": {
+    "en": "A team of specialists, built one at a time.",
+    "bn": "বিশেষজ্ঞদের দল, একে একে নির্মিত।"
+   },
+   "intro": {
+    "en": "Each agent is designed for one job, with clear tools, boundaries and a human escalation path. Availability below is current and honest.",
+    "bn": "প্রতিটি এজেন্ট একটি কাজের জন্য, স্পষ্ট টুল, সীমা ও মানব এস্কেলেশন পথসহ। নিচের উপলব্ধতা বর্তমান ও সত্য।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id12",
+   "slug": "contact",
+   "title": {
+    "en": "Build your AI system.",
+    "bn": "আপনার এআই সিস্টেম তৈরি করুন।"
+   },
+   "intro": {
+    "en": "Tell us the workflow you want fixed. You will get a reply within one business day, with the next step and an honest view of whether automation is worth it.",
+    "bn": "যে ওয়ার্কফ্লো ঠিক করতে চান তা লিখুন। এক কর্মদিবসের মধ্যে উত্তর পাবেন—পরবর্তী ধাপ এবং অটোমেশন লাভজনক কি না সে বিষয়ে সৎ মত।"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id13",
+   "slug": "privacy",
+   "title": {
+    "en": "Privacy notice",
+    "bn": "প্রাইভেসি নোটিশ"
+   },
+   "intro": {
+    "en": "What we collect when you contact us, why we keep it, and how to have it removed.",
+    "bn": "যোগাযোগ করলে আমরা কী সংগ্রহ করি, কেন রাখি এবং কীভাবে তা মুছে ফেলা যায়।"
+   },
+   "body": {
+    "en": "What we collect: the name, email, optional phone, company, service interest and message you submit through our forms, plus the language of the site and a one-way hash of your IP address used for spam prevention and rate limiting.\n\nWhy: to reply to your enquiry, to keep a record of the conversation, and to protect the site from abuse. We do not sell personal data.\n\nLegal basis: consent, which you give with the checkbox on every form. You can withdraw it at any time by emailing hello@scorpion.ai.\n\nRetention: enquiry records are kept for up to 24 months unless they become a customer relationship, which is governed by a separate agreement. Spam-prevention hashes are kept for 90 days.\n\nYour rights: ask for a copy, correction or deletion of your data. We will respond within 30 days.\n\nProviders: this site runs on a managed hosting platform and a managed database. Email or webhook delivery may process your enquiry text. Those providers are bound by their own data-processing terms; the current list is available on request.\n\nCookies: one preference cookie stores your language choice, and staff sign-in uses a secure session cookie. No advertising or cross-site tracking cookies are set.\n\nContact: hello@scorpion.ai",
+    "bn": "আমরা সংগ্রহ করি: ফর্মে দেওয়া নাম, ইমেইল, ঐচ্ছিক ফোন, প্রতিষ্ঠান, সেবার আগ্রহ ও বার্তা; সাইটের ভাষা এবং স্প্যাম প্রতিরোধে ব্যবহৃত আইপি-র একমুখী হ্যাশ।\n\nউদ্দেশ্য: আপনার জিজ্ঞাসার উত্তর দেওয়া, কথোপকথনের রেকর্ড রাখা এবং সাইটকে অপব্যবহার থেকে রক্ষা করা। আমরা ব্যক্তিগত ডেটা বিক্রি করি না।\n\nসম্মতি: প্রতিটি ফর্মের চেকবক্সে আপনি সম্মতি দেন; যেকোনো সময় hello@scorpion.ai-তে ইমেইল করে তা প্রত্যাহার করতে পারেন।\n\nসংরক্ষণ: জিজ্ঞাসার রেকর্ড সর্বোচ্চ ২৪ মাস রাখা হয় (গ্রাহক সম্পর্ক হলে আলাদা চুক্তি প্রযোজ্য)। স্প্যাম-হ্যাশ ৯০ দিন রাখা হয়।\n\nআপনার অধিকার: কপি, সংশোধন বা মোছার অনুরোধ করুন; ৩০ দিনের মধ্যে উত্তর দেওয়া হবে।\n\nযোগাযোগ: hello@scorpion.ai"
+   },
+   "status": "published"
+  },
+  {
+   "id": "id14",
+   "slug": "terms",
+   "title": {
+    "en": "Terms of use",
+    "bn": "ব্যবহারের শর্তাবলি"
+   },
+   "intro": {
+    "en": "The rules for using this website. Project work is covered by a separate signed agreement.",
+    "bn": "এই ওয়েবসাইট ব্যবহারের নিয়ম। প্রকল্পের কাজ আলাদা স্বাক্ষরিত চুক্তি দ্বারা পরিচালিত।"
+   },
+   "body": {
+    "en": "This website is operated by Scorpion AI. By using it you agree to these terms.\n\nContent: text, designs and code on this site belong to Scorpion AI unless labelled otherwise. You may not copy it for commercial use without written permission.\n\nNo guarantee of results: information here describes our services and capabilities. It is not a promise of specific revenue, ranking, savings or performance for your business.\n\nEnquiries: submitting a form does not create a contract. Any engagement starts only when both parties sign an agreement that defines scope, fees, delivery and ownership.\n\nAvailability: agents marked \"coming soon\" are in development and are not available for purchase.\n\nThird-party links: we may link to external tools. Their terms and availability are not under our control.\n\nLiability: the site is provided as-is. To the extent permitted by law, Scorpion AI is not liable for indirect loss arising from use of the site.\n\nGoverning contact: hello@scorpion.ai",
+    "bn": "এই ওয়েবসাইট স্করপিয়ন এআই পরিচালিত। ব্যবহার করলে আপনি এই শর্তে সম্মত হচ্ছেন।\n\nকনটেন্ট: ভিন্নভাবে চিহ্নিত না হলে এখানকার লেখা, ডিজাইন ও কোড স্করপিয়ন এআই-এর। লিখিত অনুমতি ছাড়া বাণিজ্যিক ব্যবহার নিষিদ্ধ।\n\nফলাফলের নিশ্চয়তা নেই: এখানকার তথ্য আমাদের সেবা ও সামর্থ্য বর্ণনা করে; নির্দিষ্ট আয়, র‍্যাংকিং বা সঞ্চয়ের প্রতিশ্রুতি নয়।\n\nজিজ্ঞাসা: ফর্ম পাঠালে চুক্তি তৈরি হয় না। পরিধি, ফি, ডেলিভারি ও মালিকানা নির্ধারণকারী স্বাক্ষরিত চুক্তি থেকেই কাজ শুরু হয়।\n\nউপলব্ধতা: \"শিগগিরই\" চিহ্নিত এজেন্ট নির্মাণাধীন, বিক্রয়ের জন্য নয়।\n\nযোগাযোগ: hello@scorpion.ai"
+   },
+   "status": "published"
+  }
+ ],
+ "sections": [
+  {
+   "id": "id15",
+   "pageId": "id2",
+   "type": "hero",
+   "name": "Hero",
+   "position": 0,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "AI agents · automation · digital business systems",
+     "bn": "এআই এজেন্ট · অটোমেশন · ডিজিটাল ব্যবসায়িক সিস্টেম"
+    },
+    "heading": {
+     "en": "Your Business. Powered by AI Agents.",
+     "bn": "আপনার ব্যবসা। এআই এজেন্টের শক্তিতে।"
+    },
+    "body": {
+     "en": "We design, deploy and manage AI agents and automation workflows that find customers, close sales, answer support and keep your operation moving — without adding headcount.",
+     "bn": "আমরা এআই এজেন্ট ও অটোমেশন ওয়ার্কফ্লো ডিজাইন, ডিপ্লয় ও ম্যানেজ করি—যা গ্রাহক খোঁজে, বিক্রি বাড়ায়, সাপোর্ট দেয় এবং আপনার অপারেশন চালিয়ে যায়, নতুন লোকবল ছাড়াই।"
+    },
+    "primaryCta": {
+     "label": {
+      "en": "Build Your AI System",
+      "bn": "আপনার এআই সিস্টেম তৈরি করুন"
+     },
+     "href": "/contact"
+    },
+    "secondaryCta": {
+     "label": {
+      "en": "Explore AI Agents",
+      "bn": "এআই এজেন্ট দেখুন"
+     },
+     "href": "/agents"
+    },
+    "note": {
+     "en": "Phase 1 · portfolio + private admin. No public AI tooling is sold on this site yet.",
+     "bn": "ফেজ ১ · পোর্টফোলিও + প্রাইভেট অ্যাডমিন। এই সাইটে এখনো কোনো পাবলিক এআই টুল বিক্রি হয় না।"
+    }
+   }
+  },
+  {
+   "id": "id16",
+   "pageId": "id2",
+   "type": "problems",
+   "name": "Problems we solve",
+   "position": 1,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "The friction",
+     "bn": "সমস্যাটা কোথায়"
+    },
+    "heading": {
+     "en": "Most businesses are not short of tools. They are short of systems.",
+     "bn": "বেশিরভাগ ব্যবসায় টুলের অভাব নেই—সিস্টেমের অভাব আছে।"
+    },
+    "body": {
+     "en": "Four patterns show up in almost every first conversation. If any of them is yours, automation is probably worth a look.",
+     "bn": "প্রায় প্রতিটি প্রথম আলোচনায় চারটি প্যাটার্ন পাওয়া যায়। এর মধ্যে একটি আপনারও হলে অটোমেশন বিবেচনার যোগ্য।"
+    },
+    "items": [
+     {
+      "title": {
+       "en": "Leads go cold before anyone replies",
+       "bn": "উত্তর দেওয়ার আগেই লিড ঠান্ডা হয়ে যায়"
+      },
+      "body": {
+       "en": "A form comes in, lands in an inbox, and waits. An agent can qualify, route and acknowledge in seconds — you approve what it sends.",
+       "bn": "ফর্ম এসে ইনবক্সে পড়ে থাকে। একটি এজেন্ট সেকেন্ডের মধ্যে যোগ্যতা যাচাই, রাউটিং ও স্বীকৃতি পাঠাতে পারে—পাঠানোর আগে আপনি অনুমোদন দেন।"
+      }
+     },
+     {
+      "title": {
+       "en": "The same answers, fifty times a day",
+       "bn": "একই উত্তর দিনে পঞ্চাশবার"
+      },
+      "body": {
+       "en": "Support questions repeat while your team answers them from memory. A grounded agent answers from your approved knowledge, with a human handoff when unsure.",
+       "bn": "সাপোর্টের প্রশ্ন বারবার আসে, टিম মুখস্থ উত্তর দেয়। অনুমোদিত নলেজ থেকে উত্তর দেয় এজেন্ট; নিশ্চিত না হলে মানুষের কাছে হস্তান্তর করে।"
+      }
+     },
+     {
+      "title": {
+       "en": "Tools that do not talk to each other",
+       "bn": "টুলগুলো একে অপরের সঙ্গে কথা বলে না"
+      },
+      "body": {
+       "en": "CRM, inbox, sheets and invoicing each hold a piece of the truth. A workflow syncs them so nobody copies data by hand.",
+       "bn": "সিআরএম, ইনবক্স, শিট ও ইনভয়েস—প্রতিটির কাছে তথ্যের অংশ থাকে। একটি ওয়ার্কফ্লো সেগুলো সিঙ্ক করে, হাতে কপি করতে হয় না।"
+      }
+     },
+     {
+      "title": {
+       "en": "No idea what is actually working",
+       "bn": "কী কাজ করছে তা বোঝা যায় না"
+      },
+      "body": {
+       "en": "Reporting is rebuilt every month. An analytics agent answers from live data and shows its sources, so decisions stop being guesswork.",
+       "bn": "প্রতি মাসে রিপোর্ট নতুন করে বানাতে হয়। অ্যানালিটিক্স এজেন্ট লাইভ ডেটা থেকে উত্তর দেয় ও সূত্র দেখায়—সিদ্ধান্ত অনুমানের ওপর থাকে না।"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "id17",
+   "pageId": "id2",
+   "type": "services",
+   "name": "Services",
+   "position": 2,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "What we do",
+     "bn": "আমরা যা করি"
+    },
+    "heading": {
+     "en": "Build the system, then keep it working.",
+     "bn": "সিস্টেম বানাই, তারপর সচল রাখি।"
+    },
+    "body": {
+     "en": "Nine ways we help. Most clients start with one and expand once it proves itself.",
+     "bn": "নয়টি উপায়ে আমরা সহায়তা করি। বেশিরভাগ ক্লায়েন্ট একটি দিয়ে শুরু করেন, ফল পেলে বাড়ান।"
+    }
+   }
+  },
+  {
+   "id": "id18",
+   "pageId": "id2",
+   "type": "agents",
+   "name": "AI agent team",
+   "position": 3,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "The agent team",
+     "bn": "এজেন্ট টিম"
+    },
+    "heading": {
+     "en": "Specialists, not one chatbot doing everything.",
+     "bn": "সব কাজ করা একটি চ্যাটবট নয়—বিশেষজ্ঞরা।"
+    },
+    "body": {
+     "en": "Each agent is scoped to one job with the tools, guardrails and escalation rules that job needs. Availability is shown exactly as it is.",
+     "bn": "প্রতিটি এজেন্ট একটি নির্দিষ্ট কাজের জন্য, প্রয়োজনীয় টুল, গার্ডরেল ও এস্কেলেশন নিয়মসহ। উপলব্ধতা ঠিক যেমন আছে তেমন দেখানো হয়।"
+    },
+    "note": {
+     "en": "Only Scorpion Core is available today. The rest are in development — requests are logged as early-access interest.",
+     "bn": "আজ শুধু স্করপিয়ন কোর উপলব্ধ। বাকিগুলো নির্মাণাধীন—আগ্রহ আর্লি-অ্যাক্সেস হিসেবে সংরক্ষিত হয়।"
+    }
+   }
+  },
+  {
+   "id": "id19",
+   "pageId": "id2",
+   "type": "workflow",
+   "name": "How it works",
+   "position": 4,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "How it works",
+     "bn": "যেভাবে কাজ করে"
+    },
+    "heading": {
+     "en": "Four steps. Reviewed at every hand-off.",
+     "bn": "চার ধাপ। প্রতিটি ধাপে রিভিউ।"
+    },
+    "body": {
+     "en": "No six-month discovery theatre. We scope one outcome, prove it, then widen carefully.",
+     "bn": "ছয় মাসের ডিসকভারি নাটক নেই। একটি ফলাফল স্কোপ করি, প্রমাণ করি, তারপর সাবধানে বাড়াই।"
+    },
+    "items": [
+     {
+      "title": {
+       "en": "1 · Scope",
+       "bn": "১ · স্কোপ"
+      },
+      "body": {
+       "en": "A 30-minute call maps your workflow, tools and the one bottleneck worth fixing first. You leave with a written scope and price.",
+       "bn": "৩০ মিনিটের কলে ওয়ার্কফ্লো, টুল ও প্রথমে ঠিক করার মতো বোতলনেক চিহ্নিত হয়। লিখিত পরিধি ও মূল্য নিয়ে বের হবেন।"
+      }
+     },
+     {
+      "title": {
+       "en": "2 · Design",
+       "bn": "২ · ডিজাইন"
+      },
+      "body": {
+       "en": "We write the agent's job description: inputs, decisions, boundaries, approvals and escalation. You sign off before we build.",
+       "bn": "এজেন্টের কাজের বর্ণনা লিখি: ইনপুট, সিদ্ধান্ত, সীমা, অনুমোদন ও এস্কেলেশন। নির্মাণের আগে আপনি অনুমোদন দেন।"
+      }
+     },
+     {
+      "title": {
+       "en": "3 · Build & test",
+       "bn": "৩ · নির্মাণ ও পরীক্ষা"
+      },
+      "body": {
+       "en": "We build in staging with your real examples, test failure cases, and show you the logs. Nothing goes live unreviewed.",
+       "bn": "আপনার বাস্তব উদাহরণ দিয়ে স্টেজিংয়ে নির্মাণ করি, ব্যর্থতার কেস পরীক্ষা করি, লগ দেখাই। রিভিউ ছাড়া কিছু লাইভ হয় না।"
+      }
+     },
+     {
+      "title": {
+       "en": "4 · Run & improve",
+       "bn": "৪ · পরিচালনা ও উন্নয়ন"
+      },
+      "body": {
+       "en": "Launch includes monitoring, a rollback path and a monthly review of what the agent handled and where a human stepped in.",
+       "bn": "লঞ্চে মনিটরিং, রোলব্যাক পথ এবং মাসিক রিভিউ থাকে—এজেন্ট কী সামলেছে আর কোথায় মানুষ ঢুকেছে।"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "id20",
+   "pageId": "id2",
+   "type": "portfolio",
+   "name": "Selected work",
+   "position": 5,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "Selected work",
+     "bn": "নির্বাচিত কাজ"
+    },
+    "heading": {
+     "en": "Proof, labelled by what it actually is.",
+     "bn": "প্রমাণ, যেটা তাই সেভাবেই চিহ্নিত।"
+    },
+    "body": {
+     "en": "Client projects appear only with permission. Internal builds and demos are marked as such.",
+     "bn": "ক্লায়েন্ট প্রকল্প কেবল অনুমতিসহ দেখানো হয়। আমাদের নির্মাণ ও ডেমো আলাদা করে চিহ্নিত।"
+    }
+   }
+  },
+  {
+   "id": "id21",
+   "pageId": "id2",
+   "type": "pricing",
+   "name": "Pricing",
+   "position": 6,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "Pricing",
+     "bn": "মূল্য"
+    },
+    "heading": {
+     "en": "Start with one system, priced in writing.",
+     "bn": "একটি সিস্টেম দিয়ে শুরু, লিখিত মূল্যে।"
+    },
+    "body": {
+     "en": "Indicative starting points, confirmed after a free scoping call. No hidden retainers, no surprise change orders.",
+     "bn": "ফ্রি স্কোপিং কলে নিশ্চিত হওয়া প্রারম্ভিক মূল্য। লুকানো রিটেইনার নেই, অপ্রত্যাশিত চার্জ নেই।"
+    }
+   }
+  },
+  {
+   "id": "id22",
+   "pageId": "id2",
+   "type": "testimonials",
+   "name": "Testimonials (hidden until real)",
+   "position": 7,
+   "visible": false,
+   "status": "published",
+   "content": {
+    "heading": {
+     "en": "What clients say",
+     "bn": "ক্লায়েন্টরা যা বলেন"
+    },
+    "body": {
+     "en": "This section is hidden until we have approved, attributable client quotes.",
+     "bn": "অনুমোদিত ও নামযুক্ত ক্লায়েন্ট উদ্ধৃতি না আসা পর্যন্ত এই অংশ লুকানো থাকবে।"
+    }
+   }
+  },
+  {
+   "id": "id23",
+   "pageId": "id2",
+   "type": "faq",
+   "name": "FAQ",
+   "position": 8,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "Questions",
+     "bn": "প্রশ্ন"
+    },
+    "heading": {
+     "en": "Straight answers before you enquire.",
+     "bn": "জিজ্ঞাসার আগেই স্পষ্ট উত্তর।"
+    }
+   }
+  },
+  {
+   "id": "id24",
+   "pageId": "id2",
+   "type": "cta",
+   "name": "Final call to action",
+   "position": 9,
+   "visible": true,
+   "status": "published",
+   "content": {
+    "eyebrow": {
+     "en": "Next step",
+     "bn": "পরবর্তী ধাপ"
+    },
+    "heading": {
+     "en": "Bring us your ugliest workflow.",
+     "bn": "আপনার সবচেয়ে জটিল ওয়ার্কফ্লো নিয়ে আসুন।"
+    },
+    "body": {
+     "en": "Tell us what happens today and what should happen instead. We will reply within one business day with an honest next step — even if that step is \"don't automate this yet\".",
+     "bn": "আজ কী হয় আর কী হওয়া উচিত—দুটোই জানান। এক কর্মদিবসের মধ্যে সৎ পরবর্তী ধাপ জানাব—যদি সেটি হয় \"এখনো অটোমেট করবেন না\"।"
+    },
+    "primaryCta": {
+     "label": {
+      "en": "Start a conversation",
+      "bn": "কথা শুরু করুন"
+     },
+     "href": "/contact"
+    },
+    "secondaryCta": {
+     "label": {
+      "en": "Book a scoping call",
+      "bn": "স্কোপিং কল বুক করুন"
+     },
+     "href": "/contact"
+    }
+   }
+  }
+ ],
+ "services": [
+  {
+   "id": "id25",
+   "slug": "ai-agent-development",
+   "title": {
+    "en": "AI agent development",
+    "bn": "এআই এজেন্ট ডেভেলপমেন্ট"
+   },
+   "summary": {
+    "en": "One carefully scoped agent with the tools, guardrails and logs your team can trust.",
+    "bn": "আপনার টিমের আস্থার যোগ্য টুল, গার্ডরেল ও লগসহ একটি সুনির্দিষ্ট এজেন্ট।"
+   },
+   "description": {
+    "en": "We define the job, connect the tools it may use, set the boundaries, and build an approval path for anything sensitive. Delivered in staging, tested against real examples, then launched with monitoring.",
+    "bn": "কাজ নির্ধারণ করি, ব্যবহারযোগ্য টুল সংযুক্ত করি, সীমা ঠিক করি এবং সংবেদনশীল কাজের জন্য অনুমোদন পথ বানাই। স্টেজিংয়ে বাস্তব উদাহরণে পরীক্ষা করে মনিটরিংসহ লঞ্চ করি।"
+   },
+   "icon": "bot",
+   "deliverables": {
+    "en": [
+     "Agent brief and boundaries",
+     "Tool and data connections",
+     "Test log with failure cases",
+     "Monitoring and escalation rules"
+    ],
+    "bn": [
+     "এজেন্ট ব্রিফ ও সীমা",
+     "টুল ও ডেটা সংযোগ",
+     "ব্যর্থতার কেসসহ টেস্ট লগ",
+     "মনিটরিং ও এস্কেলেশন নিয়ম"
+    ]
+   },
+   "startingPriceMinor": 69000,
+   "currency": "USD",
+   "position": 0,
+   "status": "published"
+  },
+  {
+   "id": "id26",
+   "slug": "ai-automation",
+   "title": {
+    "en": "AI automation",
+    "bn": "এআই অটোমেশন"
+   },
+   "summary": {
+    "en": "Turn a repetitive process into a monitored workflow with a clear owner.",
+    "bn": "পুনরাবৃত্ত প্রক্রিয়াকে স্পষ্ট মালিকানাসহ মনিটরড ওয়ার্কফ্লোতে রূপ দিন।"
+   },
+   "description": {
+    "en": "A workflow audit, then one workflow rebuilt end-to-end: triggers, enrichment, approvals, retries and alerting. Documented so any teammate can run it.",
+    "bn": "ওয়ার্কফ্লো অডিট, তারপর একটি ওয়ার্কফ্লো সম্পূর্ণ নতুন করে নির্মাণ: ট্রিগার, এনরিচমেন্ট, অনুমোদন, রিট্রাই ও অ্যালার্ট। ডকুমেন্টেড, যাতে যেকোনো টিম-মেম্বার চালাতে পারেন।"
+   },
+   "icon": "workflow",
+   "deliverables": {
+    "en": [
+     "Automation audit and priorities",
+     "One production workflow",
+     "Failure alerts and retries",
+     "Runbook and handover"
+    ],
+    "bn": [
+     "অটোমেশন অডিট ও অগ্রাধিকার",
+     "একটি প্রোডাকশন ওয়ার্কফ্লো",
+     "ব্যর্থতার অ্যালার্ট ও রিট্রাই",
+     "রানবুক ও হ্যান্ডওভার"
+    ]
+   },
+   "startingPriceMinor": 49000,
+   "currency": "USD",
+   "position": 1,
+   "status": "published"
+  },
+  {
+   "id": "id27",
+   "slug": "lead-generation",
+   "title": {
+    "en": "Lead generation",
+    "bn": "লিড জেনারেশন"
+   },
+   "summary": {
+    "en": "A researched, qualified prospect list with a first-touch sequence you control.",
+    "bn": "রিসার্চ করা, যোগ্য প্রসপেক্ট তালিকা এবং আপনার নিয়ন্ত্রণে প্রথম যোগাযোগ।"
+   },
+   "description": {
+    "en": "We define your ideal customer, build a repeatable research workflow, enrich and de-duplicate the list, and draft outreach for your approval. No scraped spam blasts.",
+    "bn": "আদর্শ গ্রাহক নির্ধারণ করি, পুনরাবৃত্ত গবেষণা ওয়ার্কফ্লো বানাই, তালিকা এনরিচ ও ডুপ্লিকেটমুক্ত করি এবং অনুমোদনের জন্য আউটরিচ খসড়া তৈরি করি। স্ক্র্যাপ করা স্প্যাম নয়।"
+   },
+   "icon": "target",
+   "deliverables": {
+    "en": [
+     "ICP definition",
+     "Enriched prospect list",
+     "Outreach drafts",
+     "Reply handling rules"
+    ],
+    "bn": [
+     "আইসিপি সংজ্ঞা",
+     "এনরিচড প্রসপেক্ট তালিকা",
+     "আউটরিচ খসড়া",
+     "রিপ্লাই সামলানোর নিয়ম"
+    ]
+   },
+   "startingPriceMinor": 39000,
+   "currency": "USD",
+   "position": 2,
+   "status": "published"
+  },
+  {
+   "id": "id28",
+   "slug": "sales-automation",
+   "title": {
+    "en": "Sales automation",
+    "bn": "সেলস অটোমেশন"
+   },
+   "summary": {
+    "en": "Faster follow-up, cleaner pipeline and reminders your reps actually act on.",
+    "bn": "দ্রুত ফলো-আপ, পরিষ্কার পাইপলাইন এবং কাজে লাগানো রিমাইন্ডার।"
+   },
+   "description": {
+    "en": "Pipeline stages, automatic follow-ups, proposal reminders and a weekly digest built on your CRM — not a parallel spreadsheet.",
+    "bn": "আপনার সিআরএম-এর ওপর পাইপলাইন ধাপ, স্বয়ংক্রিয় ফলো-আপ, প্রস্তাব রিমাইন্ডার ও সাপ্তাহিক ডাইজেস্ট—আলাদা স্প্রেডশিট নয়।"
+   },
+   "icon": "trending-up",
+   "deliverables": {
+    "en": [
+     "CRM pipeline design",
+     "Follow-up sequences",
+     "Proposal reminders",
+     "Weekly sales digest"
+    ],
+    "bn": [
+     "সিআরএম পাইপলাইন ডিজাইন",
+     "ফলো-আপ সিকোয়েন্স",
+     "প্রস্তাব রিমাইন্ডার",
+     "সাপ্তাহিক সেলস ডাইজেস্ট"
+    ]
+   },
+   "startingPriceMinor": 45000,
+   "currency": "USD",
+   "position": 3,
+   "status": "published"
+  },
+  {
+   "id": "id29",
+   "slug": "customer-support",
+   "title": {
+    "en": "Customer support agents",
+    "bn": "কাস্টমার সাপোর্ট এজেন্ট"
+   },
+   "summary": {
+    "en": "Answers grounded in your own documents, with escalation when confidence drops.",
+    "bn": "আপনার নিজের ডকুমেন্ট থেকে উত্তর, আত্মবিশ্বাস কমলে মানুষের কাছে হস্তান্তর।"
+   },
+   "description": {
+    "en": "We prepare your knowledge base, set tone and refusal rules, connect the helpdesk, and review transcripts weekly until quality is stable.",
+    "bn": "নলেজ বেস প্রস্তুত করি, টোন ও উত্তর না দেওয়ার নিয়ম ঠিক করি, হেল্পডেস্ক সংযুক্ত করি এবং গুণমান স্থির হওয়া পর্যন্ত সাপ্তাহিক ট্রান্সক্রিপ্ট রিভিউ করি।"
+   },
+   "icon": "headset",
+   "deliverables": {
+    "en": [
+     "Knowledge base clean-up",
+     "Helpdesk integration",
+     "Tone and refusal policy",
+     "Weekly transcript review"
+    ],
+    "bn": [
+     "নলেজ বেস পরিষ্কার",
+     "হেল্পডেস্ক ইন্টিগ্রেশন",
+     "টোন ও রিফিউজাল নীতিমালা",
+     "সাপ্তাহিক ট্রান্সক্রিপ্ট রিভিউ"
+    ]
+   },
+   "startingPriceMinor": 59000,
+   "currency": "USD",
+   "position": 4,
+   "status": "published"
+  },
+  {
+   "id": "id30",
+   "slug": "ai-websites",
+   "title": {
+    "en": "AI-ready websites",
+    "bn": "এআই-রেডি ওয়েবসাইট"
+   },
+   "summary": {
+    "en": "A fast, accessible, editable site that can grow into a product surface.",
+    "bn": "দ্রুত, অ্যাক্সেসিবল, সম্পাদনাযোগ্য সাইট—যা পরে প্রোডাক্ট সারফেসে বাড়ানো যায়।"
+   },
+   "description": {
+    "en": "Designed mobile-first, with a private admin for your team, structured data, honest performance budgets and a content model built to extend into Phase 2.",
+    "bn": "মোবাইল-ফার্স্ট ডিজাইন, টিমের জন্য প্রাইভেট অ্যাডমিন, স্ট্রাকচার্ড ডেটা, বাস্তব পারফরম্যান্স বাজেট এবং ফেজ ২-এ বাড়ানোর উপযোগী কনটেন্ট মডেল।"
+   },
+   "icon": "monitor-smartphone",
+   "deliverables": {
+    "en": [
+     "Design system and theme",
+     "Private admin panel",
+     "SEO and analytics setup",
+     "Editor guide"
+    ],
+    "bn": [
+     "ডিজাইন সিস্টেম ও থিম",
+     "প্রাইভেট অ্যাডমিন প্যানেল",
+     "এসইও ও অ্যানালিটিক্স সেটআপ",
+     "এডিটর গাইড"
+    ]
+   },
+   "startingPriceMinor": 89000,
+   "currency": "USD",
+   "position": 5,
+   "status": "published"
+  },
+  {
+   "id": "id31",
+   "slug": "content-systems",
+   "title": {
+    "en": "Content systems",
+    "bn": "কনটেন্ট সিস্টেম"
+   },
+   "summary": {
+    "en": "A publishing rhythm with drafts, review and your voice — not filler output.",
+    "bn": "খসড়া, রিভিউ ও আপনার নিজের ভাষায় প্রকাশের ছন্দ—ফিলার আউটপুট নয়।"
+   },
+   "description": {
+    "en": "Topic inputs from real customer questions, an outline workflow, brand voice rules, human review, and a calendar that survives busy weeks.",
+    "bn": "বাস্তব গ্রাহকের প্রশ্ন থেকে টপিক, আউটলাইন ওয়ার্কফ্লো, ব্র্যান্ড ভয়েস নিয়ম, মানব রিভিউ এবং ব্যস্ত সপ্তাহেও টিকে থাকা ক্যালেন্ডার।"
+   },
+   "icon": "pen-line",
+   "deliverables": {
+    "en": [
+     "Voice and style rules",
+     "Brief-to-draft workflow",
+     "Review checklist",
+     "Publishing calendar"
+    ],
+    "bn": [
+     "ভয়েস ও স্টাইল নিয়ম",
+     "ব্রিফ থেকে খসড়া ওয়ার্কফ্লো",
+     "রিভিউ চেকলিস্ট",
+     "প্রকাশ ক্যালেন্ডার"
+    ]
+   },
+   "startingPriceMinor": 35000,
+   "currency": "USD",
+   "position": 6,
+   "status": "published"
+  },
+  {
+   "id": "id32",
+   "slug": "workflow-automation",
+   "title": {
+    "en": "Workflow automation",
+    "bn": "ওয়ার্কফ্লো অটোমেশন"
+   },
+   "summary": {
+    "en": "Connect the tools you already own so data stops being copied by hand.",
+    "bn": "আপনার ব্যবহৃত টুল সংযুক্ত করুন—হাতে ডেটা কপি করা বন্ধ হোক।"
+   },
+   "description": {
+    "en": "We map the process, remove dead steps, automate the hand-offs and add alerts so a broken step tells you before a customer does.",
+    "bn": "প্রক্রিয়া ম্যাপ করি, অপ্রয়োজনীয় ধাপ বাদ দিই, হ্যান্ড-অফ অটোমেট করি এবং অ্যালার্ট দিই—গ্রাহকের আগে আপনি জানবেন।"
+   },
+   "icon": "git-branch",
+   "deliverables": {
+    "en": [
+     "Process map",
+     "Integrated tools",
+     "Error alerting",
+     "SOP documentation"
+    ],
+    "bn": [
+     "প্রসেস ম্যাপ",
+     "সংযুক্ত টুল",
+     "এরর অ্যালার্ট",
+     "এসওপি ডকুমেন্টেশন"
+    ]
+   },
+   "startingPriceMinor": 42000,
+   "currency": "USD",
+   "position": 7,
+   "status": "published"
+  },
+  {
+   "id": "id33",
+   "slug": "crm-automation",
+   "title": {
+    "en": "CRM automation",
+    "bn": "সিআরএম অটোমেশন"
+   },
+   "summary": {
+    "en": "A CRM your team will actually use, with automation that removes admin.",
+    "bn": "টিম সত্যিই ব্যবহার করবে এমন সিআরএম, প্রশাসনিক কাজ সরানো অটোমেশনসহ।"
+   },
+   "description": {
+    "en": "Fields and stages that match how you sell, automatic activity logging, lead routing, hygiene checks and a dashboard the owner can read in a minute.",
+    "bn": "আপনি যেভাবে বিক্রি করেন সেরকম ফিল্ড ও ধাপ, স্বয়ংক্রিয় অ্যাক্টিভিটি লগিং, লিড রাউটিং, হাইজিন চেক এবং মালিক এক মিনিটে পড়তে পারেন এমন ড্যাশবোর্ড।"
+   },
+   "icon": "database",
+   "deliverables": {
+    "en": [
+     "Field and stage design",
+     "Lead routing rules",
+     "Data hygiene checks",
+     "Owner dashboard"
+    ],
+    "bn": [
+     "ফিল্ড ও ধাপ ডিজাইন",
+     "লিড রাউটিং নিয়ম",
+     "ডেটা হাইজিন চেক",
+     "মালিকের ড্যাশবোর্ড"
+    ]
+   },
+   "startingPriceMinor": 45000,
+   "currency": "USD",
+   "position": 8,
+   "status": "published"
+  }
+ ],
+ "agents": [
+  {
+   "id": "id34",
+   "slug": "scorpion-core",
+   "name": "Scorpion Core",
+   "tagline": {
+    "en": "The control layer for your agents and workflows.",
+    "bn": "আপনার এজেন্ট ও ওয়ার্কফ্লোর নিয়ন্ত্রণ স্তর।"
+   },
+   "description": {
+    "en": "Core is the agent we run our own studio on: it triages inbound enquiries, drafts replies, records consent, routes leads and keeps the audit trail. It is available to build for your business now, configured around your tools and approval rules.",
+    "bn": "কোর হলো আমাদের নিজস্ব স্টুডিও চালানোর এজেন্ট: আগত জিজ্ঞাসা বাছাই, উত্তর খসড়া, সম্মতি সংরক্ষণ, লিড রাউটিং ও অডিট ট্রেইল রাখে। আপনার ব্যবসার জন্য এখনই বানানো সম্ভব—আপনার টুল ও অনুমোদন নিয়ম অনুযায়ী কনফিগার করে।"
+   },
+   "capabilities": {
+    "en": [
+     "Triage and qualify inbound enquiries",
+     "Draft replies for human approval",
+     "Route leads into your CRM",
+     "Keep an audit trail of every action"
+    ],
+    "bn": [
+     "আগত জিজ্ঞাসা বাছাই ও যোগ্যতা যাচাই",
+     "মানব অনুমোদনের জন্য উত্তর খসড়া",
+     "আপনার সিআরএম-এ লিড পাঠানো",
+     "প্রতিটি কাজের অডিট ট্রেইল রাখা"
+    ]
+   },
+   "availability": "available",
+   "accent": "#7c5cff",
+   "currency": "USD",
+   "position": 0,
+   "status": "published"
+  },
+  {
+   "id": "id35",
+   "slug": "sales-agent",
+   "name": "Sales Agent",
+   "tagline": {
+    "en": "Keeps every deal moving between calls.",
+    "bn": "কলের ফাঁকে প্রতিটি ডিল এগিয়ে রাখে।"
+   },
+   "description": {
+    "en": "In development. Designed to update pipeline stages, draft follow-ups, flag stalled deals and prepare a short brief before each meeting — always with a rep approving outbound messages.",
+    "bn": "নির্মাণাধীন। পাইপলাইন ধাপ হালনাগাদ, ফলো-আপ খসড়া, আটকে থাকা ডিল চিহ্নিত এবং প্রতিটি মিটিংয়ের আগে সংক্ষিপ্ত ব্রিফ প্রস্তুত করার জন্য পরিকল্পিত—আউটবাউন্ড বার্তা সবসময় রেপ অনুমোদন করবেন।"
+   },
+   "capabilities": {
+    "en": [
+     "Pipeline hygiene and stage updates",
+     "Follow-up drafts",
+     "Stalled-deal alerts",
+     "Pre-meeting briefs"
+    ],
+    "bn": [
+     "পাইপলাইন পরিচ্ছন্নতা ও ধাপ হালনাগাদ",
+     "ফলো-আপ খসড়া",
+     "আটকে থাকা ডিলের অ্যালার্ট",
+     "মিটিং পূর্ববর্তী ব্রিফ"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#8b7cff",
+   "currency": "USD",
+   "position": 1,
+   "status": "published"
+  },
+  {
+   "id": "id36",
+   "slug": "support-agent",
+   "name": "Support Agent",
+   "tagline": {
+    "en": "Answers from your knowledge, escalates when unsure.",
+    "bn": "আপনার নলেজ থেকে উত্তর, অনিশ্চিত হলে হস্তান্তর।"
+   },
+   "description": {
+    "en": "In development. Reads approved help content, answers common questions with citations, respects refund and privacy boundaries, and opens a human ticket when confidence is low.",
+    "bn": "নির্মাণাধীন। অনুমোদিত হেল্প কনটেন্ট পড়ে সূত্রসহ সাধারণ প্রশ্নের উত্তর দেয়, রিফান্ড ও প্রাইভেসির সীমা মানে এবং আত্মবিশ্বাস কম হলে মানুষের টিকিট খোলে।"
+   },
+   "capabilities": {
+    "en": [
+     "Grounded answers with sources",
+     "Human handoff rules",
+     "Ticket creation",
+     "Tone and refusal policy"
+    ],
+    "bn": [
+     "সূত্রসহ নির্ভরযোগ্য উত্তর",
+     "মানুষের কাছে হস্তান্তরের নিয়ম",
+     "টিকিট তৈরি",
+     "টোন ও রিফিউজাল নীতিমালা"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#6d8bff",
+   "currency": "USD",
+   "position": 2,
+   "status": "published"
+  },
+  {
+   "id": "id37",
+   "slug": "lead-generation-agent",
+   "name": "Lead Generation Agent",
+   "tagline": {
+    "en": "Researches prospects that actually fit.",
+    "bn": "সত্যিই উপযুক্ত প্রসপেক্ট খুঁজে বের করে।"
+   },
+   "description": {
+    "en": "In development. Builds a target list from your ideal-customer rules, enriches and de-duplicates it, then drafts first-touch messages for your approval.",
+    "bn": "নির্মাণাধীন। আপনার আদর্শ-গ্রাহক নিয়ম থেকে তালিকা তৈরি, এনরিচ ও ডুপ্লিকেটমুক্ত করে, তারপর অনুমোদনের জন্য প্রথম যোগাযোগের খসড়া লেখে।"
+   },
+   "capabilities": {
+    "en": [
+     "ICP-driven research",
+     "Enrichment and de-duplication",
+     "Outreach drafts",
+     "Compliance checks"
+    ],
+    "bn": [
+     "আইসিপি-ভিত্তিক গবেষণা",
+     "এনরিচমেন্ট ও ডুপ্লিকেটমুক্তকরণ",
+     "আউটরিচ খসড়া",
+     "কমপ্লায়েন্স চেক"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#57c7b8",
+   "currency": "USD",
+   "position": 3,
+   "status": "published"
+  },
+  {
+   "id": "id38",
+   "slug": "marketing-agent",
+   "name": "Marketing Agent",
+   "tagline": {
+    "en": "Plans campaigns and reports what moved.",
+    "bn": "ক্যাম্পেইন পরিকল্পনা ও ফলাফল রিপোর্ট।"
+   },
+   "description": {
+    "en": "In development. Turns product updates into campaign drafts, keeps a channel calendar, and reports results against the numbers you define.",
+    "bn": "নির্মাণাধীন। প্রোডাক্ট আপডেট থেকে ক্যাম্পেইন খসড়া, চ্যানেল ক্যালেন্ডার এবং আপনার নির্ধারিত সংখ্যার বিপরীতে ফলাফল রিপোর্ট করে।"
+   },
+   "capabilities": {
+    "en": [
+     "Campaign briefs",
+     "Channel calendar",
+     "Creative draft variants",
+     "Result reporting"
+    ],
+    "bn": [
+     "ক্যাম্পেইন ব্রিফ",
+     "চ্যানেল ক্যালেন্ডার",
+     "ক্রিয়েটিভ ভ্যারিয়েন্ট খসড়া",
+     "ফলাফল রিপোর্ট"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#d7a1ff",
+   "currency": "USD",
+   "position": 4,
+   "status": "published"
+  },
+  {
+   "id": "id39",
+   "slug": "content-agent",
+   "name": "Content Agent",
+   "tagline": {
+    "en": "Drafts in your voice, never publishes unreviewed.",
+    "bn": "আপনার ভাষায় খসড়া, রিভিউ ছাড়া প্রকাশ নয়।"
+   },
+   "description": {
+    "en": "In development. Produces outlines and draft articles from real customer questions, follows your style rules, and hands everything to a human editor.",
+    "bn": "নির্মাণাধীন। বাস্তব গ্রাহকের প্রশ্ন থেকে আউটলাইন ও নিবন্ধের খসড়া, আপনার স্টাইল নিয়ম মানে এবং সবকিছু মানব এডিটরের কাছে দেয়।"
+   },
+   "capabilities": {
+    "en": [
+     "Brief and outline generation",
+     "Style-guide adherence",
+     "Internal-link suggestions",
+     "Editor handover"
+    ],
+    "bn": [
+     "ব্রিফ ও আউটলাইন তৈরি",
+     "স্টাইল গাইড মানা",
+     "ইন্টারনাল লিংক প্রস্তাব",
+     "এডিটরের কাছে হস্তান্তর"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#9fb4ff",
+   "currency": "USD",
+   "position": 5,
+   "status": "published"
+  },
+  {
+   "id": "id40",
+   "slug": "operations-agent",
+   "name": "Operations Agent",
+   "tagline": {
+    "en": "Removes manual hand-offs between tools.",
+    "bn": "টুলের মধ্যে ম্যানুয়াল হ্যান্ড-অফ সরায়।"
+   },
+   "description": {
+    "en": "In development. Watches the workflows you define, syncs records, raises alerts when a step breaks, and produces a weekly operations summary.",
+    "bn": "নির্মাণাধীন। আপনার নির্ধারিত ওয়ার্কফ্লো নজরে রাখে, রেকর্ড সিঙ্ক করে, ধাপ ব্যর্থ হলে অ্যালার্ট দেয় এবং সাপ্তাহিক অপারেশন সারাংশ তৈরি করে।"
+   },
+   "capabilities": {
+    "en": [
+     "Tool-to-tool sync",
+     "Failure alerting",
+     "Approval routing",
+     "Weekly operations summary"
+    ],
+    "bn": [
+     "টুল-টু-টুল সিঙ্ক",
+     "ব্যর্থতার অ্যালার্ট",
+     "অনুমোদন রাউটিং",
+     "সাপ্তাহিক অপারেশন সারাংশ"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#67d0a8",
+   "currency": "USD",
+   "position": 6,
+   "status": "published"
+  },
+  {
+   "id": "id41",
+   "slug": "analytics-agent",
+   "name": "Analytics Agent",
+   "tagline": {
+    "en": "Answers business questions from live data.",
+    "bn": "লাইভ ডেটা থেকে ব্যবসার প্রশ্নের উত্তর।"
+   },
+   "description": {
+    "en": "In development. Answers plain-language questions with the source of every number, and sends a Monday digest on the metrics you actually use.",
+    "bn": "নির্মাণাধীন। সাধারণ ভাষার প্রশ্নের উত্তর দেয়, প্রতিটি সংখ্যার সূত্র দেখায় এবং আপনার ব্যবহৃত মেট্রিকের সোমবারের ডাইজেস্ট পাঠায়।"
+   },
+   "capabilities": {
+    "en": [
+     "Plain-language questions",
+     "Source-cited answers",
+     "Scheduled digests",
+     "Anomaly alerts"
+    ],
+    "bn": [
+     "সাধারণ ভাষার প্রশ্ন",
+     "সূত্রসহ উত্তর",
+     "নির্ধারিত ডাইজেস্ট",
+     "অস্বাভাবিকতার অ্যালার্ট"
+    ]
+   },
+   "availability": "coming_soon",
+   "accent": "#c0b7ff",
+   "currency": "USD",
+   "position": 7,
+   "status": "published"
+  }
+ ],
+ "pricingPlans": [
+  {
+   "id": "id42",
+   "slug": "starter",
+   "name": "Starter",
+   "tagline": {
+    "en": "One agent or one workflow, proven fast.",
+    "bn": "একটি এজেন্ট বা একটি ওয়ার্কফ্লো, দ্রুত প্রমাণ।"
+   },
+   "priceMinor": 69000,
+   "currency": "USD",
+   "billing": "one-time",
+   "features": {
+    "en": [
+     "One scoped agent or workflow",
+     "Two tool integrations",
+     "Staging tests with your examples",
+     "Runbook and handover call",
+     "14 days of post-launch support"
+    ],
+    "bn": [
+     "একটি নির্দিষ্ট এজেন্ট বা ওয়ার্কফ্লো",
+     "দুটি টুল ইন্টিগ্রেশন",
+     "আপনার উদাহরণে স্টেজিং টেস্ট",
+     "রানবুক ও হ্যান্ডওভার কল",
+     "লঞ্চের পর ১৪ দিন সাপোর্ট"
+    ]
+   },
+   "ctaLabel": {
+    "en": "Start with Starter",
+    "bn": "স্টার্টার দিয়ে শুরু"
+   },
+   "position": 0,
+   "status": "published"
+  },
+  {
+   "id": "id43",
+   "slug": "growth",
+   "name": "Growth",
+   "tagline": {
+    "en": "A connected system across sales and support.",
+    "bn": "সেলস ও সাপোর্ট জুড়ে সংযুক্ত সিস্টেম।"
+   },
+   "priceMinor": 190000,
+   "currency": "USD",
+   "billing": "one-time",
+   "features": {
+    "en": [
+     "Up to three agents or workflows",
+     "CRM, inbox and calendar integrations",
+     "Approval and escalation design",
+     "Team training session",
+     "30 days of post-launch support"
+    ],
+    "bn": [
+     "সর্বোচ্চ তিনটি এজেন্ট বা ওয়ার্কফ্লো",
+     "সিআরএম, ইনবক্স ও ক্যালেন্ডার ইন্টিগ্রেশন",
+     "অনুমোদন ও এস্কেলেশন ডিজাইন",
+     "টিম ট্রেনিং সেশন",
+     "লঞ্চের পর ৩০ দিন সাপোর্ট"
+    ]
+   },
+   "highlighted": true,
+   "ctaLabel": {
+    "en": "Scope a Growth build",
+    "bn": "গ্রোথ বিল্ডের স্কোপ"
+   },
+   "position": 1,
+   "status": "published"
+  },
+  {
+   "id": "id44",
+   "slug": "partner",
+   "name": "Partner",
+   "tagline": {
+    "en": "Managed systems, reviewed every month.",
+    "bn": "প্রতি মাসে রিভিউসহ ম্যানেজড সিস্টেম।"
+   },
+   "priceMinor": 79000,
+   "currency": "USD",
+   "billing": "per month",
+   "features": {
+    "en": [
+     "Ongoing monitoring and tuning",
+     "Monthly performance review",
+     "Priority change requests",
+     "New agent builds at partner rate",
+     "Direct line to the builder"
+    ],
+    "bn": [
+     "চলমান মনিটরিং ও টিউনিং",
+     "মাসিক পারফরম্যান্স রিভিউ",
+     "অগ্রাধিকারপ্রাপ্ত পরিবর্তন অনুরোধ",
+     "পার্টনার রেটে নতুন এজেন্ট নির্মাণ",
+     "নির্মাতার সঙ্গে সরাসরি যোগাযোগ"
+    ]
+   },
+   "ctaLabel": {
+    "en": "Discuss a partnership",
+    "bn": "পার্টনারশিপ নিয়ে আলোচনা"
+   },
+   "position": 2,
+   "status": "published"
+  }
+ ],
+ "portfolioItems": [
+  {
+   "id": "id45",
+   "slug": "scorpion-ai-website-cms",
+   "title": {
+    "en": "Scorpion AI website & private CMS",
+    "bn": "স্করপিয়ন এআই ওয়েবসাইট ও প্রাইভেট সিএমএস"
+   },
+   "summary": {
+    "en": "A bilingual marketing site with a staff-only admin for pages, sections, catalogue, leads and publishing. This is the site you are reading.",
+    "bn": "দ্বিভাষিক মার্কেটিং সাইট, স্টাফ-অনলি অ্যাডমিনসহ—পেজ, সেকশন, ক্যাটালগ, লিড ও প্রকাশনা। এটিই আপনি এখন পড়ছেন।"
+   },
+   "kind": "internal",
+   "category": "Website & CMS",
+   "imageUrl": "https://images.pexels.com/photos/8108728/pexels-photo-8108728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "year": "2026",
+   "details": {
+    "en": "Phase 1 internal build. Next.js App Router, PostgreSQL, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property.",
+    "bn": "ফেজ ১ ইন্টারনাল নির্মাণ। নেক্সট.জেএস অ্যাপ রাউটার, পোস্টগ্রেসকিউএল, রোল-ভিত্তিক অ্যাডমিন, ড্রাফট/পাবলিশ ওয়ার্কফ্লো, সিএসভি এক্সপোর্টসহ লিড ইনবক্স, সেকশন অর্ডারিং ও অডিট লগ। নিজস্ব সম্পত্তি হওয়ায় কোনো ক্লায়েন্ট মেট্রিক দাবি করা হয়নি।"
+   },
+   "position": 0,
+   "status": "published"
+  },
+  {
+   "id": "id46",
+   "slug": "lead-inbox-notification-workflow",
+   "title": {
+    "en": "Lead inbox & notification workflow",
+    "bn": "লিড ইনবক্স ও নোটিফিকেশন ওয়ার্কফ্লো"
+   },
+   "summary": {
+    "en": "Validated enquiry intake with consent, spam controls, rate limiting and an optional webhook hand-off that never blocks the visitor.",
+    "bn": "সম্মতি, স্প্যাম নিয়ন্ত্রণ, রেট লিমিট ও ঐচ্ছিক ওয়েবহুকসহ জিজ্ঞাসা গ্রহণ—ভিজিটরকে কখনো আটকে রাখে না।"
+   },
+   "kind": "demo",
+   "category": "Automation",
+   "imageUrl": "https://images.pexels.com/photos/8108718/pexels-photo-8108718.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "year": "2026",
+   "details": {
+    "en": "Demo of the intake pattern we deploy for clients: server-side validation, honeypot and time trap, hashed IP rate limit, consent record, notification delivery status stored per lead, and a fallback so the site works when n8n is down.",
+    "bn": "ক্লায়েন্টদের জন্য ব্যবহৃত ইনটেক প্যাটার্নের ডেমো: সার্ভার-সাইড ভ্যালিডেশন, হানিপট ও টাইম ট্র্যাপ, হ্যাশড আইপি রেট লিমিট, সম্মতি রেকর্ড, প্রতি লিডে নোটিফিকেশন স্ট্যাটাস এবং n8n ডাউন হলেও সাইট সচল রাখার ফলব্যাক।"
+   },
+   "position": 1,
+   "status": "published"
+  },
+  {
+   "id": "id47",
+   "slug": "entitlement-ready-agent-model",
+   "title": {
+    "en": "Entitlement-ready agent data model",
+    "bn": "এনটাইটেলমেন্ট-রেডি এজেন্ট ডেটা মডেল"
+   },
+   "summary": {
+    "en": "Agents are modelled as first-class records with stable IDs, slugs and price references so Phase 2 access control can be added without a rebuild.",
+    "bn": "এজেন্ট স্থায়ী আইডি, স্লাগ ও প্রাইস রেফারেন্সসহ আলাদা রেকর্ড—ফেজ ২-এ পুনর্নির্মাণ ছাড়াই অ্যাক্সেস নিয়ন্ত্রণ যোগ করা যাবে।"
+   },
+   "kind": "internal",
+   "category": "Architecture",
+   "imageUrl": "https://images.pexels.com/photos/8108715/pexels-photo-8108715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "year": "2026",
+   "details": {
+    "en": "Architecture note, not a product demo. The agent table carries availability, status, price-from and currency, and leads store a future customer reference by ID. No client portal or purchase flow is built or advertised in Phase 1.",
+    "bn": "এটি স্থাপত্য নোট, প্রোডাক্ট ডেমো নয়। এজেন্ট টেবিলে উপলব্ধতা, স্ট্যাটাস, প্রারম্ভিক মূল্য ও কারেন্সি আছে এবং লিডে ভবিষ্যৎ কাস্টমার রেফারেন্স আইডি হিসেবে সংরক্ষিত। ফেজ ১-এ কোনো ক্লায়েন্ট পোর্টাল বা ক্রয় প্রবাহ নির্মিত বা বিজ্ঞাপিত নয়।"
+   },
+   "position": 2,
+   "status": "published"
+  }
+ ],
+ "faqs": [
+  {
+   "id": "id48",
+   "question": {
+    "en": "What exactly does Scorpion AI do?",
+    "bn": "স্করপিয়ন এআই ঠিক কী করে?"
+   },
+   "answer": {
+    "en": "We design, build and manage AI agents, automation workflows and the digital systems around them — mostly for lead handling, sales follow-up, customer support and internal operations.",
+    "bn": "আমরা এআই এজেন্ট, অটোমেশন ওয়ার্কফ্লো ও সংশ্লিষ্ট ডিজিটাল সিস্টেম ডিজাইন, নির্মাণ ও পরিচালনা করি—বিশেষত লিড হ্যান্ডলিং, সেলস ফলো-আপ, কাস্টমার সাপোর্ট ও অভ্যন্তরীণ অপারেশনের জন্য।"
+   },
+   "position": 0,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id49",
+   "question": {
+    "en": "Which agents are available today?",
+    "bn": "আজ কোন এজেন্টগুলো উপলব্ধ?"
+   },
+   "answer": {
+    "en": "Only Scorpion Core is available for new builds. Every other agent is marked \"coming soon\" on its card and detail page. Availability is updated in the admin, never guessed.",
+    "bn": "নতুন প্রকল্পের জন্য আজ শুধু স্করপিয়ন কোর উপলব্ধ। বাকি সব এজেন্টের কার্ড ও বিস্তারিত পাতায় \"শিগগিরই\" লেখা। উপলব্ধতা অ্যাডমিনে হালনাগাদ হয়, অনুমান করা হয় না।"
+   },
+   "position": 1,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id50",
+   "question": {
+    "en": "How do you price a project?",
+    "bn": "প্রকল্পের মূল্য কীভাবে নির্ধারিত হয়?"
+   },
+   "answer": {
+    "en": "Published prices are indicative starting points. After a free 30-minute scoping call you receive a written scope with a fixed price or a clear monthly rate, and what is out of scope.",
+    "bn": "প্রকাশিত মূল্য প্রারম্ভিক ধারণা। ফ্রি ৩০ মিনিটের স্কোপিং কলে যোগ্যতা বুঝে লিখিত পরিধি, নির্দিষ্ট মূল্য বা স্পষ্ট মাসিক রেট এবং কী বাদ যাচ্ছে তা জানানো হয়।"
+   },
+   "position": 2,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id51",
+   "question": {
+    "en": "Do you work in Bangla and English?",
+    "bn": "বাংলা ও ইংরেজিতে কাজ করেন?"
+   },
+   "answer": {
+    "en": "Yes. This site is bilingual, and agents can be configured for Bangla, English or mixed conversations with an escalation path when language confidence drops.",
+    "bn": "হ্যাঁ। সাইট দ্বিভাষিক, এবং এজেন্ট বাংলা, ইংরেজি বা মিশ্র কথোপকথনের জন্য কনফিগার করা যায়—ভাষায় আত্মবিশ্বাস কমলে এস্কেলেশন পথসহ।"
+   },
+   "position": 3,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id52",
+   "question": {
+    "en": "Who owns the accounts and the data?",
+    "bn": "অ্যাকাউন্ট ও ডেটার মালিক কে?"
+   },
+   "answer": {
+    "en": "You do. Tools, databases and API keys are created under your organisation wherever possible, and the handover includes documentation so you are not locked in.",
+    "bn": "আপনি। সম্ভব হলে টুল, ডেটাবেস ও এপিআই কী আপনার প্রতিষ্ঠানের অধীনে তৈরি হয়, এবং হ্যান্ডওভারে ডকুমেন্টেশন থাকে—যাতে আপনি আটকে না পড়েন।"
+   },
+   "position": 4,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id53",
+   "question": {
+    "en": "How long does the first build take?",
+    "bn": "প্রথম নির্মাণে কত সময় লাগে?"
+   },
+   "answer": {
+    "en": "A single well-scoped agent or workflow is typically 1–3 weeks from signed scope to staging review, depending on integrations and your review speed. We confirm dates in writing before starting.",
+    "bn": "স্বাক্ষরিত স্কোপ থেকে স্টেজিং রিভিউ পর্যন্ত একটি নির্দিষ্ট এজেন্ট বা ওয়ার্কফ্লো সাধারণত ১–৩ সপ্তাহ, যা ইন্টিগ্রেশন ও আপনার রিভিউয়ের গতির ওপর নির্ভর করে। শুরুর আগে তারিখ লিখিতভাবে নিশ্চিত করা হয়।"
+   },
+   "position": 5,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id54",
+   "question": {
+    "en": "Can it work if our notification tool is down?",
+    "bn": "নোটিফিকেশন টুল ডাউন থাকলেও কাজ করবে?"
+   },
+   "answer": {
+    "en": "Yes. Enquiries are saved to the database first and always appear in the admin inbox. Webhook or email notification is a bonus layer, and failures are recorded rather than shown to the visitor.",
+    "bn": "হ্যাঁ। জিজ্ঞাসা প্রথমে ডেটাবেসে সংরক্ষিত হয় এবং সবসময় অ্যাডমিন ইনবক্সে দেখা যায়। ওয়েবহুক বা ইমেইল নোটিফিকেশন অতিরিক্ত স্তর; ব্যর্থতা রেকর্ড হয়, ভিজিটরকে দেখানো হয় না।"
+   },
+   "position": 6,
+   "status": "published",
+   "category": "general"
+  },
+  {
+   "id": "id55",
+   "question": {
+    "en": "What about my customers' privacy?",
+    "bn": "আমার গ্রাহকদের প্রাইভেসি কীভাবে রক্ষা পায়?"
+   },
+   "answer": {
+    "en": "Agents only receive the data they need, access is logged, and we set retention rules with you. We do not publish client data or use it to train third-party public models without written approval.",
+    "bn": "এজেন্ট শুধু প্রয়োজনীয় ডেটা পায়, অ্যাক্সেস লগ হয় এবং আপনার সঙ্গে রিটেনশন নিয়ম ঠিক করা হয়। লিখিত অনুমতি ছাড়া ক্লায়েন্ট ডেটা প্রকাশ বা তৃতীয় পক্ষের পাবলিক মডেল প্রশিক্ষণে ব্যবহার করা হয় না।"
+   },
+   "position": 7,
+   "status": "published",
+   "category": "general"
+  }
+ ],
+ "posts": [
+  {
+   "id": "id56",
+   "slug": "scope-your-first-ai-agent",
+   "title": {
+    "en": "How to scope your first AI agent",
+    "bn": "আপনার প্রথম এআই এজেন্ট কীভাবে স্কোপ করবেন"
+   },
+   "excerpt": {
+    "en": "A practical checklist for turning \"we should use AI\" into one job with clear inputs, boundaries and a measurable outcome.",
+    "bn": "\"আমাদের এআই ব্যবহার করা উচিত\"-কে স্পষ্ট ইনপুট, সীমা ও পরিমাপযোগ্য ফলাফলসহ একটি কাজে রূপ দেওয়ার ব্যবহারিক চেকলিস্ট।"
+   },
+   "body": {
+    "en": "Most failed agent projects do not fail because the model is weak. They fail because nobody defined the job.\n\n## Start with one recurring decision\n\nPick a decision your team makes every day and can describe out loud. Qualifying an inbound lead. Answering a delivery-time question. Deciding which invoice needs a second approval. If you cannot describe the decision in three sentences, it is not ready for an agent.\n\n## Write the job description\n\nBefore any tool is connected, write four things: the inputs the agent receives, the decision or output it produces, what it must never do, and who is notified when it is unsure. This is the document your build is tested against.\n\n## Define the evidence\n\nChoose what proves the agent works. For a support agent that might be \"answers the top twenty questions with a cited source, and escalates anything about refunds\". For a sales agent it might be \"every new lead is qualified and routed within five minutes\". Evidence beats enthusiasm.\n\n## Keep the human in the loop on purpose\n\nApproval steps are not a temporary weakness. Outbound messages, pricing exceptions and anything touching money should start with human approval, then earn more autonomy after a clean review period.\n\n## Plan the failure path\n\nAsk what happens when the tool is down, the data is missing, or the answer is wrong. A system that saves the request and tells someone is better than one that silently drops it. Build the rollback before the launch.\n\n## Ship one, then widen\n\nOne working agent with a log, an owner and a review ritual is worth more than three half-connected experiments. Widen scope only after the first one survives a normal week.",
+    "bn": "বেশিরভাগ ব্যর্থ এজেন্ট প্রকল্পের কারণ দুর্বল মডেল নয়—কারণ হলো কাজটি কেউ নির্ধারণ করেনি।\n\n## একটি পুনরাবৃত্ত সিদ্ধান্ত দিয়ে শুরু করুন\n\nআপনার টিম প্রতিদিন যে সিদ্ধান্ত নেয় এবং মুখে বলে বোঝাতে পারে, তা বাছুন। নতুন লিডের যোগ্যতা যাচাই, ডেলিভারি সময়ের প্রশ্নের উত্তর, কোন ইনভয়েসে দ্বিতীয় অনুমোদন লাগবে—এমন কিছু। তিন বাক্যে সিদ্ধান্তটি বর্ণনা করতে না পারলে এটি এখনো প্রস্তুত নয়।\n\n## কাজের বর্ণনা লিখুন\n\nটুল সংযুক্ত করার আগে চারটি বিষয় লিখুন: এজেন্ট কী ইনপুট পাবে, কী সিদ্ধান্ত বা আউটপুট দেবে, কখনো কী করবে না, এবং অনিশ্চিত হলে কাকে জানানো হবে। এই ডকুমেন্ট দিয়েই নির্মাণ পরীক্ষা হবে।\n\n## প্রমাণ নির্ধারণ করুন\n\nএজেন্ট কাজ করছে—তা কী প্রমাণ করবে ঠিক করুন। সাপোর্ট এজেন্টের জন্য হতে পারে \"শীর্ষ বিশ প্রশ্নের উত্তর সূত্রসহ, রিফান্ড সংক্রান্ত বিষয় মানুষের কাছে হস্তান্তর\"। সেলস এজেন্টের জন্য \"প্রতিটি নতুন লিড পাঁচ মিনিটে যোগ্যতা যাচাই ও রাউট\"। উৎসাহ নয়, প্রমাণ গুরুত্বপূর্ণ।\n\n## ইচ্ছাকৃতভাবে মানুষকে যুক্ত রাখুন\n\nঅনুমোদন ধাপ কোনো সাময়িক দুর্বলতা নয়। আউটবাউন্ড বার্তা, দামের ব্যতিক্রম ও অর্থসংক্রান্ত সবকিছু প্রথমে মানব অনুমোদনে থাকা উচিত; পরিষ্কার রিভিউ পর্বের পর স্বায়ত্তশাসন বাড়ানো যায়।\n\n## ব্যর্থতার পথ পরিকল্পনা করুন\n\nটুল ডাউন, ডেটা অনুপস্থিত বা উত্তর ভুল হলে কী হবে? অনুরোধ সংরক্ষণ করে কাউকে জানানো সিস্টেম শ্রেষ্ঠ—যে সিস্টেম চুপচাপ ফেলে দেয় তা নয়। লঞ্চের আগেই রোলব্যাক তৈরি করুন।\n\n## একটি চালু করুন, তারপর বাড়ান\n\nলগ, মালিক ও রিভিউ রুটিনসহ একটি কাজ করা এজেন্ট তিনটি অর্ধ-সংযুক্ত পরীক্ষার চেয়ে ভালো। প্রথমটি একটি স্বাভাবিক সপ্তাহ পার করার পরেই পরিধি বাড়ান।"
+   },
+   "coverImage": "https://images.pexels.com/photos/8108728/pexels-photo-8108728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "readingMinutes": 6,
+   "status": "published",
+   "publishedAt": "2026-01-12T09:00:00.000Z"
+  },
+  {
+   "id": "id57",
+   "slug": "automation-audit-five-workflows",
+   "title": {
+    "en": "The five workflows worth auditing first",
+    "bn": "প্রথমে যে পাঁচটি ওয়ার্কফ্লো অডিট করা উচিত"
+   },
+   "excerpt": {
+    "en": "Before buying another tool, look at the hand-offs your team already complains about. That is where automation actually pays.",
+    "bn": "আরেকটি টুল কেনার আগে দেখুন আপনার টিম কোন হ্যান্ড-অফ নিয়ে অভিযোগ করে। সেখানেই অটোমেশনের আসল লাভ।"
+   },
+   "body": {
+    "en": "An automation audit is cheaper than a new subscription. It looks for work that is repeated, rule-based and measurable.\n\n## 1. Lead intake\n\nHow does an enquiry travel from form to first response? Count the steps, the people and the average minutes. If the answer is \"it depends on who sees it\", that is your first fix.\n\n## 2. Follow-up\n\nWho decides that a quiet deal needs a nudge? Automated reminders with a human-written message consistently outperform hoping someone remembers.\n\n## 3. Knowledge answers\n\nWhich five questions does your team answer most often? Consolidating those answers into one approved source helps both new staff and any future support agent.\n\n## 4. Data entry between tools\n\nLook for copy-paste between your CRM, spreadsheets, invoicing and project tool. Every manual copy is a future mismatch.\n\n## 5. Reporting\n\nIf a report is rebuilt by hand every month, it will eventually be late or wrong. Automate the collection first and keep the interpretation human.\n\n## How to choose\n\nScore each candidate on frequency, pain and how clearly you can test success. Start with the highest frequency and clearest test. Do not start with the most impressive demo.\n\n## What to write down\n\nFor each workflow, record the trigger, the owner, the tools, the exception path and the definition of done. That document is the difference between an experiment and a system.",
+    "bn": "নতুন সাবস্ক্রিপশনের চেয়ে অটোমেশন অডিট সস্তা। এটি এমন কাজ খোঁজে যা পুনরাবৃত্ত, নিয়মভিত্তিক ও পরিমাপযোগ্য।\n\n## ১. লিড গ্রহণ\n\nফর্ম থেকে প্রথম উত্তর পর্যন্ত জিজ্ঞাসা কীভাবে যায়? ধাপ, মানুষ ও গড় মিনিট গণনা করুন। উত্তর যদি হয় \"কে দেখে তার ওপর নির্ভর করে\"—এটাই প্রথম সংশোধন।\n\n## ২. ফলো-আপ\n\nনীরব ডিলে নাজ দেওয়া দরকার—কে সিদ্ধান্ত নেয়? মানুষ-লেখা বার্তাসহ স্বয়ংক্রিয় রিমাইন্ডার কেউ মনে রাখবে এই আশার চেয়ে ভালো কাজ করে।\n\n## ৩. জ্ঞানভিত্তিক উত্তর\n\nআপনার টিম সবচেয়ে বেশি কোন পাঁচটি প্রশ্নের উত্তর দেয়? সেই উত্তরগুলো এক অনুমোদিত জায়গায় আনলে নতুন স্টাফ ও ভবিষ্যৎ এজেন্ট—দুটোরই উপকার।\n\n## ৪. টুলের মধ্যে ডেটা এন্ট্রি\n\nসিআরএম, স্প্রেডশিট, ইনভয়েস ও প্রজেক্ট টুলের মধ্যে কপি-পেস্ট খুঁজুন। প্রতিটি ম্যানুয়াল কপি ভবিষ্যতে অমিল তৈরি করে।\n\n## ৫. রিপোর্টিং\n\nপ্রতি মাসে হাতে রিপোর্ট তৈরি হলে এক সময় তা দেরি বা ভুল হবে। আগে সংগ্রহ অটোমেট করুন, বিশ্লেষণ মানুষের হাতে রাখুন।\n\n## কীভাবে বাছবেন\n\nপ্রতিটি প্রার্থীকে পুনরাবৃত্তি, যন্ত্রণা ও সফলতা পরীক্ষার স্পষ্টতা দিয়ে নম্বর দিন। সবচেয়ে বেশি পুনরাবৃত্তি ও স্পষ্ট পরীক্ষা দিয়ে শুরু করুন—সবচেয়ে চমকপ্রদ ডেমো দিয়ে নয়।\n\n## কী লিখে রাখবেন\n\nপ্রতিটি ওয়ার্কফ্লোর ট্রিগার, মালিক, টুল, ব্যতিক্রমের পথ ও সমাপ্তির সংজ্ঞা লিখুন। এই ডকুমেন্টই পরীক্ষা ও সিস্টেমের পার্থক্য।"
+   },
+   "coverImage": "https://images.pexels.com/photos/3520697/pexels-photo-3520697.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "readingMinutes": 5,
+   "status": "published",
+   "publishedAt": "2026-02-02T09:00:00.000Z"
+  }
+ ],
+ "mediaAssets": [
+  {
+   "id": "id58",
+   "url": "https://images.pexels.com/photos/8108728/pexels-photo-8108728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "alt": {
+    "en": "Circuit board detail with cool lighting",
+    "bn": "ঠান্ডা আলোয় সার্কিট বোর্ডের বিস্তারিত"
+   },
+   "createdBy": "seed"
+  },
+  {
+   "id": "id59",
+   "url": "https://images.pexels.com/photos/8108718/pexels-photo-8108718.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "alt": {
+    "en": "Stack of circuit boards on a dark surface",
+    "bn": "গাঢ় পৃষ্ঠে সার্কিট বোর্ডের স্তূপ"
+   },
+   "createdBy": "seed"
+  },
+  {
+   "id": "id60",
+   "url": "https://images.pexels.com/photos/8108715/pexels-photo-8108715.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "alt": {
+    "en": "Computer hardware under violet light",
+    "bn": "বেগুনি আলোয় কম্পিউটার হার্ডওয়্যার"
+   },
+   "createdBy": "seed"
+  },
+  {
+   "id": "id61",
+   "url": "https://images.pexels.com/photos/3520697/pexels-photo-3520697.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+   "alt": {
+    "en": "Macro photograph of a motherboard",
+    "bn": "মাদারবোর্ডের ম্যাক্রো ছবি"
+   },
+   "createdBy": "seed"
+  }
+ ]
+}
