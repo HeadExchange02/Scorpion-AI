@@ -64,9 +64,16 @@ export function createCustomerAuth(db) {
       minPasswordLength: 10,
       maxPasswordLength: 128,
       autoSignIn: true,
-      // TODO(Phase 3): send through the email provider / n8n once chosen.
+      revokeSessionsOnPasswordReset: true,
+      // Sent by an n8n workflow (N8N_EMAIL_WEBHOOK_URL). Without it the link is only logged outside production.
       sendResetPassword: async ({ user, url }) => {
-        logger.info("Password reset requested", { userId: user.id, url: env.isProd ? undefined : url });
+        if (env.N8N_EMAIL_WEBHOOK_URL) {
+          const { postToN8n } = await import("../services/n8n.service.js");
+          const result = await postToN8n(env.N8N_EMAIL_WEBHOOK_URL, { event: "customer.password_reset", to: user.email, name: user.name, url }, { timeoutMs: 10_000 }).catch((error) => ({ ok: false, error }));
+          if (!result.ok) logger.warn("Password reset email could not be sent", { userId: user.id, status: result.status });
+          return;
+        }
+        logger.info("Password reset requested (no email webhook set)", { userId: user.id, url: env.isProd ? undefined : url });
       },
     },
     user: {

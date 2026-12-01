@@ -1488,7 +1488,7 @@ ensure("mediaassets", {
   }
 }, [[{"deletedAt":1},{}]]);
 
-// orders (model Order) - Payments (manual for now)
+// orders (model Order) - Payments (manual by admin, or bKash checkout)
 ensure("orders", {
   "$jsonSchema": {
     "bsonType": "object",
@@ -1558,6 +1558,7 @@ ensure("orders", {
           "paid",
           "refunded",
           "cancelled",
+          "failed",
           null
         ]
       },
@@ -1582,6 +1583,59 @@ ensure("orders", {
           "null"
         ]
       },
+      "gateway": {
+        "bsonType": "object",
+        "properties": {
+          "provider": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "paymentId": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "invoice": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "trxId": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "transactionStatus": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "payerAccount": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "lastError": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "completedAt": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          }
+        }
+      },
       "_id": {
         "bsonType": [
           "objectId",
@@ -1602,7 +1656,7 @@ ensure("orders", {
       }
     }
   }
-}, [[{"userId":1},{}],[{"status":1},{}]]);
+}, [[{"userId":1},{}],[{"status":1},{}],[{"gateway.paymentId":1},{"unique":true,"partialFilterExpression":{"gateway.paymentId":{"$type":"string"}}}]]);
 
 // pages (model Page) - Pages with embedded homepage sections
 ensure("pages", {

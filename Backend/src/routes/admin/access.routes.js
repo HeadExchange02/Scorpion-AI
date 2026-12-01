@@ -4,6 +4,7 @@ import { revokeAllSessions } from "../../auth/index.js";
 import { validate } from "../../middleware/validate.js";
 import { AgentRun, Entitlement, EntitlementEvent, Order } from "../../models/index.js";
 import { audit } from "../../services/audit.service.js";
+import { recheckBkashOrder } from "../../services/payments.service.js";
 import { entitlementState, grantAccess, lockAccess, revokeAccess, setExpiry, unlockAccess } from "../../services/entitlements.service.js";
 import { badRequest, notFound } from "../../utils/http.js";
 import { pagination } from "../../validators/common.js";
@@ -78,6 +79,8 @@ export function accessRoutes({ customerAuth, staff }) {
 
   /* -------------------------------- orders -------------------------------- */
   router.get("/orders", staff("customers:read"), async (_req, res) => res.json({ data: await Order.find().populate({ path: "agentId", select: "slug name" }).sort({ createdAt: -1 }).limit(500).lean() }));
+
+  router.post("/orders/:id/recheck", staff("orders:write"), async (req, res) => res.json({ data: await recheckBkashOrder(req.params.id, req.staff) }));
 
   router.post("/orders", staff("orders:write"), validate(orderSchema), async (req, res) => {
     const { grantAccess: shouldGrant, ...data } = req.valid.body;

@@ -85,7 +85,7 @@ const PURPOSE = {
   LeadActivity: "Lead status changes and notes",
   Lead: "Contact form enquiries",
   MediaAsset: "Media library (image/video URLs)",
-  Order: "Payments (manual for now)",
+  Order: "Payments (manual by admin, or bKash checkout)",
   Page: "Pages with embedded homepage sections",
   PortfolioItem: "Portfolio items",
   Post: "Blog posts",

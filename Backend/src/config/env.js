@@ -43,6 +43,22 @@ const schema = z.object({
   REVALIDATE_SECRET: z.union([z.literal(""), z.string().min(16, "REVALIDATE_SECRET must be at least 16 characters")]).default(""),
   /** Where the API reaches the Frontend for revalidation (defaults to FRONTEND_URL). */
   FRONTEND_REVALIDATE_URL: z.union([z.literal(""), z.url()]).default(""),
+
+  /** Optional n8n webhook that sends customer emails (password reset). Empty = the link is only logged (dev). */
+  N8N_EMAIL_WEBHOOK_URL: z.string().default(""),
+
+  /**
+   * bKash Tokenized Checkout. Leave the four credentials empty to switch online payment off.
+   * Sandbox URL by default; set the live URL only in production.
+   */
+  BKASH_BASE_URL: z.url().default("https://tokenized.sandbox.bka.sh/v1.2.0-beta/tokenized/checkout"),
+  BKASH_APP_KEY: z.string().default(""),
+  BKASH_APP_SECRET: z.string().default(""),
+  BKASH_USERNAME: z.string().default(""),
+  BKASH_PASSWORD: z.string().default(""),
+  /** Where bKash sends the customer back. Defaults to FRONTEND_URL + /api/payments/bkash/callback. */
+  BKASH_CALLBACK_URL: z.union([z.literal(""), z.url()]).default(""),
+  BKASH_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
 });
 
 function load() {
@@ -59,6 +75,7 @@ function load() {
     if (!env.N8N_SIGNING_SECRET || env.N8N_SIGNING_SECRET.length < 32) {
       throw new Error("N8N_SIGNING_SECRET (32+ characters) is required in production.");
     }
+    if (!env.BKASH_BASE_URL.startsWith("https://")) throw new Error("BKASH_BASE_URL must use https in production.");
     for (const key of ["API_URL", "FRONTEND_URL", "ADMIN_URL"]) {
       if (!env[key].startsWith("https://")) throw new Error(`${key} must use https in production.`);
     }
@@ -67,6 +84,7 @@ function load() {
     ...env,
     isProd: env.NODE_ENV === "production",
     isTest: env.NODE_ENV === "test",
+    bkashEnabled: Boolean(env.BKASH_APP_KEY && env.BKASH_APP_SECRET && env.BKASH_USERNAME && env.BKASH_PASSWORD),
     corsOrigins: [env.FRONTEND_URL, env.ADMIN_URL, ...csv(process.env.EXTRA_CORS_ORIGINS)],
   });
 }

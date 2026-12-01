@@ -41,7 +41,22 @@ const EntitlementEventSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
-/** Manual payments for now; a payment-gateway webhook can create these later. */
+/** Online gateway details (bKash). `paymentId` is bKash's id; `invoice` is ours. */
+const GatewaySchema = new Schema(
+  {
+    provider: { type: String, default: "" },
+    paymentId: { type: String, default: null },
+    invoice: { type: String, default: null },
+    trxId: { type: String, default: null },
+    transactionStatus: { type: String, default: "" },
+    payerAccount: { type: String, default: "" },
+    lastError: { type: String, default: "" },
+    completedAt: { type: Date, default: null },
+  },
+  { _id: false },
+);
+
+/** Payments: recorded by admin (manual) or created by the bKash checkout. */
 const OrderSchema = new Schema(
   {
     userId: { type: String, required: true, index: true },
@@ -49,13 +64,15 @@ const OrderSchema = new Schema(
     amount: { type: Money, default: () => ({}) },
     method: { type: String, enum: ["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"], default: "manual" },
     reference: { type: String, default: "" },
-    status: { type: String, enum: ["pending", "paid", "refunded", "cancelled"], default: "paid", index: true },
+    status: { type: String, enum: ["pending", "paid", "refunded", "cancelled", "failed"], default: "paid", index: true },
     periodDays: { type: Number, default: null },
     note: { type: String, default: "" },
     recordedBy: { type: String, default: null },
+    gateway: { type: GatewaySchema, default: undefined },
   },
   { timestamps: true },
 );
+OrderSchema.index({ "gateway.paymentId": 1 }, { unique: true, partialFilterExpression: { "gateway.paymentId": { $type: "string" } } });
 
 export const Entitlement = model("Entitlement", EntitlementSchema);
 export const EntitlementEvent = model("EntitlementEvent", EntitlementEventSchema);

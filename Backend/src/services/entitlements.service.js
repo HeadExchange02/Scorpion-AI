@@ -143,7 +143,7 @@ export async function lockAllForAgent(agentId, { reason = "", actor }) {
 
 /** Customer view: every agent the user has a record for, with its effective state. */
 export async function listForUser(userId, now = new Date()) {
-  const items = await Entitlement.find({ userId: String(userId), status: { $ne: "revoked" } }).populate({ path: "agentId", select: "slug name tagline icon imageUrl runMode availability status inputSchema deletedAt" }).sort({ createdAt: -1 }).lean();
+  const items = await Entitlement.find({ userId: String(userId), status: { $ne: "revoked" } }).populate({ path: "agentId", select: "slug name tagline icon imageUrl runMode availability status inputSchema price billing deletedAt" }).sort({ createdAt: -1 }).lean();
   return items
     .filter((item) => item.agentId && !item.agentId.deletedAt)
     .map((item) => ({
@@ -152,7 +152,7 @@ export async function listForUser(userId, now = new Date()) {
       startsAt: item.startsAt,
       expiresAt: item.expiresAt,
       lockedReason: item.status === "locked" ? item.lockedReason : "",
-      agent: { id: String(item.agentId._id), slug: item.agentId.slug, name: item.agentId.name, tagline: item.agentId.tagline, icon: item.agentId.icon, imageUrl: item.agentId.imageUrl, runMode: item.agentId.runMode, inputSchema: item.agentId.inputSchema },
+      agent: { id: String(item.agentId._id), slug: item.agentId.slug, name: item.agentId.name, tagline: item.agentId.tagline, icon: item.agentId.icon, imageUrl: item.agentId.imageUrl, runMode: item.agentId.runMode, inputSchema: item.agentId.inputSchema, price: item.agentId.price, billing: item.agentId.billing, runnable: item.agentId.status === "published" && item.agentId.availability === "available" },
     }));
 }
 
