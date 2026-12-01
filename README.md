@@ -16,15 +16,17 @@ docs/      PLAN.md, API.md, n8n.md
 
 ## Run locally
 
+Needs Node.js 20.12 or newer. Works on Windows, macOS and Linux.
+
 ```bash
-npm install && npm --prefix Backend install
-cp Backend/.env.example Backend/.env     # fill MONGODB_URI, the two auth secrets, SEED_ADMIN_*
-npm run seed                             # content + first super admin (refuses weak passwords)
-npm run dev                              # API on http://localhost:4000
-npm test                                 # 27 tests, uses an in-memory MongoDB
+npm run setup     # installs everything and creates Backend/.env with random secrets
+# open Backend/.env: set MONGODB_URI (Atlas), SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
+npm run seed      # site content + first super admin (refuses weak passwords)
+npm run dev       # API on http://localhost:4000/api/health
+npm test          # 27 tests on an in-memory MongoDB
 ```
 
-Generate secrets with `openssl rand -base64 48`. `MONGODB_DB=scorpion_ai` on the Atlas cluster.
+`MONGODB_DB=scorpion_ai` on the Atlas cluster. In Atlas → Network Access, allow your current IP.
 
 ## Security model (Phase 1)
 
