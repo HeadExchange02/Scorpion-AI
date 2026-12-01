@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import { cx } from "@/components/ui";
 
 export function SiteNav({ links, ctaLabel }) {
@@ -29,6 +29,9 @@ export function SiteNav({ links, ctaLabel }) {
       </nav>
 
       <div className="hidden items-center gap-2 lg:flex">
+        <Link href="/portal" className={cx("inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.84rem] font-medium transition-colors", isActive("/portal") ? "text-white" : "text-[#9aa8bd] hover:text-white")}>
+          <UserRound size={15} aria-hidden /> My agents
+        </Link>
         <Link href="/contact" className="btn btn-primary text-[0.82rem]">
           {ctaLabel}
         </Link>
@@ -55,6 +58,9 @@ export function SiteNav({ links, ctaLabel }) {
                 {link.label}
               </Link>
             ))}
+            <Link href="/portal" onClick={() => setOpen(false)} className={cx("border-b border-white/5 py-3 text-[0.95rem]", isActive("/portal") ? "text-white" : "text-[#a9b6c9]")}>
+              My agents / Sign in
+            </Link>
           </nav>
           <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary mt-5 w-full">
             {ctaLabel}

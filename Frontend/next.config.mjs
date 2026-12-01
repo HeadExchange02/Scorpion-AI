@@ -18,11 +18,12 @@ const nextConfig = {
       { source: "/api/health", destination: `${api}/api/health` },
       { source: "/api/leads", destination: `${api}/api/leads` },
       { source: "/api/content/:path*", destination: `${api}/api/content/:path*` },
-      // Customer accounts and agent runs (portal UI arrives in Phase 3; the API is ready).
+      // Customer accounts, agent runs and bKash payments (customer portal).
       { source: "/api/auth/:path*", destination: `${api}/api/auth/:path*` },
       { source: "/api/me", destination: `${api}/api/me` },
       { source: "/api/me/:path*", destination: `${api}/api/me/:path*` },
       { source: "/api/agents/:path*", destination: `${api}/api/agents/:path*` },
+      { source: "/api/payments/:path*", destination: `${api}/api/payments/:path*` },
     ];
   },
   async headers() {

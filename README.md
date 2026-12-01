@@ -3,15 +3,15 @@
 AI agents platform: customers buy agents (each one an n8n workflow) and run only what they bought; admin controls
 access (grant, lock, unlock, expiry) on the server. English public website and a separate admin app.
 
-**Status:** Phase 1 (server and database) and Phase 2 (public website + admin app) are built. Phase 3 (customer portal,
-selling) is next. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
+**Status:** Phase 1 (server and database), Phase 2 (public website + admin app) and Phase 3 (customer portal, agent
+run form, bKash payments) are built. The MCP server is reserved for later. Full plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 The public website is **English only** (decision 2026-12-01). The database keeps its `{ en, bn }` fields, and the admin
 app edits the English text and leaves any Bangla text untouched, so Bangla can be added later without a migration.
 
 ```
 Backend/   Express 5 + MongoDB (Mongoose) + Better Auth — REST API          (Phase 1, done)
-Frontend/  Next.js public site (customer portal comes in Phase 3)            (Phase 2, done)
+Frontend/  Next.js public site + customer portal                           (Phase 2 + 3, done)
 Admin/     Next.js admin app on admin.yourdomain.com                          (Phase 2, done)
 MCP/       MCP server, reserved                                               (later)
 docs/      PLAN.md, API.md, n8n.md
@@ -81,9 +81,23 @@ npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-
   (invite, roles, disable, sign out everywhere, reset 2FA), audit log, own account. The sidebar follows the role's
   permissions; the API checks every permission and every lock again on the server.
 - **Cookies stay separate.** Each Next app forwards only its own API paths to the backend (`API_INTERNAL_URL`):
-  the website forwards `/api/auth`, `/api/me`, `/api/agents`, `/api/leads`, `/api/content`; the admin app forwards
+  the website forwards `/api/auth`, `/api/me`, `/api/agents`, `/api/payments`, `/api/leads`, `/api/content`; the admin app forwards
   only `/api/admin-auth` and `/api/admin`. So the customer cookie lives on `yourdomain.com` and the staff cookie on
   `admin.yourdomain.com`, and neither app can reach the other's auth routes.
+
+## Customer portal and payments (Phase 3)
+
+- **Email login only**: sign up, sign in, forgot / reset password (`/signup`, `/login`, `/forgot-password`,
+  `/reset-password`). Reset emails are sent by an n8n workflow if `N8N_EMAIL_WEBHOOK_URL` is set (payload
+  `{ event: "customer.password_reset", to, name, url }`); otherwise the link is only logged in development.
+- **My agents** (`/portal`): each bought agent with its state (active, expired, locked, starts soon), expiry date,
+  days left, the lock reason, and a renew button. The list and every run are checked by the API, not the browser.
+- **Run form** (`/portal/agents/<slug>`): built from the agent's `inputSchema` (text, long text, choice, number,
+  yes/no, lists). Shows loading, result and error states; long-running agents are polled until done.
+- **Run history** (`/portal/runs`) and **Account & orders** (`/portal/account`: profile, change password, orders).
+- **bKash**: see [`docs/payments-bkash.md`](docs/payments-bkash.md). Admin **Orders** shows online orders and a
+  **Re-check with bKash** button for payments that were not confirmed.
+- After pulling: run `npm run migrate` once (adds the orders index for bKash payments).
 
 ### Deploy the website and admin app (Vercel or any Node host)
 
