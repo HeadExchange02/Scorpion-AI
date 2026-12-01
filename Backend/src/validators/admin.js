@@ -29,6 +29,7 @@ export const agentSchema = z.object({
   icon: text(60).default(""),
   imageUrl: httpsUrl().default(""),
   price: money.optional(),
+  priceUsdt: z.coerce.number().int().min(0).max(100_000_000).optional(),
   billing: z.enum(["one_time", "month", "year", "custom"]).default("month"),
   availability: z.enum(["available", "coming_soon", "retired"]).default("coming_soon"),
   runMode: z.enum(["sync", "async"]).default("sync"),
@@ -52,7 +53,12 @@ export const settingsSchema = z.object({
   announcement: localized(200).optional(),
   announcementEnabled: z.boolean().default(false),
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a six-digit hex colour.").default("#7c5cff"),
+  binanceUid: z.union([z.literal(""), z.string().trim().regex(/^\d{5,20}$/, "A Binance UID is 5 to 20 digits.")]).default(""),
+  binanceName: text(80).default(""),
+  binanceQrUrl: httpsUrl(500).default(""),
 });
+
+export const rejectOrderSchema = z.object({ reason: text(300).default("") });
 
 export const pageSchema = z.object({ status: status.optional(), title: localized(240), intro: localized(1200).optional(), body: localized(50000).optional(), seo: seo.optional() });
 
@@ -90,7 +96,7 @@ export const orderSchema = z.object({
   userId: z.string().min(1).max(64),
   agentId: objectId,
   amount: money,
-  method: z.enum(["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"]).default("manual"),
+  method: z.enum(["manual", "bkash", "binance_uid", "nagad", "bank", "card", "sslcommerz", "stripe", "other"]).default("manual"),
   reference: text(200).default(""),
   status: z.enum(["pending", "paid", "refunded", "cancelled"]).default("paid"),
   periodDays: z.coerce.number().int().min(1).max(3650).nullable().optional(),

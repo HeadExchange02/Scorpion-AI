@@ -25,6 +25,16 @@ export function formatMoney(money) {
   }
 }
 
+/** USDT is not an ISO currency, so Intl cannot format it: 1250 → "12.50 USDT". */
+export function formatUsdt(cents) {
+  return `${((cents ?? 0) / 100).toFixed(2)} USDT`;
+}
+
+/** Any order amount: BDT/USD via Intl, USDT with two decimals. */
+export function formatAmount(money) {
+  return money?.currency === "USDT" ? formatUsdt(money.amount) : formatMoney(money);
+}
+
 export function formatDate(value) {
   if (!value) return "";
   const date = new Date(value);

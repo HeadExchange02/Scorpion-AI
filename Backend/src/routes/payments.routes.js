@@ -5,16 +5,32 @@ import { requireCustomer } from "../middleware/auth.js";
 import { checkoutLimiter } from "../middleware/rateLimit.js";
 import { validate } from "../middleware/validate.js";
 import { bkashEnabled } from "../services/bkash.service.js";
-import { handleBkashCallback, startBkashCheckout } from "../services/payments.service.js";
+import { binanceUidConfig, handleBkashCallback, startBkashCheckout, submitBinanceUidOrder } from "../services/payments.service.js";
 import { forbidden } from "../utils/http.js";
 
 const checkoutSchema = z.object({ agentSlug: z.string().trim().toLowerCase().min(1).max(120) });
+const binanceUidSchema = checkoutSchema.extend({
+  binanceOrderId: z.string().trim().regex(/^[A-Za-z0-9-]{6,64}$/, "Enter the Binance order ID (letters and numbers, 6 to 64 characters)."),
+});
 
-/** Online payments (bKash). */
+/** Online payments (bKash) and manual Binance payments to the UID in admin Settings. */
 export function paymentsRoutes({ customerAuth }) {
   const router = Router();
 
-  router.get("/payments/config", (_req, res) => res.json({ data: { bkash: bkashEnabled() } }));
+  router.get("/payments/config", async (_req, res) => {
+    const binance = await binanceUidConfig();
+    res.json({ data: { bkash: bkashEnabled(), binanceUid: binance.enabled ? binance : { enabled: false } } });
+  });
+
+  /** Customer sent USDT to the Binance UID and gives us the Binance order ID; admin confirms it later. */
+  router.post("/payments/binance-uid/orders", requireCustomer(customerAuth), checkoutLimiter(), validate(binanceUidSchema), async (req, res) => {
+    const env = getEnv();
+    if (req.customer.via !== "session") throw forbidden("Sign in on the website to buy an agent.");
+    const origin = req.get("origin");
+    if (origin && origin !== env.FRONTEND_URL) throw forbidden("Cross-site request blocked.", "BAD_ORIGIN");
+    const { agentSlug, binanceOrderId } = req.valid.body;
+    res.status(201).json({ data: await submitBinanceUidOrder({ userId: req.customer.id, slug: agentSlug, binanceOrderId }) });
+  });
 
   router.post("/payments/bkash/checkout", requireCustomer(customerAuth), checkoutLimiter(), validate(checkoutSchema), async (req, res) => {
     const env = getEnv();

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useApi } from "@/lib/api";
+import { useCan } from "@/components/AdminShell";
 import { LEAD_STATUSES } from "@/lib/fields";
 import { Empty, ErrorAlert, PageHeader, Skeleton } from "@/components/ui";
 
@@ -18,11 +19,24 @@ function fillDays(rows) {
 
 export default function DashboardPage() {
   const { data, error, loading, reload } = useApi("/stats");
+  const can = useCan();
+  const orders = useApi(can("customers:read") ? "/orders" : null);
+  const toReview = (orders.data ?? []).filter((order) => order.method === "binance_uid" && order.status === "pending").length;
 
   return (
     <>
       <PageHeader title="Dashboard" description="Real counts from the database. Test leads are excluded." />
       <ErrorAlert error={error} onRetry={reload} />
+      {toReview > 0 ? (
+        <div role="status" className="alert alert-warning mb-4 text-sm">
+          <span className="flex-1">
+            {toReview} Binance payment{toReview === 1 ? " is" : "s are"} waiting for your review.
+          </span>
+          <Link href="/orders" className="btn btn-sm">
+            Review payments
+          </Link>
+        </div>
+      ) : null}
       {loading ? <Skeleton rows={3} /> : null}
       {data ? (
         <>

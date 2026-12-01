@@ -3,6 +3,7 @@ import { getEnv } from "../config/env.js";
 import { logger } from "../config/logger.js";
 import { Agent, Entitlement, Order } from "../models/index.js";
 import { HttpError, badRequest, forbidden, notFound } from "../utils/http.js";
+import { getSettings } from "./content.service.js";
 import { audit } from "./audit.service.js";
 import { createPayment, executePayment, queryPayment, toBkashAmount } from "./bkash.service.js";
 import { entitlementState, grantAccess } from "./entitlements.service.js";
@@ -64,7 +65,7 @@ export async function startBkashCheckout({ userId, slug }) {
 }
 
 /** Grants or extends access for a paid order (admin locks are never overridden). */
-async function grantForOrder(order) {
+async function grantForOrder(order, actor = SYSTEM_ACTOR, label = "bKash order") {
   const existing = await Entitlement.findOne({ userId: order.userId, agentId: order.agentId }).lean();
   const state = entitlementState(existing);
   if (state === "locked" || state === "revoked") {
@@ -80,7 +81,7 @@ async function grantForOrder(order) {
     if (state === "active") startsAt = existing.startsAt ?? now;
     expiresAt = new Date(base.getTime() + order.periodDays * 86_400_000);
   }
-  return grantAccess({ userId: order.userId, agentId: order.agentId, startsAt, expiresAt, source: "purchase", orderId: order._id, note: `bKash order ${order._id}`, actor: SYSTEM_ACTOR });
+  return grantAccess({ userId: order.userId, agentId: order.agentId, startsAt, expiresAt, source: "purchase", orderId: order._id, note: `${label} ${order._id}`, actor });
 }
 
 /** Marks a pending order paid exactly once (safe against double callbacks), then grants access. */
@@ -184,4 +185,88 @@ export async function listOrdersForUser(userId) {
     periodDays: order.periodDays,
     createdAt: order.createdAt,
   }));
+}
+
+/* ------------------------- manual Binance (pay to UID) ------------------------- */
+
+/** The Binance UID customers pay to, from admin Settings. `enabled` is false when no UID is set. */
+export async function binanceUidConfig() {
+  const settings = await getSettings();
+  const uid = String(settings.binanceUid ?? "").trim();
+  return { enabled: /^\d{5,20}$/.test(uid), uid, name: settings.binanceName ?? "", qrUrl: settings.binanceQrUrl ?? "" };
+}
+
+/** Can this agent be bought with a manual Binance (USDT) payment? */
+export function binancePurchaseInfo(agent) {
+  if (!agent || agent.deletedAt) return { purchasable: false, reason: "Agent not found." };
+  if (agent.status !== "published" || agent.availability !== "available") return { purchasable: false, reason: "This agent is not on sale yet." };
+  if (!(agent.priceUsdt > 0)) return { purchasable: false, reason: "This agent has no USDT price. Please contact us." };
+  if (!(agent.billing in PERIOD_DAYS)) return { purchasable: false, reason: "This agent has custom pricing. Please contact us." };
+  return { purchasable: true, amount: agent.priceUsdt, currency: "USDT", periodDays: PERIOD_DAYS[agent.billing] };
+}
+
+/**
+ * Customer: "I sent USDT to your Binance UID, here is the Binance order ID."
+ * Creates a pending order. Nothing is unlocked until admin checks Binance and approves it.
+ */
+export async function submitBinanceUidOrder({ userId, slug, binanceOrderId }) {
+  const config = await binanceUidConfig();
+  if (!config.enabled) throw new HttpError(409, "Binance payment is not available right now.", "BINANCE_OFF");
+  const agent = await Agent.findOne({ slug: String(slug).toLowerCase(), deletedAt: null }).lean();
+  if (!agent) throw notFound("Agent not found.");
+  const info = binancePurchaseInfo(agent);
+  if (!info.purchasable) throw new HttpError(409, info.reason, "NOT_PURCHASABLE");
+
+  const existing = await Entitlement.findOne({ userId: String(userId), agentId: agent._id }).lean();
+  const state = entitlementState(existing);
+  if (state === "locked" || state === "revoked") throw forbidden("Your access to this agent is on hold. Please contact support before paying.", "ACCESS_ON_HOLD");
+  if (state === "active" && !existing.expiresAt) throw new HttpError(409, "You already own this agent.", "ALREADY_OWNED");
+
+  const reference = String(binanceOrderId).trim();
+  const reused = await Order.exists({ method: "binance_uid", reference, status: { $in: ["pending", "paid"] } });
+  if (reused) throw new HttpError(409, "This Binance order ID has already been submitted.", "DUPLICATE_REFERENCE");
+  const waiting = await Order.exists({ userId: String(userId), agentId: agent._id, method: "binance_uid", status: "pending" });
+  if (waiting) throw new HttpError(409, "You already have a Binance payment waiting for confirmation for this agent.", "ALREADY_PENDING");
+
+  const order = await Order.create({
+    userId: String(userId),
+    agentId: agent._id,
+    amount: { amount: info.amount, currency: "USDT" },
+    method: "binance_uid",
+    reference,
+    status: "pending",
+    periodDays: info.periodDays,
+    note: `Binance UID payment: ${agent.name} (sent to UID ${config.uid})`,
+  });
+  await audit({ actor: { id: String(userId), email: "customer" }, actorType: "customer", action: "order.binance_submitted", entity: "order", entityId: order._id, summary: `Binance order ${reference}, ${(info.amount / 100).toFixed(2)} USDT for ${agent.slug}` });
+  return { orderId: String(order._id), status: order.status, amount: order.amount };
+}
+
+async function pendingBinanceOrder(orderId) {
+  if (!mongoose.isValidObjectId(orderId)) throw badRequest("Invalid order id.");
+  const order = await Order.findById(orderId).lean();
+  if (!order) throw notFound("Order not found.");
+  if (order.method !== "binance_uid") throw badRequest("This is not a Binance UID order.");
+  return order;
+}
+
+/** Admin: the USDT arrived in Binance. Marks the order paid once and unlocks the agent (locks still win). */
+export async function approveBinanceOrder(orderId, actor) {
+  const order = await pendingBinanceOrder(orderId);
+  if (order.status !== "pending") throw new HttpError(409, `This order is already ${order.status}.`, "NOT_PENDING");
+  const paid = await Order.findOneAndUpdate({ _id: order._id, status: "pending" }, { status: "paid", recordedBy: actor?.email ?? null }, { new: true }).lean();
+  if (!paid) return Order.findById(order._id).lean();
+  await audit({ actor, action: "order.approve", entity: "order", entityId: paid._id, summary: `Approved Binance order ${paid.reference} (${(paid.amount.amount / 100).toFixed(2)} USDT) for user ${paid.userId}` });
+  await grantForOrder(paid, actor, "Binance order");
+  return Order.findById(order._id).lean();
+}
+
+/** Admin: the payment was not found or was wrong. No access is given. */
+export async function rejectBinanceOrder(orderId, reason, actor) {
+  const order = await pendingBinanceOrder(orderId);
+  if (order.status !== "pending") throw new HttpError(409, `This order is already ${order.status}.`, "NOT_PENDING");
+  const note = `${order.note} | Rejected${reason ? `: ${reason}` : ""}`.slice(0, 1000);
+  await Order.updateOne({ _id: order._id, status: "pending" }, { status: "failed", note, recordedBy: actor?.email ?? null });
+  await audit({ actor, action: "order.reject", entity: "order", entityId: order._id, summary: `Rejected Binance order ${order.reference}${reason ? `: ${reason}` : ""}` });
+  return Order.findById(order._id).lean();
 }

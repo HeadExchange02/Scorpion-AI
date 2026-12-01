@@ -117,7 +117,14 @@ function Input({ field, value, onChange, doc }) {
             value={value?.amount != null ? value.amount / 100 : ""}
             onChange={(e) => onChange({ currency: value?.currency || "USD", amount: Math.round(Number(e.target.value || 0) * 100) })}
           />
-          <input aria-label={`${field.label} currency`} className="input join-item w-24 uppercase" maxLength={3} value={value?.currency ?? "USD"} onChange={(e) => onChange({ amount: value?.amount ?? 0, currency: e.target.value.toUpperCase() })} />
+          <input aria-label={`${field.label} currency`} className="input join-item w-24 uppercase" maxLength={5} value={value?.currency ?? "USD"} onChange={(e) => onChange({ amount: value?.amount ?? 0, currency: e.target.value.toUpperCase() })} />
+        </div>
+      );
+    case "cents":
+      return (
+        <div className="join w-full">
+          <input id={id} type="number" min="0" step="0.01" className="input join-item w-full" value={value != null ? value / 100 : ""} onChange={(e) => onChange(Math.round(Number(e.target.value || 0) * 100))} />
+          <span className="btn join-item pointer-events-none no-animation">{field.suffix}</span>
         </div>
       );
     case "select":

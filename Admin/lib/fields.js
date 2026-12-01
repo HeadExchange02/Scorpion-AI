@@ -134,7 +134,8 @@ export const AGENT_FIELDS = [
   { key: "description", label: "Description", type: "larea", rows: 5 },
   { key: "capabilities", label: "Capabilities", type: "llist" },
   { key: "useCases", label: "Use cases", type: "llist" },
-  { key: "price", label: "Price", type: "money" },
+  { key: "price", label: "Price (bKash uses BDT)", type: "money" },
+  { key: "priceUsdt", label: "Binance price (USDT, 0 = not sold with Binance)", type: "cents", suffix: "USDT" },
   { key: "billing", label: "Billing", type: "select", options: INTERVALS },
   { key: "imageUrl", label: "Image URL", type: "url" },
   { key: "seo", label: "SEO", type: "seo" },
@@ -162,6 +163,10 @@ export const SETTINGS_FIELDS = [
   { type: "heading", label: "Footer and notes" },
   { key: "footerNote", label: "Footer note", type: "larea", rows: 2 },
   { key: "pricingNote", label: "Pricing note", type: "larea", rows: 2 },
+  { type: "heading", label: "Binance payments (manual)" },
+  { key: "binanceUid", label: "Binance UID (empty = Binance payment off)", type: "text", placeholder: "Your Binance Pay UID", help: "Shown on the agent page. Customers send USDT here, then give their Binance order ID. You approve it under Orders." },
+  { key: "binanceName", label: "Binance name shown to customers", type: "text", placeholder: "Name on your Binance account" },
+  { key: "binanceQrUrl", label: "Binance QR image URL (https, optional)", type: "url" },
   { type: "heading", label: "Search engines" },
   { key: "seo", label: "Default SEO", type: "seo" },
 ];
@@ -206,4 +211,4 @@ export const SECTION_FIELDS = [
 
 export const LEAD_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "PROPOSAL", "NEGOTIATION", "WON", "LOST"];
 export const ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"];
-export const ORDER_METHODS = ["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"];
+export const ORDER_METHODS = ["manual", "bkash", "binance_uid", "nagad", "bank", "card", "sslcommerz", "stripe", "other"];

@@ -123,6 +123,7 @@ Agents = finished n8n workflows offered on the site
 | `price` | object |  |
 | `price.amount` | number | null |  |
 | `price.currency` | string | null |  |
+| `priceUsdt` | number | null |  |
 | `billing` | string | null (one_time, month, year, custom) |  |
 | `availability` | string | null (available, coming_soon, retired) |  |
 | `status` | string | null (draft, published) |  |
@@ -390,7 +391,7 @@ Payments (manual by admin, or bKash checkout)
 | `amount` | object |  |
 | `amount.amount` | number | null |  |
 | `amount.currency` | string | null |  |
-| `method` | string | null (manual, bkash, nagad, bank, card, sslcommerz, stripe, other) |  |
+| `method` | string | null (manual, bkash, binance_uid, nagad, bank, card, sslcommerz, stripe, other) |  |
 | `reference` | string | null |  |
 | `status` | string | null (pending, paid, refunded, cancelled, failed) |  |
 | `periodDays` | number | null |  |
@@ -685,6 +686,9 @@ Site-wide settings (single document key=site)
 | `announcement.bn` | string | null |  |
 | `announcementEnabled` | bool | null |  |
 | `accentColor` | string | null |  |
+| `binanceUid` | string | null |  |
+| `binanceName` | string | null |  |
+| `binanceQrUrl` | string | null |  |
 | `updatedBy` | string | null |  |
 | `createdAt` | date | null |  |
 | `updatedAt` | date | null |  |

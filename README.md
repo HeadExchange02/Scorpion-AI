@@ -97,7 +97,9 @@ npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-
 - **Run history** (`/portal/runs`) and **Account & orders** (`/portal/account`: profile, change password, orders).
 - **bKash**: see [`docs/payments-bkash.md`](docs/payments-bkash.md). Admin **Orders** shows online orders and a
   **Re-check with bKash** button for payments that were not confirmed.
-- After pulling: run `npm run migrate` once (adds the orders index for bKash payments).
+- **Binance (manual)**: see [`docs/payments-binance-uid.md`](docs/payments-binance-uid.md). Set your Binance UID in
+  admin **Site settings** and a USDT price on the agent; approve each payment under **Orders**.
+- After pulling: run `npm run migrate` once (adds the orders index for bKash payments and the Binance fields).
 
 ### Deploy the website and admin app (Vercel or any Node host)
 

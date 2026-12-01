@@ -7,7 +7,7 @@ export const Localized = new Schema({ en: { type: String, default: "", trim: tru
 export const LocalizedList = new Schema({ en: { type: [String], default: [] }, bn: { type: [String], default: [] } }, { _id: false });
 
 export const Money = new Schema(
-  { amount: { type: Number, default: 0, min: 0 }, currency: { type: String, default: "BDT", uppercase: true, maxlength: 3 } },
+  { amount: { type: Number, default: 0, min: 0 }, currency: { type: String, default: "BDT", uppercase: true, maxlength: 5 } },
   { _id: false },
 );
 

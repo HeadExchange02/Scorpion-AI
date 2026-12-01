@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui";
+import { History } from "lucide-react";
+import { Badge, ButtonLink, EmptyState } from "@/components/ui";
 import { Notice } from "@/components/portal/Notice";
 import { Output } from "@/components/portal/RunForm";
 import { customerApi, getMyRuns } from "@/lib/portal";
@@ -39,7 +40,7 @@ export default async function RunsPage({ searchParams }) {
       ) : null}
 
       {status !== 200 ? <Notice tone="error" className="mt-6">Your runs could not be loaded right now.</Notice> : null}
-      {status === 200 && runs.length === 0 ? <p className="mt-8 text-[0.9rem] text-[#7d8ca3]">No runs yet.</p> : null}
+      {status === 200 && runs.length === 0 ? <EmptyState className="mt-6" icon={History} title="No runs yet" body="Every time you run an agent, the result is saved here so you can open it again later." action={<ButtonLink href="/portal" variant="secondary">Go to My agents</ButtonLink>} /> : null}
 
       {runs.length > 0 ? (
         <div className="card mt-6 overflow-x-auto">

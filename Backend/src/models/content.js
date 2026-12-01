@@ -22,6 +22,10 @@ const SiteSettingsSchema = new Schema(
     announcement: { type: Localized, default: () => ({}) },
     announcementEnabled: { type: Boolean, default: false },
     accentColor: { type: String, default: "#7c5cff" },
+    /** Manual Binance payments: customers send USDT to this Binance UID. Empty = switched off. */
+    binanceUid: { type: String, default: "" },
+    binanceName: { type: String, default: "" },
+    binanceQrUrl: { type: String, default: "" },
     updatedBy: { type: String, default: null },
   },
   { timestamps: true },

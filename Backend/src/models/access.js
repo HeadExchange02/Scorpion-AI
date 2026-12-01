@@ -56,13 +56,16 @@ const GatewaySchema = new Schema(
   { _id: false },
 );
 
-/** Payments: recorded by admin (manual) or created by the bKash checkout. */
+/**
+ * Payments: recorded by admin (manual), created by the bKash checkout, or sent by the
+ * customer to the Binance UID ("binance_uid": pending until admin approves it).
+ */
 const OrderSchema = new Schema(
   {
     userId: { type: String, required: true, index: true },
     agentId: { type: Schema.Types.ObjectId, ref: "Agent", required: true },
     amount: { type: Money, default: () => ({}) },
-    method: { type: String, enum: ["manual", "bkash", "nagad", "bank", "card", "sslcommerz", "stripe", "other"], default: "manual" },
+    method: { type: String, enum: ["manual", "bkash", "binance_uid", "nagad", "bank", "card", "sslcommerz", "stripe", "other"], default: "manual" },
     reference: { type: String, default: "" },
     status: { type: String, enum: ["pending", "paid", "refunded", "cancelled", "failed"], default: "paid", index: true },
     periodDays: { type: Number, default: null },
