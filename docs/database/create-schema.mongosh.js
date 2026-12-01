@@ -308,9 +308,19 @@ ensure("agents", {
               "string",
               "null"
             ],
-            "maxLength": 3
+            "maxLength": 5
           }
         }
+      },
+      "priceUsdt": {
+        "bsonType": [
+          "double",
+          "int",
+          "long",
+          "decimal",
+          "null"
+        ],
+        "minimum": 0
       },
       "billing": {
         "bsonType": [
@@ -1521,7 +1531,7 @@ ensure("orders", {
               "string",
               "null"
             ],
-            "maxLength": 3
+            "maxLength": 5
           }
         }
       },
@@ -1533,6 +1543,7 @@ ensure("orders", {
         "enum": [
           "manual",
           "bkash",
+          "binance_uid",
           "nagad",
           "bank",
           "card",
@@ -2411,7 +2422,7 @@ ensure("pricingplans", {
               "string",
               "null"
             ],
-            "maxLength": 3
+            "maxLength": 5
           }
         }
       },
@@ -2650,7 +2661,7 @@ ensure("services", {
               "string",
               "null"
             ],
-            "maxLength": 3
+            "maxLength": 5
           }
         }
       },
@@ -3001,6 +3012,24 @@ ensure("sitesettings", {
         ]
       },
       "accentColor": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "binanceUid": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "binanceName": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "binanceQrUrl": {
         "bsonType": [
           "string",
           "null"

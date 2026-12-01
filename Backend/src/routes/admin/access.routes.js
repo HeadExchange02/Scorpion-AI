@@ -4,11 +4,11 @@ import { revokeAllSessions } from "../../auth/index.js";
 import { validate } from "../../middleware/validate.js";
 import { AgentRun, Entitlement, EntitlementEvent, Order } from "../../models/index.js";
 import { audit } from "../../services/audit.service.js";
-import { recheckBkashOrder } from "../../services/payments.service.js";
+import { approveBinanceOrder, recheckBkashOrder, rejectBinanceOrder } from "../../services/payments.service.js";
 import { entitlementState, grantAccess, lockAccess, revokeAccess, setExpiry, unlockAccess } from "../../services/entitlements.service.js";
 import { badRequest, notFound } from "../../utils/http.js";
 import { pagination } from "../../validators/common.js";
-import { customerStatusSchema, expirySchema, grantSchema, orderSchema, reasonSchema } from "../../validators/admin.js";
+import { customerStatusSchema, expirySchema, grantSchema, orderSchema, reasonSchema, rejectOrderSchema } from "../../validators/admin.js";
 
 const customers = () => mongoose.connection.db.collection("user");
 const toCustomer = (doc) => ({ id: String(doc._id), email: doc.email, name: doc.name, phone: doc.phone ?? "", company: doc.company ?? "", status: doc.status ?? "active", emailVerified: Boolean(doc.emailVerified), createdAt: doc.createdAt });
@@ -79,6 +79,9 @@ export function accessRoutes({ customerAuth, staff }) {
 
   /* -------------------------------- orders -------------------------------- */
   router.get("/orders", staff("customers:read"), async (_req, res) => res.json({ data: await Order.find().populate({ path: "agentId", select: "slug name" }).sort({ createdAt: -1 }).limit(500).lean() }));
+
+  router.post("/orders/:id/approve", staff("orders:write"), async (req, res) => res.json({ data: await approveBinanceOrder(req.params.id, req.staff) }));
+  router.post("/orders/:id/reject", staff("orders:write"), validate(rejectOrderSchema), async (req, res) => res.json({ data: await rejectBinanceOrder(req.params.id, req.valid.body.reason, req.staff) }));
 
   router.post("/orders/:id/recheck", staff("orders:write"), async (req, res) => res.json({ data: await recheckBkashOrder(req.params.id, req.staff) }));
 

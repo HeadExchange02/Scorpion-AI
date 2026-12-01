@@ -20,6 +20,8 @@ const AgentSchema = new Schema(
     icon: { type: String, default: "" },
     imageUrl: { type: String, default: "" },
     price: { type: Money, default: () => ({}) },
+    /** Binance price in USDT cents (500 = 5.00 USDT). 0 = not sold with Binance. */
+    priceUsdt: { type: Number, default: 0, min: 0 },
     billing: { type: String, enum: ["one_time", "month", "year", "custom"], default: "month" },
     /** Public availability label. Only `available` agents can be bought/run. */
     availability: { type: String, enum: ["available", "coming_soon", "retired"], default: "coming_soon", index: true },
