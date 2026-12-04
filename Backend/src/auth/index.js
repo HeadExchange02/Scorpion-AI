@@ -24,6 +24,27 @@ export const ADMIN_COLLECTIONS = {
   twoFactor: "staff_two_factors",
 };
 
+/**
+ * Origins Better Auth accepts for POST requests. In development the same site is often
+ * opened as localhost or 127.0.0.1; both are trusted so sign-in does not fail with
+ * "Invalid origin". Production uses exactly the configured URL.
+ */
+export function trustedOriginsFor(url, { isProd = false } = {}) {
+  const origins = new Set([url]);
+  if (!isProd) {
+    const parsed = new URL(url);
+    const loopback = ["localhost", "127.0.0.1"];
+    if (loopback.includes(parsed.hostname)) {
+      for (const host of loopback) {
+        const copy = new URL(url);
+        copy.hostname = host;
+        origins.add(copy.origin);
+      }
+    }
+  }
+  return [...origins];
+}
+
 function ipOptions(env) {
   return env.CLIENT_IP_HEADER ? { ipAddressHeaders: [env.CLIENT_IP_HEADER.toLowerCase()] } : undefined;
 }
@@ -58,7 +79,7 @@ export function createCustomerAuth(db) {
     basePath: "/api/auth",
     secret: env.CUSTOMER_AUTH_SECRET,
     database: mongodbAdapter(db),
-    trustedOrigins: [env.FRONTEND_URL],
+    trustedOrigins: trustedOriginsFor(env.FRONTEND_URL, { isProd: env.isProd }),
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 10,
@@ -112,7 +133,7 @@ export function createAdminAuth(db) {
     basePath: "/api/admin-auth",
     secret: env.ADMIN_AUTH_SECRET,
     database: mongodbAdapter(db),
-    trustedOrigins: [env.ADMIN_URL],
+    trustedOrigins: trustedOriginsFor(env.ADMIN_URL, { isProd: env.isProd }),
     emailAndPassword: {
       enabled: true,
       // Invite-only: accounts are created by a super admin / admin, never by sign-up.

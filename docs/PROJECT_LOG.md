@@ -204,6 +204,7 @@ server-side gate (`runAgent` with `source: "mcp"`), the `ApiKey` model and Beare
 
 Newest first. Format: `YYYY-MM-DD · Part(s) · what changed (PR / commit)`.
 
+- **2026-12-04** · Backend API, Customer portal, Admin app · Sign-in trusts `localhost` and `127.0.0.1` on the same port in development, so sign-in no longer fails with "Invalid origin" when the site is opened through 127.0.0.1. Production unchanged (exact URL only). Tests: 53 pass. Full local check: customer sign-up/sign-in and admin sign-in with 2FA work on a clean database.
 - **2026-12-01** · Docs · Added this project log (`docs/PROJECT_LOG.md`) and a link to it in the README.
 - **2026-12-01** · Root scripts, Backend, Admin · Fresh clone runs with `npm run dev`: root `migrate:*`, `dev:web`,
   `dev:admin` scripts, port + MongoDB check before dev, Windows-safe Backend test script; includes the PR #3 admin
