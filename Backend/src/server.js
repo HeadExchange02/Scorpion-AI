@@ -32,9 +32,9 @@ async function main() {
 }
 
 main().catch((err) => {
-  if (err?.name === "MongooseServerSelectionError" || /ECONNREFUSED|querySrv|bad auth|Authentication failed/i.test(err?.message ?? "")) {
-    logger.error(`Cannot connect to MongoDB: ${err.message}`);
-    logger.error("Check MONGODB_URI in Backend/.env, the Atlas database user/password, and that your IP is allowed in Atlas → Network Access.");
+  if (/ECONNREFUSED|ENOTFOUND|ETIMEDOUT|timeout|password authentication|Tenant or user not found|Invalid URL/i.test(`${err?.code} ${err?.message}`)) {
+    logger.error(`Cannot connect to Supabase: ${err.message}`);
+    logger.error("Check DATABASE_URL in Backend/.env: copy it from Supabase > Connect > Session pooler and replace [YOUR-PASSWORD] with the database password (letters and numbers only, or URL-encoded).");
     process.exit(1);
   }
   logger.error("Failed to start", { err });

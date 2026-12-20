@@ -15,24 +15,24 @@ happens on the server.
 
 | Folder | Part | Stack |
 | --- | --- | --- |
-| `Backend/` | Backend API + database | Node.js (ESM), Express 5, MongoDB with Mongoose 9, Better Auth, Zod |
+| `Backend/` | Backend API + database | Node.js (ESM), Express 5, Supabase Postgres (`pg`), Better Auth, Zod |
 | `Frontend/` | Public website + customer portal | Next.js 16 (App Router), Tailwind 4, custom CSS |
 | `Admin/` | Admin app (`admin.yourdomain.com`) | Next.js 16, Tailwind 4 + daisyUI |
 | `MCP/` | MCP server | Reserved, not built |
 | `docs/` | Plan, API, n8n, payments, database schema, this log | Markdown |
 | `scripts/` | Root setup and pre-dev checks | Node.js |
 
-Database: MongoDB Atlas (existing cluster), database name `scorpion_ai`.
+Database: Supabase Postgres, project `scorpion-ai` (region Mumbai, free plan). MongoDB Atlas is no longer used.
 
 ### How to run (Node.js 20.12+)
 
 ```bash
 npm run setup     # installs all parts; creates Backend/.env, Frontend/.env.local, Admin/.env.local
-# edit Backend/.env: MONGODB_URI, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
-npm run migrate   # collections, validators, indexes
+# edit Backend/.env: DATABASE_URL (Supabase > Connect > Session pooler), SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
+npm run migrate   # tables, rules, indexes
 npm run seed      # site content + first super admin
 npm run dev       # Backend :4000 and Frontend :3000 together (nodemon); admin: npm run dev:admin
-npm test          # Backend tests on in-memory MongoDB
+npm test          # Backend tests on in-memory Postgres
 ```
 
 One part only: `npm run dev:api`, `npm run dev:web`, `npm run dev:admin`. After `git pull`: `npm install` then
@@ -44,14 +44,14 @@ One part only: `npm run dev:api`, `npm run dev:web`, `npm run dev:admin`. After 
 - [`API.md`](API.md): REST endpoints
 - [`n8n.md`](n8n.md): how to connect an n8n workflow as an agent
 - [`payments-bkash.md`](payments-bkash.md), [`payments-binance-uid.md`](payments-binance-uid.md): payment setup and test checklists
-- [`database/SCHEMA.md`](database/SCHEMA.md): every collection, field, validator and index
+- [`database/SCHEMA.md`](database/SCHEMA.md): every table, column, rule and index
 
 ## Where things stand (summary)
 
 | Part | Status |
 | --- | --- |
 | Backend API | Built (Phase 1 + 3), tested in CI |
-| Database | Built; Atlas connected and collections created (confirmed by Maisha 2026-12-01) |
+| Database | Moved to Supabase 2026-12-20; connected and seeded 2026-12-21 |
 | Public website | Redesigned 2026-12-20 (3D landing, services, portfolio, hire), English only |
 | Admin app | Built (Phase 2), browser-checked 2026-12-01 |
 | Customer portal | Built (Phase 3), **switched off** since 2026-12-20 |
@@ -68,7 +68,7 @@ One part only: `npm run dev:api`, `npm run dev:web`, `npm run dev:admin`. After 
 
 **What is built**
 - Express 5 REST API with two separate Better Auth instances: customers at `/api/auth`, staff at `/api/admin-auth`
-  (different secrets, cookies and collections).
+  (different secrets, cookies and tables).
 - Staff security: invite-only, one-time temporary password with forced change, mandatory TOTP 2FA (cannot be turned
   off; only a super admin can reset it), role hierarchy, last-super-admin protection, sessions revoked on disable or
   role change.
@@ -77,7 +77,7 @@ One part only: `npm run dev:api`, `npm run dev:web`, `npm run dev:admin`. After 
 - Customer routes: profile, my agents, runs, orders. Public routes: content, leads form.
 - Rate limits per IP and per user, Zod validation, Helmet + strict CSP, CSV formula protection, audit log.
 - Revalidation webhook: after an admin save the API tells the website to refresh (`REVALIDATE_SECRET`).
-- Root scripts so a fresh clone runs with `npm run dev` (port and MongoDB checks before start, Windows-safe tests).
+- Root scripts so a fresh clone runs with `npm run dev` (port and `DATABASE_URL` checks before start, Windows-safe tests).
 
 **Key files**: `Backend/src/app.js`, `server.js`, `auth/index.js`, `routes/` (public, customer,
 payments, hooks, `admin/*`), `services/` (agents, entitlements, n8n, payments, bkash, audit, permissions…),
@@ -85,27 +85,33 @@ payments, hooks, `admin/*`), `services/` (agents, entitlements, n8n, payments, b
 
 **Pending / needs Maisha**
 - Hosting choice for the API (Render or Railway are documented in the README) and the `api.` domain.
-- Production env values in the host (Atlas URI, auth secrets, `REVALIDATE_SECRET`, `TRUST_PROXY_HOPS`).
+- Production env values in the host (`DATABASE_URL`, auth secrets, `REVALIDATE_SECRET`, `TRUST_PROXY_HOPS`).
 - Optional: Turnstile captcha key (`TURNSTILE_SECRET_KEY`).
 
-## Database (MongoDB)
+## Database (Supabase Postgres)
 
 **What is built**
-- Mongoose models: Agent, AgentRun, ApiKey, AuditLog, CaseStudy, Consent, ContentVersion, Entitlement,
-  EntitlementEvent, Faq, Lead, LeadActivity, MediaAsset, Order, Page, PortfolioItem, Post, PricingPlan, Service,
-  SiteSettings, Testimonial, plus Better Auth collections (customer `user`/`session`/…, staff `staff_*`).
-- Versioned migrations in `Backend/migrations/` (recorded in `_migrations`): initial indexes, schema validators,
-  order payments index, Binance UID fields.
-- Full schema export: `docs/database/SCHEMA.md`, `schema.json`, `create-schema.mongosh.js`.
+- 32 tables: 21 for the app (agents, agent_runs, api_keys, audit_logs, case_studies, consents, content_versions,
+  entitlements, entitlement_events, faqs, leads, lead_activities, media_assets, orders, pages, portfolio_items, posts,
+  pricing_plans, services, site_settings, testimonials) and 11 for login (`customer_*`, `staff_*`, Better Auth), plus
+  `schema_migrations`.
+- Only the Backend can reach the data: row level security is on everywhere with no policies, and Supabase's public keys
+  have no rights. The "RLS enabled, no policy" notes in the Supabase advisor are therefore expected.
+- Allowed values, unique slugs, one access record per customer and agent, and links between tables are enforced by the
+  database itself.
+- Versioned SQL migrations in `Backend/migrations/`; the small data layer is `Backend/src/db/model.js`.
 - Content fields keep `{ en, bn }` so Bangla can be added later without a migration.
 
-**Key files**: `Backend/src/models/`, `Backend/migrations/`, `Backend/scripts/` (seed, migrate, schema export),
-`docs/database/`.
+**Key files**: `Backend/src/db/model.js`, `Backend/src/models/`, `Backend/migrations/`, `Backend/scripts/` (seed, migrate,
+schema export), `docs/database/SCHEMA.md`.
 
 **Pending / needs Maisha**
-- The live database still has the old "Phase 1" text in the announcement / hero note. Change it in admin
-  (Pages / Site settings).
-- Atlas URI must be set in the hosting environment, and the host's IPs allowed in Atlas Network Access.
+- First admin sign-in and 2FA setup (`npm run dev:admin`).
+- Plan prices still show "Quoted monthly" (`Frontend/lib/plans.js`).
+- Nothing was copied from MongoDB Atlas (it refused connections from this PC). If it holds leads or edited content worth
+  keeping, export it before deleting the cluster.
+- The Supabase free plan pauses a project after a period without use and has no daily backups; decide on the paid plan
+  before launch.
 
 ## Public website (English only)
 
@@ -210,6 +216,20 @@ server-side gate (`runAgent` with `source: "mcp"`), the `ApiKey` model and Beare
 
 Newest first. Format: `YYYY-MM-DD · Part(s) · what changed (PR / commit)`.
 
+- **2026-12-21** · Admin, Database · Admin sign-in failed because `SEED_ADMIN_EMAIL` was changed after seeding; the
+  super admin's email now matches it, and `npm run seed` warns when they differ. Admin restyled to the website look
+  (black and Scorpion green, Jost, logo, pill buttons); the logo loads before sign-in.
+- **2026-12-21** · Website, Database · Contact email changed to the owner's Gmail (site settings, privacy and terms,
+  seed and fallback content); one shared `REVALIDATE_SECRET` set locally so admin saves refresh the site at once. New
+  hire requests stay in the Admin leads inbox only (no email alert, owner's choice).
+- **2026-12-21** · Database, Backend · Connected the Backend to Supabase and seeded content and the first super admin;
+  hire form checked end to end with one test lead. `npm run seed` now fills the blank settings row the API creates on
+  first read, and never overwrites saved settings (60 tests pass).
+- **2026-12-20** · Database, Backend, Root scripts, Docs · Moved from MongoDB Atlas to Supabase Postgres: new
+  `scorpion-ai` project with all tables and row level security, SQL migrations, data layer on `pg` in place of
+  Mongoose, Better Auth on Postgres (`customer_*` and `staff_*` tables), `DATABASE_URL` replaces `MONGODB_URI` /
+  `MONGODB_DB`; tests run on in-memory Postgres (59 pass). Removed `migrate:down`, `migrate:create` and the mongosh
+  export. Site banner text no longer mentions online payment.
 - **2026-12-20** · Website, Root scripts · New black/white/green design from the logo with a 3D landing film; new
   `/hire` page with monthly plans and a no-login request form; new services and portfolio pages; customer login, portal
   and online checkout switched off behind `NEXT_PUBLIC_AUTH_ENABLED`; `npm run dev` now starts Backend + Frontend only,

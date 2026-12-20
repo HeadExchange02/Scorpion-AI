@@ -43,7 +43,7 @@ export default async function PricingPage() {
           </div>
         )}
         {pricingNote ? (
-          <p className="mt-6 flex max-w-3xl items-start gap-2 text-[0.8rem] leading-relaxed text-[#8c968a]">
+          <p className="mt-6 flex max-w-3xl items-start gap-2 text-[1rem] leading-relaxed text-[#8c968a]">
             <Info size={14} className="mt-0.5 shrink-0 text-[#8ffb74]" aria-hidden />
             {pricingNote}
           </p>
@@ -55,7 +55,7 @@ export default async function PricingPage() {
             <h2 className="text-lg font-semibold text-white">Included in every package</h2>
             <ul className="mt-4 space-y-2.5">
               {INCLUDED.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
+                <li key={item} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
                   <Check size={15} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
                   {item}
                 </li>
@@ -66,7 +66,7 @@ export default async function PricingPage() {
             <h2 className="text-lg font-semibold text-white">Not included</h2>
             <ul className="mt-4 space-y-2.5">
               {EXCLUDED.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
+                <li key={item} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
                   <X size={15} className="mt-0.5 shrink-0 text-[#f0abfc]" aria-hidden />
                   {item}
                 </li>

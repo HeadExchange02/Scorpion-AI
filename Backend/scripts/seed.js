@@ -2,15 +2,15 @@
  * One-off, idempotent database seed. Run with: npm run seed
  *  - Upserts site settings, pages (+ homepage sections), services, agents,
  *    pricing, portfolio, FAQs, posts and media from seed-data/content.json.
- *    Existing documents (matched by slug) are NOT overwritten.
+ *    Existing rows (matched by slug) are NOT overwritten.
  *  - Creates the first SUPER_ADMIN only when none exists, and refuses to run
  *    without a strong SEED_ADMIN_PASSWORD. There is no default password.
  * Safe to re-run: a failed run can simply be run again.
  */
 import { readFile } from "node:fs/promises";
-import mongoose from "mongoose";
-import { ADMIN_COLLECTIONS, createAdminAuth, createStaffAccount } from "../src/auth/index.js";
-import { connectDatabase, disconnectDatabase } from "../src/config/db.js";
+import { pathToFileURL } from "node:url";
+import { STAFF_TABLES, createAdminAuth, createStaffAccount } from "../src/auth/index.js";
+import { connectDatabase, disconnectDatabase, query } from "../src/config/db.js";
 import { logger } from "../src/config/logger.js";
 import { Agent, Faq, MediaAsset, Page, PortfolioItem, Post, PricingPlan, Service, SiteSettings } from "../src/models/index.js";
 
@@ -28,46 +28,45 @@ const L = (value) => (typeof value === "string" ? { en: value, bn: value } : { e
 const LIST = (value) => ({ en: value?.en ?? [], bn: value?.bn ?? [] });
 const INTERVAL = { "one-time": "one_time", "per month": "month", monthly: "month", "per year": "year", yearly: "year" };
 
-async function upsertBySlug(Model, docs) {
+async function addMissing(Model, docs) {
   let created = 0;
-  for (const doc of docs) {
-    const result = await Model.updateOne({ slug: doc.slug, deletedAt: null }, { $setOnInsert: { ...doc, createdBy: "seed", updatedBy: "seed" } }, { upsert: true, runValidators: true });
-    created += result.upsertedCount;
-  }
+  for (const doc of docs) if (await Model.createIfMissing({ ...doc, createdBy: "seed", updatedBy: "seed" })) created += 1;
   return created;
 }
+
+const hasSuperAdmin = async () => (await query(`select 1 from public.${STAFF_TABLES.user} where role = 'SUPER_ADMIN' limit 1`)).length > 0;
 
 export async function seedContent(data) {
   const counts = {};
   const s = data.siteSettings?.[0] ?? {};
-  const settings = await SiteSettings.updateOne(
-    { key: "site" },
-    {
-      $setOnInsert: {
-        key: "site",
-        brandName: s.brandName ?? "Scorpion AI",
-        tagline: L(s.tagline),
-        contactEmail: s.contactEmail ?? "",
-        contactPhone: s.contactPhone ?? "",
-        whatsappNumber: process.env.SEED_WHATSAPP_NUMBER ?? s.whatsappNumber ?? "",
-        bookingUrl: process.env.SEED_BOOKING_URL ?? s.bookingUrl ?? "",
-        location: L(s.location),
-        socials: s.socials ?? [],
-        seo: { title: L(s.seoTitle), description: L(s.seoDescription) },
-        footerNote: L(s.footerNote),
-        pricingNote: L(s.pricingNote),
-        announcement: L(s.announcement),
-        announcementEnabled: Boolean(s.announcementEnabled),
-        accentColor: s.accentColor ?? "#7c5cff",
-      },
-    },
-    { upsert: true },
-  );
-  counts.settings = settings.upsertedCount;
+  const siteSettings = {
+    key: "site",
+    brandName: s.brandName ?? "Scorpion AI",
+    tagline: L(s.tagline),
+    contactEmail: s.contactEmail ?? "",
+    contactPhone: s.contactPhone ?? "",
+    whatsappNumber: process.env.SEED_WHATSAPP_NUMBER ?? s.whatsappNumber ?? "",
+    bookingUrl: process.env.SEED_BOOKING_URL ?? s.bookingUrl ?? "",
+    location: L(s.location),
+    socials: s.socials ?? [],
+    seo: { title: L(s.seoTitle), description: L(s.seoDescription) },
+    footerNote: L(s.footerNote),
+    pricingNote: L(s.pricingNote),
+    announcement: L(s.announcement),
+    announcementEnabled: Boolean(s.announcementEnabled),
+    accentColor: s.accentColor ?? "#7c5cff",
+    updatedBy: "seed",
+  };
+  counts.settings = Number(await SiteSettings.createIfMissing(siteSettings));
+  if (!counts.settings) {
+    // The API creates a blank row on its first read. Fill that one in, but never touch a row somebody has saved.
+    const blank = await SiteSettings.findOne({ key: "site", updatedBy: null }).lean();
+    if (blank) counts.settings = (await SiteSettings.updateOne({ _id: blank._id, updatedBy: null }, siteSettings)).matchedCount;
+  }
 
   const sectionsByPage = {};
   for (const section of data.sections ?? []) (sectionsByPage[section.pageId] ??= []).push(section);
-  counts.pages = await upsertBySlug(
+  counts.pages = await addMissing(
     Page,
     (data.pages ?? []).map((page, position) => ({
       slug: page.slug,
@@ -95,45 +94,44 @@ export async function seedContent(data) {
     })),
   );
 
-  counts.services = await upsertBySlug(
+  counts.services = await addMissing(
     Service,
     (data.services ?? []).map((item) => ({ slug: item.slug, status: item.status ?? "published", position: item.position ?? 0, title: L(item.title), summary: L(item.summary), body: L(item.description), features: LIST(item.deliverables), icon: item.icon ?? "", startingPrice: { amount: item.startingPriceMinor ?? 0, currency: item.currency ?? "USD" } })),
   );
 
-  counts.agents = await upsertBySlug(
+  counts.agents = await addMissing(
     Agent,
     (data.agents ?? []).map((item) => ({ slug: item.slug, name: item.name, status: item.status ?? "published", position: item.position ?? 0, tagline: L(item.tagline), description: L(item.description), capabilities: LIST(item.capabilities), availability: item.availability === "available" ? "available" : "coming_soon", price: { amount: 0, currency: item.currency ?? "USD" } })),
   );
 
-  counts.pricing = await upsertBySlug(
+  counts.pricing = await addMissing(
     PricingPlan,
     (data.pricingPlans ?? []).map((item) => ({ slug: item.slug, status: item.status ?? "published", position: item.position ?? 0, name: L(item.name), description: L(item.tagline), price: { amount: item.priceMinor ?? 0, currency: item.currency ?? "USD" }, interval: INTERVAL[item.billing] ?? "custom", features: LIST(item.features), ctaLabel: L(item.ctaLabel), highlighted: item.slug === "growth" })),
   );
 
-  counts.portfolio = await upsertBySlug(
+  counts.portfolio = await addMissing(
     PortfolioItem,
     (data.portfolioItems ?? []).map((item) => ({ slug: item.slug, status: item.status ?? "published", position: item.position ?? 0, title: L(item.title), summary: L(item.summary), body: L(item.details), kind: item.kind ?? "demo", tags: item.category ? [item.category] : [], imageUrl: item.imageUrl ?? "" })),
   );
 
-  counts.posts = await upsertBySlug(
+  counts.posts = await addMissing(
     Post,
     (data.posts ?? []).map((item) => ({ slug: item.slug, status: item.status ?? "published", title: L(item.title), excerpt: L(item.excerpt), body: L(item.body), coverUrl: item.coverImage ?? "", publishedAt: item.publishedAt ? new Date(item.publishedAt) : null })),
   );
 
   if ((await Faq.countDocuments()) === 0) {
-    await Faq.insertMany((data.faqs ?? []).map((item, position) => ({ status: item.status ?? "published", position: item.position ?? position, question: L(item.question), answer: L(item.answer), category: item.category ?? "general", createdBy: "seed" })));
+    for (const [position, item] of (data.faqs ?? []).entries()) await Faq.create({ status: item.status ?? "published", position: item.position ?? position, question: L(item.question), answer: L(item.answer), category: item.category ?? "general", createdBy: "seed" });
     counts.faqs = data.faqs?.length ?? 0;
   }
   if ((await MediaAsset.countDocuments()) === 0) {
-    await MediaAsset.insertMany((data.mediaAssets ?? []).map((item) => ({ url: item.url, alt: L(item.alt), createdBy: "seed" })));
+    for (const item of data.mediaAssets ?? []) await MediaAsset.create({ url: item.url, alt: L(item.alt), createdBy: "seed" });
     counts.media = data.mediaAssets?.length ?? 0;
   }
   return counts;
 }
 
 export async function seedSuperAdmin(adminAuth, { email, password, name }) {
-  const existing = await mongoose.connection.db.collection(ADMIN_COLLECTIONS.user).countDocuments({ role: "SUPER_ADMIN" });
-  if (existing > 0) return { created: false };
+  if (await hasSuperAdmin()) return { created: false };
   assertStrongPassword(password);
   if (!email) throw new Error("SEED_ADMIN_EMAIL is required.");
   // The owner chose this password, so no forced change; MFA setup is still required at first sign-in.
@@ -143,18 +141,22 @@ export async function seedSuperAdmin(adminAuth, { email, password, name }) {
 
 async function main() {
   const db = await connectDatabase();
-  const hasSuperAdmin = (await db.collection(ADMIN_COLLECTIONS.user).countDocuments({ role: "SUPER_ADMIN" })) > 0;
-  if (!hasSuperAdmin) assertStrongPassword(process.env.SEED_ADMIN_PASSWORD); // fail before writing anything
+  if (!(await hasSuperAdmin())) assertStrongPassword(process.env.SEED_ADMIN_PASSWORD); // fail before writing anything
   const adminAuth = createAdminAuth(db);
-  await Promise.all([Page, Service, Agent, PricingPlan, PortfolioItem, Post].map((Model) => Model.syncIndexes()));
   const data = JSON.parse(await readFile(new URL("./seed-data/content.json", import.meta.url), "utf8"));
   const counts = await seedContent(data);
   const admin = await seedSuperAdmin(adminAuth, { email: process.env.SEED_ADMIN_EMAIL, password: process.env.SEED_ADMIN_PASSWORD, name: process.env.SEED_ADMIN_NAME });
+  if (!admin.created && process.env.SEED_ADMIN_EMAIL) {
+    const [owner] = await query(`select email from public.${STAFF_TABLES.user} where role = 'SUPER_ADMIN' and "invitedBy" = 'seed' limit 1`);
+    if (owner && owner.email !== process.env.SEED_ADMIN_EMAIL.trim().toLowerCase()) {
+      logger.warn("SEED_ADMIN_EMAIL differs from the existing super admin. Seed never changes an existing account: sign in with the original email, or change it in the admin Team page.");
+    }
+  }
   logger.info("Seed finished", { created: counts, superAdminCreated: admin.created });
   if (admin.created) logger.info("Sign in at the admin app, then set up two-factor authentication (required).");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main()
     .catch((err) => {
       logger.error(err.message);

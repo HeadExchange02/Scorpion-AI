@@ -1,10 +1,10 @@
 import { Router } from "express";
-import mongoose from "mongoose";
+import { isValidId } from "../../db/model.js";
 import { validate } from "../../middleware/validate.js";
 import { ContentVersion, MediaAsset, Page, SiteSettings } from "../../models/index.js";
 import { audit } from "../../services/audit.service.js";
 import { getCollection } from "../../services/collections.js";
-import { adminCreate, adminDuplicate, adminGet, adminList, adminMove, adminSoftDelete, adminUpdate, assertCanPublish, restorePageVersion, snapshotPage } from "../../services/content.service.js";
+import { adminCreate, adminDuplicate, adminGet, adminList, adminMove, adminSoftDelete, adminUpdate, assertCanPublish, getSettings, restorePageVersion, snapshotPage } from "../../services/content.service.js";
 import { can } from "../../services/permissions.js";
 import { badRequest, notFound } from "../../utils/http.js";
 import { pagination, updateSchema } from "../../validators/common.js";
@@ -18,7 +18,8 @@ export function contentRoutes({ staff }) {
   /* ------------------------------ settings -------------------------------- */
   router.get("/settings", staff("content:read"), async (_req, res) => res.json({ data: await SiteSettings.findOne({ key: "site" }).lean() }));
   router.put("/settings", staff("settings:write"), validate(settingsSchema), async (req, res) => {
-    const settings = await SiteSettings.findOneAndUpdate({ key: "site" }, { ...req.valid.body, updatedBy: req.staff.email }, { new: true, upsert: true, runValidators: true });
+    const { _id } = await getSettings(); // creates the row on first use
+    const settings = await SiteSettings.findOneAndUpdate({ _id }, { ...req.valid.body, updatedBy: req.staff.email });
     await audit({ actor: req.staff, action: "settings.update", entity: "settings", summary: "Site settings updated" });
     res.json({ data: settings });
   });
@@ -41,11 +42,18 @@ export function contentRoutes({ staff }) {
   router.get("/pages", staff("content:read"), async (_req, res) => res.json({ data: await Page.find({ deletedAt: null }).sort({ position: 1 }).select("slug title status updatedAt").lean() }));
 
   async function loadPage(id) {
-    if (!mongoose.isValidObjectId(id)) throw badRequest("Invalid page id.");
+    if (!isValidId(id)) throw badRequest("Invalid page id.");
     const page = await Page.findOne({ _id: id, deletedAt: null });
     if (!page) throw notFound("Page not found.");
     return page;
   }
+
+  function sectionIndex(page, sectionId) {
+    const index = page.sections.findIndex((item) => item._id === sectionId);
+    if (index < 0) throw notFound("Section not found.");
+    return index;
+  }
+  const withoutUndefined = (data) => Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
 
   router.get("/pages/:id", staff("content:read"), async (req, res) => res.json({ data: await loadPage(req.params.id) }));
   router.put("/pages/:id", staff("content:write"), validate(pageSchema), async (req, res) => {
@@ -68,20 +76,19 @@ export function contentRoutes({ staff }) {
 
   router.put("/pages/:id/sections/:sectionId", staff("content:write"), validate(sectionSchema), async (req, res) => {
     const page = await loadPage(req.params.id);
-    const section = page.sections.id(req.params.sectionId);
-    if (!section) throw notFound("Section not found.");
-    assertCanPublish(canFor(req), req.valid.body, section);
-    section.set(req.valid.body);
+    const index = sectionIndex(page, req.params.sectionId);
+    assertCanPublish(canFor(req), req.valid.body, page.sections[index]);
+    Object.assign(page.sections[index], withoutUndefined(req.valid.body));
     await page.save();
+    const section = page.sections[index];
     await audit({ actor: req.staff, action: "section.update", entity: "page", entityId: page._id, summary: `Updated section "${section.name || section.type}" on "${page.slug}" (${section.status})` });
     res.json({ data: section });
   });
 
   router.post("/pages/:id/sections/:sectionId/duplicate", staff("content:write"), async (req, res) => {
     const page = await loadPage(req.params.id);
-    const index = page.sections.findIndex((item) => String(item._id) === req.params.sectionId);
-    if (index < 0) throw notFound("Section not found.");
-    const { _id, ...source } = page.sections[index].toObject();
+    const index = sectionIndex(page, req.params.sectionId);
+    const { _id, ...source } = structuredClone(page.sections[index]);
     void _id;
     page.sections.splice(index + 1, 0, { ...source, key: `${source.type}-${Date.now().toString(36)}`, name: `${source.name || source.type} (copy)`, status: "draft" });
     await page.save();
@@ -90,10 +97,10 @@ export function contentRoutes({ staff }) {
 
   router.delete("/pages/:id/sections/:sectionId", staff("content:publish"), async (req, res) => {
     const page = await loadPage(req.params.id);
-    const section = page.sections.id(req.params.sectionId);
-    if (!section) throw notFound("Section not found.");
+    const index = sectionIndex(page, req.params.sectionId);
+    const section = page.sections[index];
     await snapshotPage(page, `Before deleting section ${section.name || section.type}`, req.staff);
-    section.deleteOne();
+    page.sections.splice(index, 1);
     await page.save();
     await audit({ actor: req.staff, action: "section.delete", entity: "page", entityId: page._id, summary: `Deleted a section from "${page.slug}" (snapshot kept)` });
     res.status(204).end();
@@ -102,9 +109,9 @@ export function contentRoutes({ staff }) {
   router.put("/pages/:id/sections-order", staff("content:write"), validate(sectionOrderSchema), async (req, res) => {
     const page = await loadPage(req.params.id);
     const ids = req.valid.body.order;
-    const current = page.sections.map((section) => String(section._id));
-    if (ids.length !== current.length || !ids.every((id) => current.includes(id))) throw badRequest("The new order must include every section exactly once.");
-    page.sections = ids.map((id) => page.sections.id(id));
+    const current = page.sections.map((section) => section._id);
+    if (ids.length !== current.length || new Set(ids).size !== ids.length || !ids.every((id) => current.includes(id))) throw badRequest("The new order must include every section exactly once.");
+    page.sections = ids.map((id) => page.sections[sectionIndex(page, id)]);
     await page.save();
     res.json({ data: page.sections.map((section) => section._id) });
   });

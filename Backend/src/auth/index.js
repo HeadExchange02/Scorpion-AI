@@ -1,8 +1,6 @@
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
-import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { twoFactor } from "better-auth/plugins";
-import { ObjectId } from "mongodb";
 import { getEnv } from "../config/env.js";
 import { logger } from "../config/logger.js";
 
@@ -10,12 +8,20 @@ import { logger } from "../config/logger.js";
  * Two completely separate Better Auth instances:
  *  - customer: yourdomain.com visitors who buy and run agents (`/api/auth/*`)
  *  - admin:    staff on admin.yourdomain.com (`/api/admin-auth/*`), invite-only, MFA required
- * They use different secrets, cookie names and MongoDB collections, so a
+ * They use different secrets, cookie names and database tables, so a
  * customer session can never be used on an admin route (or the reverse).
  */
 
 export const STAFF_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"];
-export const ADMIN_COLLECTIONS = {
+/** Tables are created by migrations/0002_auth_tables.sql. Their columns keep Better Auth's camelCase names. */
+export const CUSTOMER_TABLES = {
+  user: "customer_users",
+  session: "customer_sessions",
+  account: "customer_accounts",
+  verification: "customer_verifications",
+  rateLimit: "customer_rate_limits",
+};
+export const STAFF_TABLES = {
   user: "staff_users",
   session: "staff_sessions",
   account: "staff_accounts",
@@ -29,18 +35,16 @@ function ipOptions(env) {
 }
 
 /** Blocks sign-in (session creation) for disabled/suspended accounts. */
-function activeOnlyHook(db, collection) {
+function activeOnlyHook(db, table) {
+  const readDirectly = async (id) => (await db.query(`select status from public.${table} where id = $1`, [id])).rows[0];
   return {
     session: {
       create: {
-        before: async (session) => {
-          let id = session.userId;
-          try {
-            id = new ObjectId(String(session.userId));
-          } catch {
-            /* keep string id */
-          }
-          const user = await db.collection(collection).findOne({ _id: id }, { projection: { status: 1 } });
+        before: async (session, ctx) => {
+          // Through Better Auth's adapter, so this runs on the sign-up/sign-in transaction's own connection.
+          // Taking a second connection here could block when the pool is busy.
+          const adapter = ctx?.context?.internalAdapter;
+          const user = adapter ? await adapter.findUserById(session.userId) : await readDirectly(session.userId);
           if (user && user.status && user.status !== "active") {
             throw new APIError("FORBIDDEN", { message: "This account is disabled. Contact support." });
           }
@@ -57,7 +61,7 @@ export function createCustomerAuth(db) {
     baseURL: env.API_URL,
     basePath: "/api/auth",
     secret: env.CUSTOMER_AUTH_SECRET,
-    database: mongodbAdapter(db),
+    database: db,
     trustedOrigins: [env.FRONTEND_URL],
     emailAndPassword: {
       enabled: true,
@@ -77,16 +81,20 @@ export function createCustomerAuth(db) {
       },
     },
     user: {
+      modelName: CUSTOMER_TABLES.user,
       additionalFields: {
         phone: { type: "string", required: false, defaultValue: "", input: true },
         company: { type: "string", required: false, defaultValue: "", input: true },
         status: { type: "string", required: false, defaultValue: "active", input: false },
       },
     },
-    session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
+    session: { modelName: CUSTOMER_TABLES.session, expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
+    account: { modelName: CUSTOMER_TABLES.account },
+    verification: { modelName: CUSTOMER_TABLES.verification },
     rateLimit: {
       enabled: !env.isTest,
       storage: "database",
+      modelName: CUSTOMER_TABLES.rateLimit,
       window: 60,
       max: 100,
       customRules: {
@@ -95,9 +103,10 @@ export function createCustomerAuth(db) {
         "/request-password-reset": { window: 60 * 60, max: 3 },
       },
     },
-    databaseHooks: activeOnlyHook(db, "user"),
+    databaseHooks: activeOnlyHook(db, CUSTOMER_TABLES.user),
     advanced: {
       cookiePrefix: "scorpion",
+      database: { generateId: "uuid" },
       useSecureCookies: env.isProd,
       ipAddress: ipOptions(env),
     },
@@ -111,7 +120,7 @@ export function createAdminAuth(db) {
     baseURL: env.API_URL,
     basePath: "/api/admin-auth",
     secret: env.ADMIN_AUTH_SECRET,
-    database: mongodbAdapter(db),
+    database: db,
     trustedOrigins: [env.ADMIN_URL],
     emailAndPassword: {
       enabled: true,
@@ -121,7 +130,7 @@ export function createAdminAuth(db) {
       maxPasswordLength: 128,
     },
     user: {
-      modelName: ADMIN_COLLECTIONS.user,
+      modelName: STAFF_TABLES.user,
       additionalFields: {
         role: { type: "string", required: true, defaultValue: "STAFF", input: false },
         status: { type: "string", required: false, defaultValue: "active", input: false },
@@ -129,13 +138,13 @@ export function createAdminAuth(db) {
         invitedBy: { type: "string", required: false, defaultValue: "", input: false },
       },
     },
-    session: { modelName: ADMIN_COLLECTIONS.session, expiresIn: 60 * 60 * 12, updateAge: 60 * 60 },
-    account: { modelName: ADMIN_COLLECTIONS.account },
-    verification: { modelName: ADMIN_COLLECTIONS.verification },
+    session: { modelName: STAFF_TABLES.session, expiresIn: 60 * 60 * 12, updateAge: 60 * 60 },
+    account: { modelName: STAFF_TABLES.account },
+    verification: { modelName: STAFF_TABLES.verification },
     rateLimit: {
       enabled: !env.isTest,
       storage: "database",
-      modelName: ADMIN_COLLECTIONS.rateLimit,
+      modelName: STAFF_TABLES.rateLimit,
       window: 60,
       max: 60,
       customRules: {
@@ -147,14 +156,15 @@ export function createAdminAuth(db) {
     plugins: [
       twoFactor({
         issuer: "Scorpion AI Admin",
-        schema: { twoFactor: { modelName: ADMIN_COLLECTIONS.twoFactor } },
+        schema: { twoFactor: { modelName: STAFF_TABLES.twoFactor } },
         twoFactorCookieMaxAge: 600,
         trustDeviceMaxAge: 60 * 60 * 24 * 7,
       }),
     ],
-    databaseHooks: activeOnlyHook(db, ADMIN_COLLECTIONS.user),
+    databaseHooks: activeOnlyHook(db, STAFF_TABLES.user),
     advanced: {
       cookiePrefix: "scorpion_admin",
+      database: { generateId: "uuid" },
       useSecureCookies: env.isProd,
       ipAddress: ipOptions(env),
     },

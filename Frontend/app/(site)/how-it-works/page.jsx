@@ -44,16 +44,16 @@ export default async function HowItWorksPage() {
         <div className="relative space-y-4">
           {STEPS.map((step, index) => (
             <article key={step.title} className="card grid gap-4 p-5 sm:grid-cols-[auto_1fr_auto] sm:items-start">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.9rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[1.02rem] font-semibold text-[#8ffb74]">{index + 1}</span>
               <div>
                 <h2 className="text-[1.05rem] font-semibold text-white">{step.title}</h2>
-                <p className="mt-1.5 text-[0.9rem] leading-relaxed text-[#a9b0a7]">{step.body}</p>
+                <p className="mt-1.5 text-[1.02rem] leading-relaxed text-[#a9b0a7]">{step.body}</p>
               </div>
               <div className="flex flex-col gap-1.5 sm:items-end">
-                <span className="inline-flex items-center gap-1.5 text-[0.75rem] text-[#8c968a]">
+                <span className="inline-flex items-center gap-1.5 text-[0.95rem] text-[#8c968a]">
                   <Clock3 size={13} aria-hidden /> {step.time}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-[0.72rem] text-[#c3c8c2]">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-[0.95rem] text-[#c3c8c2]">
                   <FileText size={12} aria-hidden /> {step.deliverable}
                 </span>
               </div>
@@ -67,7 +67,7 @@ export default async function HowItWorksPage() {
             <SectionHeading eyebrow="From you" title="What we need to start" />
             <ul className="mt-4 space-y-2.5">
               {NEEDS.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
+                <li key={item} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
                   <Check size={15} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
                   {item}
                 </li>
@@ -78,7 +78,7 @@ export default async function HowItWorksPage() {
             <SectionHeading eyebrow="Boundaries" title="What we do not do" />
             <ul className="mt-4 space-y-2.5">
               {NOT_DONE.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
+                <li key={item} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
                   <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f0abfc]" />
                   {item}
                 </li>

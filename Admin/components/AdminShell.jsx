@@ -75,11 +75,13 @@ export function AdminShell({ children }) {
     <MeContext.Provider value={me}>
       <ToastProvider>
         <div className="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
-          <aside className={cx("fixed inset-y-0 left-0 z-40 w-60 overflow-y-auto border-r border-base-content/10 bg-base-200 p-3 transition-transform lg:static lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
-            <div className="mb-4 px-2 pt-2 text-xs font-semibold tracking-[0.18em] text-white">
-              SCORPION AI <span className="text-primary">ADMIN</span>
-            </div>
-            <nav aria-label="Admin">
+          <aside className={cx("fixed inset-y-0 left-0 z-40 w-60 overflow-y-auto border-r border-base-content/10 bg-base-200/95 p-3 backdrop-blur transition-transform lg:static lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
+            <Link href="/" className="mb-5 flex items-center gap-2 px-2 pt-2" aria-label="Scorpion admin home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/scorpion-logo.svg" alt="Scorpion" width={762} height={186} className="h-6 w-auto" />
+              <span className="rounded-full border border-primary/40 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-primary">Admin</span>
+            </Link>
+            <nav aria-label="Admin" className="admin-nav">
               <ul className="menu menu-sm w-full p-0">
                 {visible.map((item) =>
                   item.group ? (
@@ -100,7 +102,7 @@ export function AdminShell({ children }) {
           {open ? <button type="button" aria-label="Close menu" className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} /> : null}
 
           <div className="min-w-0">
-            <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-base-content/10 bg-base-300/90 px-4 py-2.5 backdrop-blur">
+            <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-base-content/10 bg-black/80 px-4 py-2.5 backdrop-blur">
               <button type="button" className="btn btn-sm btn-ghost lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
                 <Menu size={16} aria-hidden />
               </button>
@@ -113,7 +115,7 @@ export function AdminShell({ children }) {
                   <span className="block font-medium text-white">{me.name}</span>
                   <span className="text-base-content/50">{me.role.replace("_", " ").toLowerCase()}</span>
                 </span>
-                <button type="button" className="btn btn-sm" onClick={signOut}>
+                <button type="button" className="btn btn-sm btn-outline border-base-content/20" onClick={signOut}>
                   <LogOut size={14} aria-hidden /> Sign out
                 </button>
               </div>

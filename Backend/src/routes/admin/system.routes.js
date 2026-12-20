@@ -1,5 +1,6 @@
 import { Router } from "express";
-import mongoose from "mongoose";
+import { CUSTOMER_TABLES } from "../../auth/index.js";
+import { query } from "../../config/db.js";
 import { Agent, AgentRun, AuditLog, Entitlement, Lead } from "../../models/index.js";
 
 export function systemRoutes({ staff }) {
@@ -20,13 +21,13 @@ export function systemRoutes({ staff }) {
       Lead.countDocuments({ deletedAt: null, isTest: false }),
       Lead.countDocuments({ deletedAt: null, isTest: false, status: "NEW" }),
       Lead.countDocuments({ deletedAt: null, isTest: false, createdAt: { $gte: since30 } }),
-      Lead.aggregate([{ $match: { deletedAt: null, isTest: false } }, { $group: { _id: "$status", total: { $sum: 1 } } }]),
-      Lead.aggregate([{ $match: { deletedAt: null, isTest: false, createdAt: { $gte: since30 } } }, { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, total: { $sum: 1 } } }, { $sort: { _id: 1 } }]),
-      mongoose.connection.db.collection("user").countDocuments({}),
+      query('select status as "_id", count(*)::int as total from public.leads where deleted_at is null and not is_test group by status'),
+      query(`select to_char(created_at at time zone 'UTC', 'YYYY-MM-DD') as "_id", count(*)::int as total from public.leads where deleted_at is null and not is_test and created_at >= $1 group by 1 order by 1`, [since30]),
+      query(`select count(*)::int as total from public.${CUSTOMER_TABLES.user}`).then(([row]) => row.total),
       Entitlement.countDocuments({ status: "active", startsAt: { $lte: now }, $or: [{ expiresAt: null }, { expiresAt: { $gt: now } }] }),
       Agent.countDocuments({ deletedAt: null, status: "published", availability: "available" }),
       AgentRun.countDocuments({ createdAt: { $gte: since30 }, source: { $ne: "admin_test" } }),
-      AgentRun.aggregate([{ $match: { createdAt: { $gte: since30 }, source: { $ne: "admin_test" } } }, { $group: { _id: "$status", total: { $sum: 1 } } }]),
+      query(`select status as "_id", count(*)::int as total from public.agent_runs where created_at >= $1 and source <> 'admin_test' group by status`, [since30]),
     ]);
     res.json({ data: { leads: { total: leadsTotal, new: leadsNew, last30Days: leads30, byStatus: leadsByStatus, byDay: leadsByDay }, customers: { total: customers, activeAccess }, agents: { live: agentsLive, runsLast30Days: runs30, runsByStatus } } });
   });

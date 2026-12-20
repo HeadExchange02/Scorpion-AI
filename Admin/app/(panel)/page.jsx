@@ -57,7 +57,7 @@ export default function DashboardPage() {
                     <XAxis dataKey="day" {...AXIS} interval={4} />
                     <YAxis allowDecimals={false} {...AXIS} />
                     <Tooltip contentStyle={{ background: "#0c1120", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 8 }} />
-                    <Line type="monotone" dataKey="total" name="Leads" stroke="#7c5cff" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="total" name="Leads" stroke="#4dfd21" strokeWidth={2} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               )}
@@ -72,7 +72,7 @@ export default function DashboardPage() {
                     <XAxis dataKey="status" {...AXIS} />
                     <YAxis allowDecimals={false} {...AXIS} />
                     <Tooltip cursor={{ fill: "rgba(124,92,255,0.08)" }} contentStyle={{ background: "#0c1120", border: "1px solid rgba(148,163,184,0.2)", borderRadius: 8 }} />
-                    <Bar dataKey="total" name="Leads" fill="#7c5cff" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="total" name="Leads" fill="#4dfd21" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}

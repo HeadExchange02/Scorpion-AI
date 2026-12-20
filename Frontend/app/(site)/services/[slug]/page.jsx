@@ -49,7 +49,7 @@ export default async function ServiceDetailPage({ params }) {
           </>
         }
       >
-        <Link href="/services" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#a9b0a7] hover:text-white">
+        <Link href="/services" className="inline-flex items-center gap-1.5 text-[1rem] text-[#a9b0a7] hover:text-white">
           <ArrowLeft size={14} aria-hidden /> All services
         </Link>
       </PageIntro>
@@ -64,7 +64,7 @@ export default async function ServiceDetailPage({ params }) {
                   {block.text}
                 </h3>
               ) : (
-                <p key={index} className="mt-3 text-[0.96rem] leading-relaxed text-[#b1b7b0]">
+                <p key={index} className="mt-3 text-[1.05rem] leading-relaxed text-[#b1b7b0]">
                   {block.text}
                 </p>
               ),
@@ -75,7 +75,7 @@ export default async function ServiceDetailPage({ params }) {
                 <h3 className="mt-8 text-lg font-semibold text-white">What&apos;s included</h3>
                 <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {features.map((item) => (
-                    <li key={item} className="flex items-start gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[0.87rem] text-[#c3c8c2]">
+                    <li key={item} className="flex items-start gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[1rem] text-[#c3c8c2]">
                       <Check size={15} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
                       {item}
                     </li>
@@ -88,7 +88,7 @@ export default async function ServiceDetailPage({ params }) {
             <NumberedSteps steps={DELIVERY} />
 
             <div className="mt-8 rounded-xl border border-[rgba(143,251,116,0.24)] bg-[rgba(77,253,33,0.07)] p-4">
-              <p className="flex items-start gap-2 text-[0.84rem] leading-relaxed text-[#8ffb74]">
+              <p className="flex items-start gap-2 text-[1rem] leading-relaxed text-[#8ffb74]">
                 <Sparkles size={15} className="mt-0.5 shrink-0" aria-hidden />
                 We do not promise specific revenue, rankings or savings. We agree the success measure up front, then report against it.
               </p>
@@ -97,15 +97,15 @@ export default async function ServiceDetailPage({ params }) {
 
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <div className="card p-5">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">Get started</p>
-              <p className="mt-2 text-[0.87rem] leading-relaxed text-[#a9b0a7]">Describe the workflow and we will return a scope with a written price.</p>
+              <p className="text-[0.95rem] font-semibold text-[#8c968a]">Get started</p>
+              <p className="mt-2 text-[1rem] leading-relaxed text-[#a9b0a7]">Describe the workflow and we will return a scope with a written price.</p>
               <ButtonLink href={`/contact?service=${service.slug}`} className="mt-4 w-full">
                 Send an enquiry
               </ButtonLink>
             </div>
             {related.length > 0 ? (
               <div className="card p-5">
-                <p className="text-[0.8rem] font-semibold text-white">Related services</p>
+                <p className="text-[1rem] font-semibold text-white">Related services</p>
                 <ul className="mt-3 space-y-2">
                   {related.map((item) => (
                     <li key={item._id}>

@@ -1,30 +1,51 @@
-import mongoose from "mongoose";
+import pg from "pg";
 import { getEnv } from "./env.js";
 import { logger } from "./logger.js";
 
-mongoose.set("strictQuery", true);
+/**
+ * One shared connection pool to Supabase Postgres, used by the data layer
+ * (src/db/model.js) and by both Better Auth instances.
+ */
+let pool = null;
 
-/** Connects mongoose and returns the native Db handle (shared with Better Auth). */
-export async function connectDatabase(uri = getEnv().MONGODB_URI, dbName = getEnv().MONGODB_DB) {
-  if (mongoose.connection.readyState !== 1) {
-    await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 10000 });
-    logger.info("MongoDB connected", { db: dbName });
+const LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
+
+/** Connects (once) and returns the pool. Throws if the database cannot be reached. */
+export async function connectDatabase(connectionString = getEnv().DATABASE_URL) {
+  if (pool) return pool;
+  const env = getEnv();
+  const url = new URL(connectionString);
+  url.searchParams.delete("sslmode"); // would override the ssl option below
+  // Always encrypted. With DATABASE_CA_CERT (Supabase > Database Settings > SSL) the server's identity is checked too.
+  const ssl = LOCAL_HOSTS.includes(url.hostname) ? false : env.DATABASE_CA_CERT ? { ca: env.DATABASE_CA_CERT.replaceAll("\\n", "\n") } : { rejectUnauthorized: false };
+  const next = new pg.Pool({ connectionString: url.href, ssl, max: env.DATABASE_POOL_MAX, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000 });
+  next.on("error", (err) => logger.warn("Idle database connection dropped", { err }));
+  try {
+    await next.query("select 1");
+  } catch (error) {
+    await next.end().catch(() => undefined);
+    throw error;
   }
-  return mongoose.connection.getClient().db(dbName);
+  pool = next;
+  logger.info("Postgres connected", { host: url.hostname });
+  return pool;
 }
 
-export function getNativeDb() {
-  return mongoose.connection.getClient().db(mongoose.connection.name);
+/** Runs parameterised SQL and returns the rows. Never build SQL from user input. */
+export async function query(sql, params = []) {
+  if (!pool) throw new Error("The database is not connected yet.");
+  return (await pool.query(sql, params)).rows;
 }
 
 export async function disconnectDatabase() {
-  await mongoose.disconnect();
+  const current = pool;
+  pool = null;
+  await current?.end();
 }
 
 export async function pingDatabase() {
-  if (mongoose.connection.readyState !== 1) return false;
   try {
-    await mongoose.connection.db.admin().ping();
+    await query("select 1");
     return true;
   } catch {
     return false;

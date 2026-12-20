@@ -472,7 +472,7 @@
     "en": "A bilingual marketing site with a staff-only admin for pages, sections, catalogue, leads and publishing. This is the site you are reading."
    },
    "body": {
-    "en": "Internal build. Next.js App Router, Express, MongoDB, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property."
+    "en": "Internal build. Next.js App Router, Express, PostgreSQL, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property."
    },
    "kind": "internal",
    "tags": [

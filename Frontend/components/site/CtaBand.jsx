@@ -10,7 +10,7 @@ export function CtaBand({ settings, title = "Let's scope your system.", body = "
           <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-balance text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[1.8rem]">{title}</h2>
-              <p className="mt-2.5 text-[0.92rem] leading-relaxed text-[#a9b0a7]">{body}</p>
+              <p className="mt-2.5 text-[1.02rem] leading-relaxed text-[#a9b0a7]">{body}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <ButtonLink href={primaryHref} className="!px-4 !py-2.5">

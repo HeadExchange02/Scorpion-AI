@@ -28,8 +28,8 @@ export async function SectionRenderer({ section, settings }) {
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#8ffb74]">
                     <Icon size={16} aria-hidden />
                   </span>
-                  <h3 className="mt-3.5 text-[0.98rem] font-semibold text-[#f3f4f2]">{t(item.title)}</h3>
-                  <p className="mt-2 text-[0.86rem] leading-relaxed text-[#a3aaa2]">{t(item.body)}</p>
+                  <h3 className="mt-3.5 text-[1.05rem] font-semibold text-[#f3f4f2]">{t(item.title)}</h3>
+                  <p className="mt-2 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(item.body)}</p>
                 </article>
               );
             })}
@@ -66,7 +66,7 @@ export async function SectionRenderer({ section, settings }) {
             ))}
           </div>
           {note ? (
-            <p className="mt-5 flex items-start gap-2 text-[0.78rem] leading-relaxed text-[#8c968a]">
+            <p className="mt-5 flex items-start gap-2 text-[0.95rem] leading-relaxed text-[#8c968a]">
               <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
               {note}
             </p>
@@ -84,11 +84,11 @@ export async function SectionRenderer({ section, settings }) {
             {steps.map((step, index) => (
               <article key={`${t(step.title)}-${index}`} className="relative rounded-2xl border border-white/[0.09] bg-[rgba(11,12,11,0.6)] p-5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(77,253,33,0.16)] text-[0.8rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(77,253,33,0.16)] text-[1rem] font-semibold text-[#8ffb74]">{index + 1}</span>
                   {index < steps.length - 1 ? <ArrowRight size={15} className="text-[#4d534c]" aria-hidden /> : null}
                 </div>
                 <h3 className="mt-3.5 text-[0.95rem] font-semibold text-[#f3f4f2]">{t(step.title)}</h3>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-[#a1a99f]">{t(step.body)}</p>
+                <p className="mt-2 text-[1rem] leading-relaxed text-[#a1a99f]">{t(step.body)}</p>
               </article>
             ))}
           </div>
@@ -126,7 +126,7 @@ export async function SectionRenderer({ section, settings }) {
               <article key={study._id} className="card p-5">
                 <Badge tone="violet">{study.clientName || "Client"}</Badge>
                 <h3 className="mt-3 text-[1rem] font-semibold text-white">{t(study.title)}</h3>
-                <p className="mt-2 text-[0.86rem] leading-relaxed text-[#a3aaa2]">{t(study.challenge)}</p>
+                <p className="mt-2 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(study.challenge)}</p>
               </article>
             ))}
           </div>
@@ -143,8 +143,8 @@ export async function SectionRenderer({ section, settings }) {
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {quotes.map((item) => (
               <figure key={item._id} className="card p-5">
-                <blockquote className="text-[0.92rem] leading-relaxed text-[#dfe2de]">“{t(item.quote)}”</blockquote>
-                <figcaption className="mt-4 text-[0.78rem] text-[#9ba399]">{[item.author, t(item.role), item.company].filter(Boolean).join(" · ")}</figcaption>
+                <blockquote className="text-[1.02rem] leading-relaxed text-[#dfe2de]">“{t(item.quote)}”</blockquote>
+                <figcaption className="mt-4 text-[0.95rem] text-[#9ba399]">{[item.author, t(item.role), item.company].filter(Boolean).join(" · ")}</figcaption>
               </figure>
             ))}
           </div>
@@ -164,7 +164,7 @@ export async function SectionRenderer({ section, settings }) {
               <PricingCard key={plan._id} plan={plan} />
             ))}
           </div>
-          {pricingNote ? <p className="mt-5 max-w-3xl text-[0.78rem] leading-relaxed text-[#8c968a]">{pricingNote}</p> : null}
+          {pricingNote ? <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-[#8c968a]">{pricingNote}</p> : null}
         </Section>
       );
     }
@@ -193,7 +193,7 @@ export async function SectionRenderer({ section, settings }) {
             <div aria-hidden className="circuit-grid absolute inset-0 opacity-60" />
             <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[rgba(77,253,33,0.24)] blur-3xl" />
             <div className="relative max-w-2xl">
-              {eyebrow ? <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#8ffb74]">{eyebrow}</span> : null}
+              {eyebrow ? <span className="text-[0.95rem] font-semibold text-[#8ffb74]">{eyebrow}</span> : null}
               <h2 className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[2.6rem]">{t(section.heading)}</h2>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-[#b7bcb6]">{t(section.body)}</p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -225,7 +225,7 @@ export async function SectionRenderer({ section, settings }) {
               {list.length > 0 ? (
                 <ul className="mt-5 space-y-2">
                   {list.map((item, index) => (
-                    <li key={`${t(item.title)}-${index}`} className="flex items-start gap-2 text-[0.88rem] text-[#b7bcb6]">
+                    <li key={`${t(item.title)}-${index}`} className="flex items-start gap-2 text-[1rem] text-[#b7bcb6]">
                       <Sparkles size={14} className="mt-0.5 shrink-0 text-[#8ffb74]" aria-hidden />
                       <span>
                         {t(item.title) ? <strong className="font-semibold text-[#eceeec]">{t(item.title)} </strong> : null}
@@ -264,7 +264,7 @@ export function TrustStrip() {
     <div className="border-y border-white/[0.06] bg-[rgba(10,11,10,0.45)]">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         {strip.map((item) => (
-          <div key={item.label} className="flex items-center gap-2 text-[0.76rem] text-[#9ba399]">
+          <div key={item.label} className="flex items-center gap-2 text-[0.95rem] text-[#9ba399]">
             <item.icon size={14} className="text-[#4dfd21]" aria-hidden />
             {item.label}
           </div>

@@ -64,7 +64,7 @@ else {
 
 console.log(`
 Next steps:
-  1. Open Backend/.env and set MONGODB_URI (your Atlas connection string).
+  1. Open Backend/.env and set DATABASE_URL (Supabase > Connect > Session pooler, with your database password).
   2. Set SEED_ADMIN_EMAIL and a strong SEED_ADMIN_PASSWORD (16+ characters), then run:  npm run migrate  and  npm run seed
   3. Start Backend + Frontend:  npm run dev
        API      http://localhost:4000/api/health

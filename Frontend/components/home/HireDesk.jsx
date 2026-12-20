@@ -32,8 +32,8 @@ export function HireDesk({ agents, selected = "", as: Name = "h3" }) {
           const active = item === agent;
           return (
             <li key={item.slug} className="border-b border-white/15">
-              <button type="button" aria-pressed={active} onClick={() => setIndex(i)} onMouseEnter={() => setIndex(i)} className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left">
-                <span className={cx("text-[1.35rem] leading-tight transition duration-200 sm:text-[1.9rem]", active ? "translate-x-2 text-[#32fa00]" : "text-white")}>{item.name}</span>
+              <button type="button" aria-pressed={active} onClick={() => setIndex(i)} className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left">
+                <span className={cx("text-[1.35rem] leading-tight transition duration-200 sm:text-[1.9rem]", active ? "translate-x-2 text-[#32fa00]" : "text-white hover:text-[#32fa00]")}>{item.name}</span>
                 <span className="flex shrink-0 items-center gap-2 text-[0.95rem] text-[#b9beb8]">
                   <span aria-hidden className={cx("status rounded-full", isReady(item) ? "bg-[#32fa00]" : "bg-[#6c736b]")} />
                   {isReady(item) ? "Ready now" : "Coming soon"}

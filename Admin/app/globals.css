@@ -7,28 +7,29 @@
   default: true;
   prefersdark: true;
   color-scheme: dark;
-  --color-base-100: #0c1120;
-  --color-base-200: #080c18;
-  --color-base-300: #05070f;
-  --color-base-content: #dbe3ef;
-  --color-primary: #7c5cff;
-  --color-primary-content: #ffffff;
-  --color-secondary: #38bdf8;
-  --color-secondary-content: #04121c;
-  --color-accent: #a48cff;
-  --color-accent-content: #0b0720;
-  --color-neutral: #1b2236;
-  --color-neutral-content: #dbe3ef;
-  --color-info: #38bdf8;
+  /* Same palette as the public website: near-black panels, Scorpion green, silver text. */
+  --color-base-100: #0d0f0d;
+  --color-base-200: #080908;
+  --color-base-300: #000000;
+  --color-base-content: #e3e6e2;
+  --color-primary: #32fa00;
+  --color-primary-content: #041000;
+  --color-secondary: #d2d6d1;
+  --color-secondary-content: #060706;
+  --color-accent: #8ffb74;
+  --color-accent-content: #041000;
+  --color-neutral: #161915;
+  --color-neutral-content: #eef0ee;
+  --color-info: #7dd3fc;
   --color-info-content: #04121c;
-  --color-success: #34d399;
-  --color-success-content: #03140d;
+  --color-success: #4dfd21;
+  --color-success-content: #041000;
   --color-warning: #fbbf24;
   --color-warning-content: #1c1302;
   --color-error: #f87171;
   --color-error-content: #1f0505;
-  --radius-selector: 0.5rem;
-  --radius-field: 0.6rem;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
   --radius-box: 0.9rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
@@ -37,13 +38,78 @@
   --noise: 0;
 }
 
+@theme {
+  --font-sans: var(--font-jost), "Century Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --line: rgba(163, 170, 162, 0.14);
+  --line-strong: rgba(163, 170, 162, 0.26);
+}
+
 html,
 body {
   min-height: 100%;
 }
 
 body {
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(77, 253, 33, 0.07), transparent 70%),
+    #000;
+}
+
+::selection {
+  background: rgba(77, 253, 33, 0.4);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #8ffb74;
+  outline-offset: 2px;
+}
+
+/* Buttons are pills, like on the website. */
+.btn {
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #041000;
+}
+
+.input,
+.select,
+.textarea {
+  background: rgba(7, 8, 7, 0.72);
+  border-color: var(--line-strong);
+}
+
+.input:focus-within,
+.select:focus-within,
+.textarea:focus {
+  border-color: rgba(143, 251, 116, 0.7);
+  box-shadow: 0 0 0 3px rgba(77, 253, 33, 0.18);
+  outline: none;
+}
+
+.card,
+.stats {
+  border-color: var(--line);
+}
+
+/* Sidebar links: green bar and tint on the active page. */
+.admin-nav a.menu-active {
+  background: rgba(77, 253, 33, 0.12);
+  color: #fff;
+  box-shadow: inset 2px 0 0 #32fa00;
+}
+
+.admin-nav a:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .admin-table th {
@@ -58,5 +124,5 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 0.3rem;
-  color: #cbd5e1;
+  color: #d5d8d4;
 }

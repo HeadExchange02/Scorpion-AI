@@ -1,7 +1,8 @@
 import { createHmac } from "node:crypto";
 import http from "node:http";
-import { MongoMemoryServer } from "mongodb-memory-server";
-import mongoose from "mongoose";
+import net from "node:net";
+import { PGlite } from "@electric-sql/pglite";
+import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import request from "supertest";
 
 export const FRONTEND = "http://localhost:3000";
@@ -79,14 +80,25 @@ export async function startFakeBkash() {
   return { server, state, url: `http://127.0.0.1:${server.address().port}/checkout` };
 }
 
+async function freePort() {
+  const probe = net.createServer();
+  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
+  const { port } = probe.address();
+  await new Promise((resolve) => probe.close(resolve));
+  return port;
+}
+
 export async function setup() {
-  const mongo = await MongoMemoryServer.create();
+  // Real Postgres (compiled to WebAssembly) in memory, reached over a socket with the same driver as production.
+  const port = await freePort();
+  const memory = await PGlite.create();
+  const postgres = new PGLiteSocketServer({ db: memory, port, host: "127.0.0.1", maxConnections: 10 });
+  await postgres.start();
   const n8n = await startFakeN8n();
   const bkash = await startFakeBkash();
   Object.assign(process.env, {
     NODE_ENV: "test",
-    MONGODB_URI: mongo.getUri(),
-    MONGODB_DB: "scorpion_test",
+    DATABASE_URL: `postgresql://postgres:postgres@127.0.0.1:${port}/postgres`,
     API_URL: "http://localhost:4000",
     FRONTEND_URL: FRONTEND,
     ADMIN_URL: ADMIN,
@@ -100,19 +112,12 @@ export async function setup() {
   });
   const { resetEnvCache } = await import("../src/config/env.js");
   resetEnvCache();
-  const { connectDatabase } = await import("../src/config/db.js");
+  const { connectDatabase, disconnectDatabase } = await import("../src/config/db.js");
   const { createAdminAuth, createCustomerAuth } = await import("../src/auth/index.js");
   const { createApp } = await import("../src/app.js");
   const db = await connectDatabase();
-  // Run every test under the production $jsonSchema validators from docs/database.
-  const { buildSpec } = await import("../scripts/export-schema.js");
-  const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((item) => item.name));
-  for (const c of buildSpec().collections) {
-    const options = { validator: c.validator, validationLevel: "moderate", validationAction: "error" };
-    if (existing.has(c.name)) await db.command({ collMod: c.name, ...options });
-    else await db.createCollection(c.name, options).catch((error) => (error.codeName === "NamespaceExists" ? db.command({ collMod: c.name, ...options }) : Promise.reject(error)));
-    for (const index of c.indexes) await db.collection(c.name).createIndex(index.key, index.options);
-  }
+  const { up } = await import("../scripts/migrate.js");
+  await up(db);
   const customerAuth = createCustomerAuth(db);
   const adminAuth = createAdminAuth(db);
   const app = createApp({ customerAuth, adminAuth });
@@ -124,8 +129,9 @@ export async function setup() {
     n8n,
     bkash,
     async teardown() {
-      await mongoose.disconnect();
-      await mongo.stop();
+      await disconnectDatabase();
+      await postgres.stop();
+      await memory.close();
       n8n.server.close();
       bkash.server.close();
     },

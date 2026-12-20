@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
 import { getEnv } from "../config/env.js";
 import { logger } from "../config/logger.js";
+import { isValidId } from "../db/model.js";
 import { Agent, Entitlement, Order } from "../models/index.js";
 import { HttpError, badRequest, forbidden, notFound } from "../utils/http.js";
 import { getSettings } from "./content.service.js";
@@ -89,8 +89,7 @@ async function markPaid(order, payment) {
   const paid = await Order.findOneAndUpdate(
     { _id: order._id, status: "pending" },
     { status: "paid", reference: payment.trxId ?? "", "gateway.trxId": payment.trxId, "gateway.transactionStatus": payment.transactionStatus, "gateway.payerAccount": payment.payerAccount, "gateway.completedAt": new Date(), "gateway.lastError": "" },
-    { new: true },
-  ).lean();
+  );
   if (!paid) return Order.findById(order._id).lean(); // another request already finished it
   await audit({ actor: SYSTEM_ACTOR, actorType: "system", action: "order.paid", entity: "order", entityId: paid._id, summary: `bKash ${payment.trxId} ${toBkashAmount(paid.amount.amount)} BDT for user ${paid.userId}` });
   await grantForOrder(paid);
@@ -156,7 +155,7 @@ export async function handleBkashCallback({ paymentId, status }) {
 
 /** Admin: re-check a pending bKash order (e.g. the customer closed the browser before returning). */
 export async function recheckBkashOrder(orderId, actor) {
-  if (!mongoose.isValidObjectId(orderId)) throw badRequest("Invalid order id.");
+  if (!isValidId(orderId)) throw badRequest("Invalid order id.");
   const order = await Order.findById(orderId).lean();
   if (!order) throw notFound("Order not found.");
   if (order.method !== "bkash" || !order.gateway?.paymentId) throw badRequest("This is not an online bKash order.");
@@ -174,7 +173,7 @@ export async function recheckBkashOrder(orderId, actor) {
 
 /** Customer: their orders, newest first. */
 export async function listOrdersForUser(userId) {
-  const orders = await Order.find({ userId: String(userId) }).populate({ path: "agentId", select: "slug name" }).sort({ createdAt: -1 }).limit(100).lean();
+  const orders = await Order.find({ userId: String(userId) }).populate({ path: "agentId", model: Agent, select: "slug name" }).sort({ createdAt: -1 }).limit(100).lean();
   return orders.map((order) => ({
     id: String(order._id),
     agent: order.agentId ? { slug: order.agentId.slug, name: order.agentId.name } : null,
@@ -243,7 +242,7 @@ export async function submitBinanceUidOrder({ userId, slug, binanceOrderId }) {
 }
 
 async function pendingBinanceOrder(orderId) {
-  if (!mongoose.isValidObjectId(orderId)) throw badRequest("Invalid order id.");
+  if (!isValidId(orderId)) throw badRequest("Invalid order id.");
   const order = await Order.findById(orderId).lean();
   if (!order) throw notFound("Order not found.");
   if (order.method !== "binance_uid") throw badRequest("This is not a Binance UID order.");
@@ -254,7 +253,7 @@ async function pendingBinanceOrder(orderId) {
 export async function approveBinanceOrder(orderId, actor) {
   const order = await pendingBinanceOrder(orderId);
   if (order.status !== "pending") throw new HttpError(409, `This order is already ${order.status}.`, "NOT_PENDING");
-  const paid = await Order.findOneAndUpdate({ _id: order._id, status: "pending" }, { status: "paid", recordedBy: actor?.email ?? null }, { new: true }).lean();
+  const paid = await Order.findOneAndUpdate({ _id: order._id, status: "pending" }, { status: "paid", recordedBy: actor?.email ?? null });
   if (!paid) return Order.findById(order._id).lean();
   await audit({ actor, action: "order.approve", entity: "order", entityId: paid._id, summary: `Approved Binance order ${paid.reference} (${(paid.amount.amount / 100).toFixed(2)} USDT) for user ${paid.userId}` });
   await grantForOrder(paid, actor, "Binance order");

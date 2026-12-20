@@ -1,7 +1,8 @@
 import { Router } from "express";
-import mongoose from "mongoose";
+import { query } from "../../config/db.js";
+import { isValidId } from "../../db/model.js";
 import { validate } from "../../middleware/validate.js";
-import { Agent, AgentRun, Entitlement } from "../../models/index.js";
+import { Agent, AgentRun } from "../../models/index.js";
 import { assertValidInputSchema, runAgent } from "../../services/agents.service.js";
 import { audit } from "../../services/audit.service.js";
 import { adminMove, assertCanPublish } from "../../services/content.service.js";
@@ -11,23 +12,21 @@ import { badRequest, notFound } from "../../utils/http.js";
 import { agentSchema, agentTestSchema, moveSchema, reasonSchema } from "../../validators/admin.js";
 import { updateSchema } from "../../validators/common.js";
 
-const N8N_FIELDS = "+n8n.webhookPath +n8n.method +n8n.timeoutMs";
-
 /** Admin: register finished n8n workflows as agents, test them, publish them. */
 export function agentsRoutes({ staff }) {
   const router = Router();
 
   async function load(id) {
-    if (!mongoose.isValidObjectId(id)) throw badRequest("Invalid agent id.");
-    const agent = await Agent.findOne({ _id: id, deletedAt: null }).select(N8N_FIELDS);
+    if (!isValidId(id)) throw badRequest("Invalid agent id.");
+    const agent = await Agent.findOne({ _id: id, deletedAt: null }).select("+n8n");
     if (!agent) throw notFound("Agent not found.");
     return agent;
   }
 
   router.get("/agents", staff("content:read"), async (_req, res) => {
     const agents = await Agent.find({ deletedAt: null }).sort({ position: 1 }).lean();
-    const counts = await Entitlement.aggregate([{ $match: { status: "active" } }, { $group: { _id: "$agentId", total: { $sum: 1 } } }]);
-    const byAgent = Object.fromEntries(counts.map((row) => [String(row._id), row.total]));
+    const counts = await query("select agent_id, count(*)::int as total from public.entitlements where status = 'active' group by agent_id");
+    const byAgent = Object.fromEntries(counts.map((row) => [row.agent_id, row.total]));
     res.json({ data: agents.map((agent) => ({ ...agent, activeCustomers: byAgent[String(agent._id)] ?? 0 })) });
   });
 
@@ -53,7 +52,7 @@ export function agentsRoutes({ staff }) {
     const data = req.valid.body;
     if (data.inputSchema) assertValidInputSchema(data.inputSchema);
     assertCanPublish((permission) => can(req.staff.role, permission), data, agent);
-    if (data.n8n) data.n8n = { ...agent.n8n?.toObject?.(), ...data.n8n };
+    if (data.n8n) data.n8n = { ...agent.n8n, ...data.n8n };
     agent.set({ ...data, updatedBy: req.staff.email });
     await agent.save();
     await audit({ actor: req.staff, action: "agent.update", entity: "agent", entityId: agent._id, summary: `Agent "${agent.name}" updated (${agent.status}, ${agent.availability})` });

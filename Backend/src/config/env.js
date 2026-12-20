@@ -14,8 +14,11 @@ const csv = (value) =>
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
-  MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
-  MONGODB_DB: z.string().min(1).default("scorpion_ai"),
+  /** Supabase > Connect > Session pooler. Server only: never put it in the Frontend or Admin. */
+  DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, "DATABASE_URL is required (Supabase > Connect > Session pooler, starts with postgresql://)"),
+  /** Optional Supabase CA certificate (PEM). When set, the database server's identity is verified. */
+  DATABASE_CA_CERT: z.string().default(""),
+  DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(5),
 
   API_URL: z.url().default("http://localhost:4000"),
   FRONTEND_URL: z.url().default("http://localhost:3000"),

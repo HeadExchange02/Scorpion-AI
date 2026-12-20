@@ -31,7 +31,7 @@ export function ServiceCard({ service }) {
         <Badge tone="muted">{service.startingPrice?.amount > 0 ? formatMoney(service.startingPrice) : "Scoped"}</Badge>
       </div>
       <h3 className="mt-4 text-[1.05rem] font-semibold leading-snug text-[#f5f5f4]">{t(service.title)}</h3>
-      <p className="mt-2 flex-1 text-[0.88rem] leading-relaxed text-[#a3aaa2]">{t(service.summary)}</p>
+      <p className="mt-2 flex-1 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(service.summary)}</p>
       <div className="mt-4 border-t border-white/5 pt-4">
         <ArrowLink href={`/services/${service.slug}`}>Service details</ArrowLink>
       </div>
@@ -46,28 +46,28 @@ export function AgentCard({ agent, accent = "#4dfd21" }) {
       <div aria-hidden className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border text-[0.7rem] font-bold" style={{ borderColor: `${accent}55`, background: `${accent}18`, color: accent }} aria-hidden>
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border text-[0.95rem] font-bold" style={{ borderColor: `${accent}55`, background: `${accent}18`, color: accent }} aria-hidden>
             {initials(agent.name)}
           </span>
           <AvailabilityBadge available={available} />
         </div>
         <h3 className="mt-4 text-[1.02rem] font-semibold text-[#f5f5f4]">{agent.name}</h3>
-        <p className="mt-1.5 flex-1 text-[0.87rem] leading-relaxed text-[#a3aaa2]">{t(agent.tagline)}</p>
+        <p className="mt-1.5 flex-1 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(agent.tagline)}</p>
         <ul className="mt-3 space-y-1.5">
           {tl(agent.capabilities)
             .slice(0, 2)
             .map((capability) => (
-              <li key={capability} className="flex items-start gap-1.5 text-[0.8rem] text-[#b7bcb6]">
+              <li key={capability} className="flex items-start gap-1.5 text-[1rem] text-[#b7bcb6]">
                 <Check size={13} className="mt-0.5 shrink-0 text-[#4dfd21]" aria-hidden />
                 {capability}
               </li>
             ))}
         </ul>
         <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3.5">
-          <Link href={`/agents/${agent.slug}`} className="text-[0.8rem] font-medium text-[#a9b0a7] hover:text-white">
+          <Link href={`/agents/${agent.slug}`} className="text-[1rem] font-medium text-[#a9b0a7] hover:text-white">
             Details
           </Link>
-          <ButtonLink href={`/hire?agent=${agent.slug}#request`} variant={available ? "primary" : "secondary"} className="!px-3 !py-1.5 !text-[0.76rem]">
+          <ButtonLink href={`/hire?agent=${agent.slug}#request`} variant={available ? "primary" : "secondary"} className="!px-3 !py-1.5 !text-[0.95rem]">
             {available ? "Hire this agent" : "Reserve this agent"}
           </ButtonLink>
         </div>
@@ -86,14 +86,14 @@ export function PricingCard({ plan }) {
         <h3 className="text-lg font-semibold text-[#f8f8f8]">{t(plan.name)}</h3>
         {plan.highlighted ? <Badge tone="violet">Most scoped</Badge> : null}
       </div>
-      <p className="mt-1.5 text-[0.85rem] text-[#a3aaa2]">{t(plan.description)}</p>
+      <p className="mt-1.5 text-[1rem] text-[#a3aaa2]">{t(plan.description)}</p>
       <div className="mt-5 flex items-end gap-2">
         <span className="text-3xl font-semibold tracking-tight text-white">{plan.price?.amount > 0 ? formatMoney(plan.price) : "Custom"}</span>
-        <span className="pb-1 text-[0.78rem] text-[#8c968a]">{INTERVAL_LABEL[plan.interval] ?? "starting"}</span>
+        <span className="pb-1 text-[0.95rem] text-[#8c968a]">{INTERVAL_LABEL[plan.interval] ?? "starting"}</span>
       </div>
       <ul className="mt-5 flex-1 space-y-2.5">
         {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-[0.85rem] text-[#c3c8c2]">
+          <li key={feature} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
             <Check size={14} className="mt-0.5 shrink-0 text-[#8ffb74]" aria-hidden />
             {feature}
           </li>
@@ -121,13 +121,13 @@ export function PortfolioCard({ item }) {
         <div className="flex flex-wrap items-center gap-2">
           <WorkKindBadge kind={item.kind} />
           {(item.tags ?? []).slice(0, 1).map((tag) => (
-            <span key={tag} className="text-[0.72rem] text-[#7c877a]">
+            <span key={tag} className="text-[0.95rem] text-[#7c877a]">
               {tag}
             </span>
           ))}
         </div>
         <h3 className="mt-3 text-[1rem] font-semibold leading-snug text-[#f5f5f4]">{t(item.title)}</h3>
-        <p className="mt-2 flex-1 text-[0.86rem] leading-relaxed text-[#a3aaa2]">{t(item.summary)}</p>
+        <p className="mt-2 flex-1 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(item.summary)}</p>
         <div className="mt-4 border-t border-white/5 pt-3.5">
           <ArrowLink href={`/portfolio/${item.slug}`}>View project</ArrowLink>
         </div>
@@ -142,11 +142,11 @@ export function FaqAccordion({ items }) {
     <div className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.09] bg-[rgba(11,12,11,0.6)]">
       {items.map((faq) => (
         <details key={faq._id} className="group px-5 py-4 open:bg-white/[0.02]">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.92rem] font-medium text-[#eceeec] marker:hidden [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[1.02rem] font-medium text-[#eceeec] marker:hidden [&::-webkit-details-marker]:hidden">
             {t(faq.question)}
             <Plus size={17} aria-hidden className="shrink-0 text-[#8ffb74] transition-transform duration-200 group-open:rotate-45" />
           </summary>
-          <p className="mt-3 max-w-3xl text-[0.88rem] leading-relaxed text-[#a3aaa2]">{t(faq.answer)}</p>
+          <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed text-[#a3aaa2]">{t(faq.answer)}</p>
         </details>
       ))}
     </div>
@@ -163,7 +163,7 @@ function PortfolioPlaceholder({ item }) {
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.16)] text-[#8ffb74] shadow-[0_10px_30px_-12px_rgba(77,253,33,0.8)] transition-transform duration-500 group-hover:scale-110">
           <Icon size={22} aria-hidden />
         </span>
-        <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#9ba399]">{initials(t(item.title)) || "SA"}</span>
+        <span className="text-[0.95rem] font-semibold text-[#9ba399]">{initials(t(item.title)) || "SA"}</span>
       </div>
     </div>
   );

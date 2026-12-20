@@ -16,7 +16,7 @@ export function Hero({ section }) {
       <Container className="relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
         <div>
           {eyebrow ? (
-            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(143,251,116,0.34)] bg-[rgba(77,253,33,0.12)] px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8ffb74]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(143,251,116,0.34)] bg-[rgba(77,253,33,0.12)] px-3 py-1 text-[0.95rem] font-semibold text-[#8ffb74]">
               <Sparkles size={12} aria-hidden />
               {eyebrow}
             </span>
@@ -49,7 +49,7 @@ export function Hero({ section }) {
             <TrustItem icon={<Globe2 size={14} aria-hidden />} label="Remote-first delivery" />
           </div>
 
-          {note ? <p className="mt-5 max-w-xl text-[0.75rem] leading-relaxed text-[#7c877a]">{note}</p> : null}
+          {note ? <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-[#7c877a]">{note}</p> : null}
         </div>
 
         <HeroConsole />
@@ -60,7 +60,7 @@ export function Hero({ section }) {
 
 function TrustItem({ icon, label }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2 text-[0.74rem] text-[#b7bcb6]">
+    <div className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2 text-[0.95rem] text-[#b7bcb6]">
       <span className="text-[#8ffb74]" aria-hidden>
         {icon}
       </span>
@@ -87,11 +87,11 @@ function HeroConsole() {
               <Bot size={14} aria-hidden />
             </span>
             <div>
-              <p className="text-[0.78rem] font-semibold text-white">Scorpion Core</p>
-              <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[#7c877a]">Interface concept</p>
+              <p className="text-[0.95rem] font-semibold text-white">Scorpion Core</p>
+              <p className="text-[0.95rem] text-[#7c877a]">Interface concept</p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.1)] px-2 py-0.5 text-[0.62rem] font-semibold text-[#86efac]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.1)] px-2 py-0.5 text-[0.95rem] font-semibold text-[#86efac]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" aria-hidden />
             Inbox flow
           </span>
@@ -101,36 +101,36 @@ function HeroConsole() {
           {STEPS.map((step, index) => (
             <div key={step.title} className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[rgba(7,8,7,0.55)] p-3">
               <span
-                className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[0.65rem] font-semibold ${
+                className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[0.95rem] font-semibold ${
                   step.done ? "border-[rgba(52,211,153,0.35)] bg-[rgba(16,185,129,0.14)] text-[#6ee7b7]" : "border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[#8ffb74]"
                 }`}
               >
                 {step.done ? <Check size={12} aria-hidden /> : index + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[0.8rem] font-medium text-[#eeefee]">{step.title}</p>
-                <p className="mt-0.5 text-[0.7rem] leading-relaxed text-[#8c968a]">{step.meta}</p>
+                <p className="text-[1rem] font-medium text-[#eeefee]">{step.title}</p>
+                <p className="mt-0.5 text-[0.95rem] leading-relaxed text-[#8c968a]">{step.meta}</p>
               </div>
-              <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide ${step.done ? "border-[rgba(52,211,153,0.25)] text-[#6ee7b7]" : "border-[rgba(163,170,162,0.24)] text-[#a1a99f]"}`}>{step.state}</span>
+              <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[0.95rem] font-semibold uppercase tracking-wide ${step.done ? "border-[rgba(52,211,153,0.25)] text-[#6ee7b7]" : "border-[rgba(163,170,162,0.24)] text-[#a1a99f]"}`}>{step.state}</span>
             </div>
           ))}
 
           <div className="grid grid-cols-2 gap-2.5 pt-1">
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#7c877a]">Human control</p>
-              <p className="mt-1 text-[0.78rem] font-medium text-[#e4e6e4]">Outbound needs approval</p>
+              <p className="text-[0.95rem] text-[#7c877a]">Human control</p>
+              <p className="mt-1 text-[0.95rem] font-medium text-[#e4e6e4]">Outbound needs approval</p>
             </div>
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#7c877a]">Evidence</p>
-              <p className="mt-1 text-[0.78rem] font-medium text-[#e4e6e4]">Every step logged</p>
+              <p className="text-[0.95rem] text-[#7c877a]">Evidence</p>
+              <p className="mt-1 text-[0.95rem] font-medium text-[#e4e6e4]">Every step logged</p>
             </div>
           </div>
         </div>
       </div>
 
       <div className="absolute -bottom-4 -left-3 hidden rounded-xl border border-[rgba(143,251,116,0.32)] bg-[#0d0f0d]/95 px-3 py-2 shadow-xl backdrop-blur sm:block">
-        <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#9ba399]">Available now</p>
-        <p className="text-[0.78rem] font-semibold text-white">Scorpion Core</p>
+        <p className="text-[0.95rem] text-[#9ba399]">Available now</p>
+        <p className="text-[0.95rem] font-semibold text-white">Scorpion Core</p>
       </div>
     </div>
   );

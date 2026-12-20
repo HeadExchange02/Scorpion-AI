@@ -1,7 +1,7 @@
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import mongoose from "mongoose";
 import { logger } from "../config/logger.js";
+import { isValidId } from "../db/model.js";
 import { Agent, AgentRun } from "../models/index.js";
 import { HttpError, badRequest, forbidden, notFound } from "../utils/http.js";
 import { checkAccess } from "./entitlements.service.js";
@@ -46,13 +46,13 @@ export function validateAgentInput(agent, input) {
 /** Public projection of an agent (never includes n8n connection details). */
 export function publicAgent(agent) {
   if (!agent) return null;
-  const { n8n, deletedAt, createdBy, updatedBy, __v, ...rest } = agent.toObject ? agent.toObject() : agent;
-  void n8n; void deletedAt; void createdBy; void updatedBy; void __v;
+  const { n8n, deletedAt, createdBy, updatedBy, ...rest } = agent;
+  void n8n; void deletedAt; void createdBy; void updatedBy;
   return { ...rest, id: String(rest._id) };
 }
 
 async function loadRunnableAgent(slug) {
-  const agent = await Agent.findOne({ slug: String(slug).toLowerCase(), deletedAt: null }).select("+n8n.webhookPath +n8n.method +n8n.timeoutMs").lean();
+  const agent = await Agent.findOne({ slug: String(slug).toLowerCase(), deletedAt: null }).select("+n8n").lean();
   if (!agent) throw notFound("Agent not found.");
   return agent;
 }
@@ -113,7 +113,7 @@ export async function runAgent({ userId, slug, input, source = "web", skipAccess
 
 /** Completes an async run from a signed n8n callback. */
 export async function completeRun({ runId, status, output, error }) {
-  if (!mongoose.isValidObjectId(runId)) throw badRequest("Invalid run id.");
+  if (!isValidId(runId)) throw badRequest("Invalid run id.");
   const run = await AgentRun.findById(runId);
   if (!run) throw notFound("Run not found.");
   if (["succeeded", "failed", "denied"].includes(run.status)) return run; // idempotent
@@ -127,7 +127,7 @@ export async function completeRun({ runId, status, output, error }) {
 }
 
 export async function getRunForUser(userId, runId) {
-  if (!mongoose.isValidObjectId(runId)) throw badRequest("Invalid run id.");
+  if (!isValidId(runId)) throw badRequest("Invalid run id.");
   const run = await AgentRun.findOne({ _id: runId, userId: String(userId) }).lean();
   if (!run) throw notFound("Run not found.");
   return run;

@@ -44,7 +44,7 @@ export function SectionHeading({ eyebrow, title, body, align = "left", action })
       <div className={cx("max-w-2xl", align === "center" && "mx-auto")}>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         {title ? <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#f8f8f8] sm:text-4xl">{title}</h2> : null}
-        {body ? <p className="mt-4 text-[0.98rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
+        {body ? <p className="mt-4 text-[1.05rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -68,7 +68,7 @@ const TONES = {
 };
 
 export function Badge({ children, tone = "neutral" }) {
-  return <span className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide", TONES[tone])}>{children}</span>;
+  return <span className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.95rem] font-semibold tracking-wide", TONES[tone])}>{children}</span>;
 }
 
 export function AvailabilityBadge({ available }) {
@@ -118,7 +118,7 @@ export function CheckList({ items, tone = "success", className }) {
   return (
     <ul className={cx("space-y-2.5", className)}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
+        <li key={item} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
           <Check size={15} className={cx("mt-0.5 shrink-0", color)} aria-hidden />
           {item}
         </li>
@@ -132,8 +132,8 @@ export function NumberedSteps({ steps }) {
     <ol className="mt-4 space-y-3">
       {steps.map((step, index) => (
         <li key={step} className="flex gap-3 rounded-xl border border-white/[0.07] p-3.5">
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.7rem] font-semibold text-[#8ffb74]">{index + 1}</span>
-          <p className="text-[0.87rem] leading-relaxed text-[#b7bcb6]">{step}</p>
+          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.95rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+          <p className="text-[1rem] leading-relaxed text-[#b7bcb6]">{step}</p>
         </li>
       ))}
     </ol>
@@ -156,7 +156,7 @@ export function EmptyState({ icon: Icon, title, body, action, className }) {
         </span>
       ) : null}
       <h2 className="text-lg font-semibold text-white">{title}</h2>
-      {body ? <p className="max-w-lg text-[0.9rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
+      {body ? <p className="max-w-lg text-[1.02rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
       {action ? <div className="pt-1">{action}</div> : null}
     </div>
   );

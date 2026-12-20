@@ -291,6 +291,67 @@ describe("admin content and leads", () => {
     }
   });
 
+  test("page sections: add, edit, reorder, duplicate, delete, restore", async () => {
+    const admin = (method, path, body = {}) => owner.agent[method](`/api/admin${path}`).set("origin", ADMIN).send(body);
+    const home = (await owner.agent.get("/api/admin/pages")).body.data.find((page) => page.slug === "home");
+    const load = async () => (await owner.agent.get(`/api/admin/pages/${home._id}`)).body.data.sections;
+    const before = await load();
+
+    const added = await admin("post", `/pages/${home._id}/sections`, { type: "cta", name: "New", heading: { en: "Hi" }, status: "published" });
+    assert.equal(added.status, 201, JSON.stringify(added.body));
+    const id = added.body.data._id;
+    const edited = await admin("put", `/pages/${home._id}/sections/${id}`, { type: "cta", name: "Edited", status: "draft" });
+    assert.equal(edited.body.data.name, "Edited");
+    assert.equal(edited.body.data.heading.en, "Hi", "fields that were not sent are kept");
+    const copy = await admin("post", `/pages/${home._id}/sections/${id}/duplicate`);
+    assert.equal(copy.body.data.name, "Edited (copy)");
+    assert.notEqual(copy.body.data._id, id);
+
+    const order = (await load()).map((section) => section._id).reverse();
+    assert.equal((await admin("put", `/pages/${home._id}/sections-order`, { order })).status, 200);
+    assert.deepEqual((await load()).map((section) => section._id), order);
+    assert.equal((await admin("put", `/pages/${home._id}/sections-order`, { order: order.map(() => order[0]) })).status, 400);
+
+    assert.equal((await admin("delete", `/pages/${home._id}/sections/${id}`)).status, 204);
+    assert.equal((await load()).length, before.length + 1);
+    const versions = (await owner.agent.get(`/api/admin/pages/${home._id}/versions`)).body.data;
+    assert.equal((await admin("post", `/versions/${versions[0]._id}/restore`)).status, 200);
+    assert.ok((await load()).some((section) => section._id === id), "restore brings the deleted section back");
+  });
+
+  test("catalogue search, order, duplicate slug and bad ids", async () => {
+    const list = async (query = "") => (await owner.agent.get(`/api/admin/collections/services?limit=100${query}`)).body;
+    const all = (await list()).items;
+    const found = await list(`&q=${encodeURIComponent(all[0].title.en.slice(0, 8).toUpperCase())}`);
+    assert.ok(found.items.some((item) => item._id === all[0]._id));
+    assert.equal((await owner.agent.get("/api/admin/collections/testimonials?q=a")).status, 200);
+    await owner.agent.post(`/api/admin/collections/services/${all[1]._id}/move`).set("origin", ADMIN).send({ direction: "up" });
+    assert.deepEqual((await list()).items.slice(0, 2).map((item) => item._id), [all[1]._id, all[0]._id]);
+    const empty = { en: "", bn: "" };
+    const clash = await owner.agent.post("/api/admin/collections/services").set("origin", ADMIN).send({ slug: all[0].slug, title: empty, summary: empty, body: empty, features: { en: [], bn: [] } });
+    assert.equal(clash.status, 409);
+    assert.equal((await owner.agent.get("/api/admin/leads/not-an-id")).status, 400);
+  });
+
+  test("leads inbox, dashboard numbers, customer search and 2FA reset", async () => {
+    const leads = (await owner.agent.get("/api/admin/leads?q=AYESHA")).body;
+    assert.equal(leads.total, 1);
+    const changed = await owner.agent.patch(`/api/admin/leads/${leads.items[0]._id}`).set("origin", ADMIN).send({ status: "CONTACTED", note: "Called" });
+    assert.equal(changed.body.data.status, "CONTACTED");
+    assert.equal((await owner.agent.get(`/api/admin/leads/${leads.items[0]._id}`)).body.data.activities.length, 2);
+    const stats = (await owner.agent.get("/api/admin/stats")).body.data;
+    assert.equal(stats.leads.total, 2);
+    assert.equal(stats.leads.byDay.reduce((sum, day) => sum + day.total, 0), 2);
+    assert.deepEqual(stats.leads.byStatus.find((row) => row._id === "CONTACTED"), { _id: "CONTACTED", total: 1 });
+    assert.equal(stats.customers.total, 1);
+    assert.equal((await owner.agent.get("/api/admin/customers?q=BUYER")).body.total, 1);
+    const staff = (await owner.agent.get("/api/admin/team")).body.data.find((member) => member.email === "admin2@example.com");
+    assert.equal(staff.twoFactorEnabled, true);
+    assert.equal((await owner.agent.post(`/api/admin/team/${staff.id}/reset-2fa`).set("origin", ADMIN).send({})).status, 200);
+    assert.equal((await owner.agent.get("/api/admin/team")).body.data.find((member) => member.id === staff.id).twoFactorEnabled, false);
+    assert.equal((await owner.agent.post("/api/admin/media").set("origin", ADMIN).send({ url: "https://example.com/a.png", alt: { en: "A picture" } })).status, 201);
+  });
+
   test("audit log records sensitive actions", async () => {
     const res = await owner.agent.get("/api/admin/audit");
     const actions = new Set(res.body.data.map((entry) => entry.action));

@@ -18,8 +18,8 @@ export function publicRoutes() {
   });
 
   router.get("/content/settings", async (_req, res) => {
-    const { _id, updatedBy, __v, ...settings } = await getSettings();
-    void _id; void updatedBy; void __v;
+    const { _id, updatedBy, ...settings } = await getSettings();
+    void _id; void updatedBy;
     res.json({ data: settings });
   });
   router.get("/content/pages/:slug", async (req, res) => res.json({ data: await getPublicPage(req.params.slug) }));

@@ -45,7 +45,7 @@ export default async function HirePage({ searchParams }) {
       <Band id="request" className="bg-[#070907]">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
-            <h2 className="display-2">{agent ? `Hire ${agent.name}` : "Tell us the job"}</h2>
+            <h2 className="display-2">{agent ? `${agent.availability === "available" ? "Hire" : "Reserve"} ${agent.name}` : "Tell us the job"}</h2>
             <p className="mt-5 text-[1.15rem] leading-relaxed text-[#b9beb8]">We reply within one business day with the right agent, the setup steps and the monthly price.</p>
             {settings.contactEmail ? (
               <a href={`mailto:${settings.contactEmail}`} className="mt-5 inline-block text-[1.1rem] text-[#32fa00] underline-offset-4 hover:underline">

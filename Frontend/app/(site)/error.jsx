@@ -13,7 +13,7 @@ export default function SiteError({ reset }) {
           <AlertTriangle size={22} aria-hidden />
         </span>
         <h1 className="mt-4 text-2xl font-semibold text-white">This page did not load</h1>
-        <p className="mt-3 text-[0.92rem] leading-relaxed text-[#a9b0a7]">Please try again. If it keeps happening, contact us and we will look into it.</p>
+        <p className="mt-3 text-[1.02rem] leading-relaxed text-[#a9b0a7]">Please try again. If it keeps happening, contact us and we will look into it.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => reset()} className="btn btn-primary">
             <RotateCcw size={15} aria-hidden /> Try again

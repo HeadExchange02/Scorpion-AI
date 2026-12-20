@@ -149,7 +149,7 @@ export const AGENT_FIELDS = [
 
 export const SETTINGS_FIELDS = [
   { key: "brandName", label: "Brand name", type: "text", required: true },
-  { key: "accentColor", label: "Accent colour", type: "text", placeholder: "#7c5cff" },
+  { key: "accentColor", label: "Accent colour", type: "text", placeholder: "#4dfd21" },
   { key: "tagline", label: "Tagline", type: "ltext", full: true },
   { type: "heading", label: "Contact" },
   { key: "contactEmail", label: "Contact email", type: "text" },

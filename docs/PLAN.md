@@ -22,15 +22,15 @@ subdomain, with its own session and mandatory MFA.
 | Frontend (public site + customer portal) | Next.js App Router, JavaScript/JSX, Tailwind, HeroUI *or* daisyUI (to confirm), Lucide, Recharts |
 | Admin | Separate Next.js app (JSX), same UI library |
 | Backend | Node.js + Express, REST, Zod validation |
-| Database | MongoDB Atlas + Mongoose |
+| Database | Supabase Postgres (moved from MongoDB Atlas on 2026-12-20) |
 | Auth | Better Auth (two separate instances: customer and admin), 2FA plugin |
 | Agents | n8n workflows, called only by the Backend |
 | MCP | Reserved `MCP/` service (section 7), built later |
-| Hosting | Vercel (Frontend, Admin), Render/Railway/VPS (Backend), MongoDB Atlas |
+| Hosting | Vercel (Frontend, Admin), Render/Railway/VPS (Backend), Supabase (database) |
 
 ```
 scorpion-ai/
-├── Backend/      Express API + Mongoose + Better Auth + n8n service   → api.yourdomain.com
+├── Backend/      Express API + Postgres + Better Auth + n8n service    → api.yourdomain.com
 ├── Frontend/     Public site + customer portal                        → yourdomain.com
 ├── Admin/        Admin panel, separate session, MFA required          → admin.yourdomain.com
 ├── MCP/          Reserved: MCP server (placeholder README only until section 7)
@@ -54,7 +54,7 @@ It can be tested with Postman/curl and a small test suite.
 - Env loading with validation (the app refuses to start if a required secret is missing). Logger, CORS allow-list for the three domains, Helmet, graceful shutdown.
 - `GET /api/health` (checks the database).
 
-### 3.2 Database (Mongoose models)
+### 3.2 Database (models in `Backend/src/models`)
 | Area | Models |
 | --- | --- |
 | CMS | `SiteSettings`, `Page` (with embedded homepage `sections`), `ContentVersion`, `MediaAsset` |
@@ -98,10 +98,10 @@ All of this lives in `services/agents.service.js` and `services/entitlements.ser
 - n8n callback: `POST /api/hooks/n8n/run-complete` (signed) for long-running agents.
 
 ### 3.6 Done when
-- Seed runs on a fresh Atlas database; every endpoint above works.
+- Seed runs on a fresh database; every endpoint above works.
 - Tests pass for the auth, entitlement gate (active / locked / expired / not bought), roles, lead form and CSV export.
 - A dummy n8n workflow can be registered and run through the gate; a locked user gets 403.
-- Backend deployed to Render/Railway with Atlas, plus an API reference in `docs/`.
+- Backend deployed to Render/Railway with Supabase, plus an API reference in `docs/`.
 
 ---
 
@@ -190,7 +190,7 @@ Goal: let customers (and later Maisha) use Scorpion agents from AI assistants li
 ## 8. Open questions (needed before Phase 1 starts)
 
 1. Code location: should I create a new private GitHub repo?
-2. MongoDB: use your existing Atlas cluster (new database), or a new cluster?
+2. Database: decided 2026-12-20, Supabase project `scorpion-ai`.
 3. UI library: HeroUI or daisyUI? → daisyUI for the admin app (Phase 2).
 4. Bangla: separate `/bn/...` addresses for Google, or keep the language cookie? → English-only site for now (2026-12-01).
 5. Payments: manual granting first, or a gateway in the first version?

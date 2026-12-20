@@ -34,7 +34,7 @@ export default async function BlogPage() {
                     )}
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center gap-2 text-[0.72rem] text-[#8c968a]">
+                    <div className="flex items-center gap-2 text-[0.95rem] text-[#8c968a]">
                       {post.publishedAt ? (
                         <>
                           <span>{formatDate(post.publishedAt)}</span>
@@ -44,8 +44,8 @@ export default async function BlogPage() {
                       <span>{readingMinutes(post.body)} min read</span>
                     </div>
                     <h2 className="mt-2.5 text-balance text-lg font-semibold leading-snug text-[#f5f5f4]">{t(post.title)}</h2>
-                    <p className="mt-2 text-[0.88rem] leading-relaxed text-[#a3aaa2]">{t(post.excerpt)}</p>
-                    <p className="mt-4 text-[0.8rem] font-semibold text-[#8ffb74]">Read the note →</p>
+                    <p className="mt-2 text-[1rem] leading-relaxed text-[#a3aaa2]">{t(post.excerpt)}</p>
+                    <p className="mt-4 text-[1rem] font-semibold text-[#8ffb74]">Read the note →</p>
                   </div>
                 </Link>
               </article>

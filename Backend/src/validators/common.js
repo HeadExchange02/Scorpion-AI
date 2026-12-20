@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
 import { z } from "zod";
+import { isValidId } from "../db/model.js";
 
 export const text = (max = 240) => z.string().trim().max(max);
 export const localized = (max = 240) => z.object({ en: text(max).default(""), bn: text(max).default("") });
@@ -23,7 +23,7 @@ export const slug = z
   .max(120)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and dashes.");
 
-export const objectId = z.string().refine((value) => mongoose.isValidObjectId(value), "Invalid id.");
+export const objectId = z.string().refine(isValidId, "Invalid id.");
 export const status = z.enum(["draft", "published"]);
 export const seo = z.object({ title: localized(200).default({ en: "", bn: "" }), description: localized(400).default({ en: "", bn: "" }) });
 export const money = z.object({ amount: z.coerce.number().int().min(0).max(1_000_000_000), currency: z.string().trim().toUpperCase().regex(/^[A-Z]{3,5}$/, "Use a 3 to 5 letter currency code").default("BDT") });

@@ -67,18 +67,18 @@ export default async function AgentsPage() {
             <ol className="mt-5 space-y-4">
               {BUILD_STEPS.map((step, index) => (
                 <li key={step} className="flex gap-3">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.7rem] font-semibold text-[#8ffb74]">{index + 1}</span>
-                  <p className="text-[0.9rem] leading-relaxed text-[#b7bcb6]">{step}</p>
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.95rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+                  <p className="text-[1.02rem] leading-relaxed text-[#b7bcb6]">{step}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div className="card p-6">
             <h3 className="text-[1rem] font-semibold text-white">Our availability policy</h3>
-            <p className="mt-3 text-[0.9rem] leading-relaxed text-[#a9b0a7]">
+            <p className="mt-3 text-[1.02rem] leading-relaxed text-[#a9b0a7]">
               &quot;Coming soon&quot; means the system is still in development and is not for sale. We do not present unbuilt agents as live. Availability is changed only by the owner in the admin panel — never padded with invented numbers.
             </p>
-            <p className="mt-3 text-[0.82rem] leading-relaxed text-[#8c968a]">
+            <p className="mt-3 text-[1rem] leading-relaxed text-[#8c968a]">
               Each customer only gets the agents they have bought. Access is checked on our server on every run, so a locked or expired agent cannot be used.
             </p>
           </div>

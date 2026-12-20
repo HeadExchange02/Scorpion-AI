@@ -40,8 +40,8 @@ function leadFilter({ q, status, includeTest = true }) {
   if (status && LEAD_STATUSES.includes(status)) filter.status = status;
   if (!includeTest) filter.isTest = false;
   if (q) {
-    const pattern = new RegExp(String(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").slice(0, 100), "i");
-    filter.$or = [{ name: pattern }, { email: pattern }, { company: pattern }, { message: pattern }];
+    const match = { $contains: String(q).slice(0, 100) };
+    filter.$or = [{ name: match }, { email: match }, { company: match }, { message: match }];
   }
   return filter;
 }

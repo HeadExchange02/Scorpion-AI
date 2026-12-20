@@ -3,7 +3,7 @@
  * Runs before `npm run dev`.
  * - Stops early with a clear message if dependencies or Backend/.env are missing.
  * - Stops if a port (4000 Backend, 3000 Frontend) is already taken, so neither part silently fails.
- * - Warns (does not stop) if MONGODB_URI still points at a local MongoDB that is not running.
+ * - Warns (does not stop) if DATABASE_URL (Supabase) is not filled in yet.
  */
 import { existsSync, readFileSync } from "node:fs";
 import net from "node:net";
@@ -29,13 +29,6 @@ const portFree = (port) =>
     server.once("listening", () => server.close(() => resolve(true)));
     server.listen(port);
   });
-const canConnect = (host, port) =>
-  new Promise((resolve) => {
-    const socket = net.connect({ host, port, timeout: 1000 });
-    socket.once("connect", () => (socket.destroy(), resolve(true)));
-    socket.once("timeout", () => (socket.destroy(), resolve(false)));
-    socket.once("error", () => resolve(false));
-  });
 
 const busy = [];
 for (const [port, name] of [[4000, "API"], [3000, "website"]]) {
@@ -46,14 +39,11 @@ if (busy.length) {
   process.exit(1);
 }
 
-const uri = readVar(join(root, "Backend", ".env"), "MONGODB_URI");
-const local = uri.match(/^mongodb:\/\/(localhost|127\.0\.0\.1)(?::(\d+))?/);
-if (!uri) {
-  console.warn("\nWarning: MONGODB_URI is empty in Backend/.env. The website will start, but the API cannot.\n");
-} else if (local && !(await canConnect("127.0.0.1", Number(local[2] ?? 27017)))) {
+const databaseUrl = readVar(join(root, "Backend", ".env"), "DATABASE_URL");
+if (!databaseUrl || databaseUrl.includes("[YOUR-PASSWORD]")) {
   console.warn(
-    "\nWarning: MONGODB_URI in Backend/.env points to a local MongoDB that is not running.\n" +
-      "Set it to your Atlas connection string (mongodb+srv://...), then run  npm run migrate  and  npm run seed.\n" +
+    "\nWarning: DATABASE_URL is not filled in yet in Backend/.env.\n" +
+      "Copy it from Supabase > Connect > Session pooler and put your database password in it, then run  npm run seed.\n" +
       "The website will still start; the API waits until you save Backend/.env.\n",
   );
 }

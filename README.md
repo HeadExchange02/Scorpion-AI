@@ -12,7 +12,7 @@ The public website is **English only** (decision 2026-12-01). The database keeps
 app edits the English text and leaves any Bangla text untouched, so Bangla can be added later without a migration.
 
 ```
-Backend/   Express 5 + MongoDB (Mongoose) + Better Auth — REST API          (Phase 1, done)
+Backend/   Express 5 + Supabase Postgres + Better Auth — REST API              (Phase 1, done)
 Frontend/  Next.js public site + customer portal                           (Phase 2 + 3, done)
 Admin/     Next.js admin app on admin.yourdomain.com                          (Phase 2, done)
 MCP/       MCP server, reserved                                               (later)
@@ -25,43 +25,48 @@ Needs Node.js 20.12 or newer. Works on Windows, macOS and Linux.
 
 ```bash
 npm run setup     # installs everything; creates Backend/.env, Frontend/.env.local, Admin/.env.local
-# open Backend/.env: set MONGODB_URI (Atlas), SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
-npm run migrate   # create collections/indexes (versioned migrations)
+# open Backend/.env: set DATABASE_URL (see below), SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
+npm run migrate   # create tables (versioned SQL migrations)
 npm run seed      # site content + first super admin (refuses weak passwords)
 npm run dev       # starts Backend :4000 and Frontend http://localhost:3000 together (nodemon)
 npm run dev:admin # admin app, when you need it: http://localhost:3001
-npm test          # 30 API tests on an in-memory MongoDB
+npm test          # API and database tests on an in-memory Postgres
 npm run build     # production build of the website and the admin app
 ```
 
-`MONGODB_DB=scorpion_ai` on the Atlas cluster.
+`DATABASE_URL`: in [Supabase](https://supabase.com/dashboard), open the `scorpion-ai` project, press **Connect**, choose
+**Session pooler** and copy the address. Replace `[YOUR-PASSWORD]` with the database password (set or reset it in
+**Database Settings**; letters and numbers only avoids encoding problems). It is a secret: only in `Backend/.env`.
 
 `npm run dev` first checks that setup is done and that ports 4000 and 3000 are free, and warns if
-`MONGODB_URI` still points to a local MongoDB that is not running. To start one part only: `npm run dev:api`,
+`DATABASE_URL` is not filled in yet. To start one part only: `npm run dev:api`,
 `npm run dev:web` or `npm run dev:admin`. After `git pull`, run `npm install` (updates every part) and `npm run migrate`.
 Env files (`Backend/.env`, `Frontend/.env.local`, `Admin/.env.local`) are never in git; `npm run setup` makes them from
 the `.env.example` files.
 
 ### Database schema
 
-Full schema (every collection, field, validator and index): [`docs/database/SCHEMA.md`](docs/database/SCHEMA.md).
-To create it directly in Atlas: `mongosh "<Atlas URI>" --file docs/database/create-schema.mongosh.js` (safe to re-run),
-or just run `npm run migrate`, which applies the same validators and indexes. After changing a model: `npm --prefix Backend run schema:export`.
+Every table, column, rule and index: [`docs/database/SCHEMA.md`](docs/database/SCHEMA.md), generated from the migrations
+with `npm run schema:export`.
+
+Only the Backend talks to the database. Every table has row level security on with no policies, and the public Supabase
+keys have no rights, so Supabase's own REST API exposes nothing. The Frontend and Admin need no Supabase key.
 
 ### Database migrations
 
-Schema changes are versioned files in `Backend/migrations/` (each exports `up` and `down`), recorded in the `_migrations` collection.
+Schema changes are numbered SQL files in `Backend/migrations/`, recorded in the `schema_migrations` table. Each runs in
+one transaction. To change the schema, add the next file (for example `0004_add_lead_source.sql`), update the model in
+`Backend/src/models/`, then run `npm test` (it checks that models and tables match) and `npm run schema:export`. Never
+edit a file that has already been applied.
 
 ```bash
-npm run migrate                          # apply pending migrations
-npm run migrate:status                   # applied / pending
-npm run migrate:down                     # roll back the last one
-npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-lead-source.js
-``` In Atlas → Network Access, allow your current IP.
+npm run migrate          # apply pending migrations
+npm run migrate:status   # applied / pending
+```
 
 ## Security model (Phase 1)
 
-- Two separate Better Auth instances: customers (`/api/auth`) and staff (`/api/admin-auth`), different secrets, cookies and collections.
+- Two separate Better Auth instances: customers (`/api/auth`) and staff (`/api/admin-auth`), different secrets, cookies and tables.
 - Staff: invite-only, strong one-time temporary password, forced change on first sign-in, **TOTP 2FA mandatory** (cannot be disabled; only a super admin can reset it), role hierarchy (staff can only manage ranks below them), last-super-admin protection, sessions revoked on disable/role change.
 - Agent runs: every call checks the entitlement in the database (active, started, not expired, not locked) before n8n is called; n8n URLs never reach the browser; requests to n8n and callbacks are HMAC-signed.
 - Rate limits per IP (lead form, auth) and per user (agent runs); trusted client IP only (`TRUST_PROXY_HOPS` / `CLIENT_IP_HEADER`).
@@ -70,7 +75,7 @@ npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-
 
 ## Deploy the API (Render / Railway)
 
-1. Atlas: create database user + allow the host's IPs; connection string → `MONGODB_URI`, `MONGODB_DB=scorpion_ai`.
+1. Supabase: Session pooler address with the database password → `DATABASE_URL`. No IP allow-list is needed.
 2. New web service from this repo, root `Backend`, build `npm ci`, start `npm start`, health check `/api/health`.
 3. Env: everything in `Backend/.env.example` with https URLs, `NODE_ENV=production`, `TRUST_PROXY_HOPS=1`, a 32+ char `N8N_SIGNING_SECRET`.
 4. Run `npm run migrate` then `npm run seed` once (Render shell), sign in to the admin app, set up 2FA.
@@ -108,7 +113,7 @@ npm run migrate:create add-lead-source   # new file: migrations/<timestamp>-add-
   **Re-check with bKash** button for payments that were not confirmed.
 - **Binance (manual)**: see [`docs/payments-binance-uid.md`](docs/payments-binance-uid.md). Set your Binance UID in
   admin **Site settings** and a USDT price on the agent; approve each payment under **Orders**.
-- After pulling: run `npm run migrate` once (adds the orders index for bKash payments and the Binance fields).
+- After pulling: run `npm run migrate` once.
 
 ### Deploy the website and admin app (Vercel or any Node host)
 

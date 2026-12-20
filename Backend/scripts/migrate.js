@@ -1,80 +1,66 @@
 /**
- * Versioned MongoDB migrations (no extra dependency).
- *   npm run migrate              apply all pending migrations (in order)
+ * Versioned SQL migrations (no extra dependency).
+ *   npm run migrate              apply all pending files in migrations/, in order
  *   npm run migrate:status       list applied / pending
- *   npm run migrate:down         roll back the last applied migration
- *   npm run migrate:create name  create migrations/<timestamp>-name.js
- * Each migration exports `up({ db, mongoose })` and `down({ db, mongoose })`.
- * Applied migrations are recorded in the `_migrations` collection.
+ * Each file runs in one transaction: it applies completely or not at all.
+ * Applied files are recorded in public.schema_migrations. To undo something, add a new file;
+ * never edit or delete one that has already been applied.
  */
-import { readdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import mongoose from "mongoose";
+import { readFile, readdir } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 import { connectDatabase, disconnectDatabase } from "../src/config/db.js";
 import { logger } from "../src/config/logger.js";
 
-const DIR = fileURLToPath(new URL("../migrations/", import.meta.url));
-const COLLECTION = "_migrations";
+const DIR = new URL("../migrations/", import.meta.url);
 
-async function listFiles() {
-  return (await readdir(DIR)).filter((file) => /^\d+-[\w-]+\.js$/.test(file)).sort();
-}
+/** Creates the bookkeeping table. Same lock-down as every other table: no access through the public API keys. */
+const SETUP = `
+  create table if not exists public.schema_migrations (name text primary key, applied_at timestamptz not null default now());
+  alter table public.schema_migrations enable row level security;
+`;
 
 export async function status(db) {
-  const applied = new Map((await db.collection(COLLECTION).find().toArray()).map((row) => [row.name, row.appliedAt]));
-  return (await listFiles()).map((name) => ({ name, appliedAt: applied.get(name) ?? null }));
+  await db.query(SETUP);
+  const applied = new Map((await db.query("select name, applied_at from public.schema_migrations")).rows.map((row) => [row.name, row.applied_at]));
+  const files = (await readdir(DIR)).filter((file) => /^\d{4}_\w+\.sql$/.test(file)).sort();
+  return files.map((name) => ({ name, appliedAt: applied.get(name) ?? null }));
 }
 
 export async function up(db) {
   const done = [];
-  for (const item of await status(db)) {
-    if (item.appliedAt) continue;
-    const migration = await import(pathToFileURL(join(DIR, item.name)).href);
-    logger.info(`Applying ${item.name}`);
-    await migration.up({ db, mongoose });
-    await db.collection(COLLECTION).insertOne({ name: item.name, appliedAt: new Date() });
-    done.push(item.name);
+  for (const { name, appliedAt } of await status(db)) {
+    if (appliedAt) continue;
+    logger.info(`Applying ${name}`);
+    const sql = await readFile(new URL(name, DIR), "utf8");
+    const client = await db.connect();
+    try {
+      await client.query("begin");
+      await client.query(sql);
+      await client.query("insert into public.schema_migrations (name) values ($1)", [name]);
+      await client.query("commit");
+    } catch (error) {
+      await client.query("rollback").catch(() => undefined);
+      throw new Error(`${name} failed, nothing from it was applied: ${error.message}`, { cause: error });
+    } finally {
+      client.release();
+    }
+    done.push(name);
   }
   return done;
 }
 
-export async function down(db) {
-  const last = await db.collection(COLLECTION).find().sort({ name: -1 }).limit(1).next();
-  if (!last) return null;
-  const migration = await import(pathToFileURL(join(DIR, last.name)).href);
-  logger.info(`Rolling back ${last.name}`);
-  await migration.down({ db, mongoose });
-  await db.collection(COLLECTION).deleteOne({ name: last.name });
-  return last.name;
-}
-
-async function create(name) {
-  const slug = String(name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  if (!slug) throw new Error("Usage: npm run migrate:create <name>");
-  const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
-  const file = join(DIR, `${stamp}-${slug}.js`);
-  await writeFile(file, `/** ${slug} */\nexport async function up({ db }) {\n  // e.g. await db.collection("leads").updateMany({}, { $set: { newField: null } });\n}\n\nexport async function down({ db }) {\n  // undo what up() did\n}\n`);
-  logger.info(`Created ${file}`);
-}
-
-async function main() {
-  const [command = "up", arg] = process.argv.slice(2);
-  if (command === "create") return create(arg);
+async function main(command = "up") {
   const db = await connectDatabase();
-  if (command === "status") {
-    for (const item of await status(db)) console.log(`${item.appliedAt ? "applied " : "pending "} ${item.name}${item.appliedAt ? `  (${item.appliedAt.toISOString()})` : ""}`);
-  } else if (command === "down") {
-    const name = await down(db);
-    logger.info(name ? `Rolled back ${name}` : "Nothing to roll back.");
-  } else {
+  if (command === "up") {
     const done = await up(db);
-    logger.info(done.length ? `Applied ${done.length} migration(s).` : "Database is up to date.");
-  }
+    logger.info(done.length ? `Applied ${done.length} migration(s)` : "Database is up to date");
+  } else if (command === "status") {
+    for (const item of await status(db)) console.log(`${item.appliedAt ? "applied" : "PENDING"}  ${item.name}`);
+  } else throw new Error(`Unknown command "${command}". Use up or status.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main()
+  main(process.argv[2])
     .catch((err) => {
       logger.error(err.message);
       process.exitCode = 1;

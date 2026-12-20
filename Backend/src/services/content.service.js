@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import { isValidId } from "../db/model.js";
 import { Agent, ContentVersion, Page, SiteSettings, publishedFilter } from "../models/index.js";
 import { badRequest, notFound } from "../utils/http.js";
 import { publicAgent } from "./agents.service.js";
@@ -8,13 +8,16 @@ import { getCollection, titleOf } from "./collections.js";
 /* ---------------------------------- public --------------------------------- */
 
 export async function getSettings() {
-  const settings = await SiteSettings.findOne({ key: "site" }).lean();
-  return settings ?? (await SiteSettings.create({ key: "site" })).toObject();
+  const read = () => SiteSettings.findOne({ key: "site" }).lean();
+  const settings = await read();
+  if (settings) return settings;
+  await SiteSettings.createIfMissing({ key: "site" });
+  return read();
 }
 
 /** Published page with only published + visible sections. */
 export async function getPublicPage(slug) {
-  const page = await Page.findOne({ slug, ...publishedFilter() }).select("-createdBy -updatedBy -deletedAt -__v").lean();
+  const page = await Page.findOne({ slug, ...publishedFilter() }).select("-createdBy -updatedBy -deletedAt").lean();
   if (!page) throw notFound("Page not found.");
   return { ...page, sections: (page.sections ?? []).filter((section) => section.visible && section.status === "published") };
 }
@@ -25,13 +28,13 @@ export async function listPublic(collectionKey, { limit = 100, featured } = {}) 
   const filter = publishedFilter();
   if (featured !== undefined && collectionKey === "portfolio") filter.featured = featured;
   const sort = collectionKey === "posts" ? { publishedAt: -1, createdAt: -1 } : { position: 1, createdAt: 1 };
-  return config.model.find(filter).sort(sort).limit(Math.min(limit, 200)).select("-createdBy -updatedBy -deletedAt -__v").lean();
+  return config.model.find(filter).sort(sort).limit(Math.min(limit, 200)).select("-createdBy -updatedBy -deletedAt").lean();
 }
 
 export async function getPublicItem(collectionKey, slug) {
   const config = getCollection(collectionKey);
   if (!config?.hasSlug) throw notFound("Unknown collection.");
-  const item = await config.model.findOne({ slug, ...publishedFilter() }).select("-createdBy -updatedBy -deletedAt -__v").lean();
+  const item = await config.model.findOne({ slug, ...publishedFilter() }).select("-createdBy -updatedBy -deletedAt").lean();
   if (!item) throw notFound();
   return item;
 }
@@ -68,8 +71,9 @@ export async function adminList(config, { q, status, page = 1, limit = 50 }) {
   const filter = { deletedAt: null };
   if (status === "draft" || status === "published") filter.status = status;
   if (q) {
-    const pattern = new RegExp(String(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
-    filter.$or = [{ slug: pattern }, { [`${config.titleField}.en`]: pattern }, { [config.titleField]: pattern }];
+    const isText = config.model.fields[config.titleField] === "text";
+    const fields = [...(config.hasSlug ? ["slug"] : []), ...(isText ? [config.titleField] : [`${config.titleField}.en`, `${config.titleField}.bn`])];
+    filter.$or = fields.map((field) => ({ [field]: { $contains: q } }));
   }
   const [items, total] = await Promise.all([
     config.model.find(filter).sort({ position: 1, createdAt: 1 }).skip((page - 1) * limit).limit(limit).lean(),
@@ -79,7 +83,7 @@ export async function adminList(config, { q, status, page = 1, limit = 50 }) {
 }
 
 export async function adminGet(config, id) {
-  if (!mongoose.isValidObjectId(id)) throw badRequest("Invalid id.");
+  if (!isValidId(id)) throw badRequest("Invalid id.");
   const doc = await config.model.findOne({ _id: id, deletedAt: null }).lean();
   if (!doc) throw notFound();
   return doc;
@@ -108,8 +112,8 @@ export async function adminSoftDelete(config, key, id, actor) {
 
 export async function adminDuplicate(config, key, id, actor) {
   const source = await adminGet(config, id);
-  const { _id, createdAt, updatedAt, __v, ...rest } = source;
-  void _id; void createdAt; void updatedAt; void __v;
+  const { _id, createdAt, updatedAt, ...rest } = source;
+  void _id; void createdAt; void updatedAt;
   const copy = { ...rest, status: "draft", position: await nextPosition(config.model), createdBy: actor.email, updatedBy: actor.email };
   if (config.hasSlug) copy.slug = `${source.slug}-copy-${Date.now().toString(36)}`;
   const doc = await config.model.create(copy);
@@ -124,21 +128,21 @@ export async function adminMove(model, id, direction) {
   if (index < 0) throw notFound();
   const target = direction === "up" ? index - 1 : index + 1;
   if (target < 0 || target >= items.length) return;
-  // Normalise positions first so equal positions still swap correctly.
-  const ordered = items.map((item, i) => ({ ...item, position: i }));
-  [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
-  await model.bulkWrite(ordered.map((item, i) => ({ updateOne: { filter: { _id: item._id }, update: { position: i } } })));
+  // Rewrites every position, so items that shared a position still swap correctly.
+  const ids = items.map((item) => item._id);
+  [ids[index], ids[target]] = [ids[target], ids[index]];
+  await model.setPositions(ids);
 }
 
 /* ------------------------------ pages & sections --------------------------- */
 
 export async function snapshotPage(page, label, actor) {
-  const doc = page.toObject ? page.toObject() : page;
-  return ContentVersion.create({ entity: "page", entityId: doc._id, label, snapshot: { title: doc.title, intro: doc.intro, body: doc.body, seo: doc.seo, sections: doc.sections }, createdBy: actor?.email ?? null });
+  const { title, intro, body, seo, sections } = page;
+  return ContentVersion.create({ entity: "page", entityId: page._id, label, snapshot: { title, intro, body, seo, sections }, createdBy: actor?.email ?? null });
 }
 
 export async function restorePageVersion(versionId, actor) {
-  if (!mongoose.isValidObjectId(versionId)) throw badRequest("Invalid version.");
+  if (!isValidId(versionId)) throw badRequest("Invalid version.");
   const version = await ContentVersion.findById(versionId).lean();
   if (!version || version.entity !== "page") throw notFound("Version not found.");
   const page = await Page.findOne({ _id: version.entityId, deletedAt: null });

@@ -19,11 +19,11 @@ export default async function PrivacyPage() {
         eyebrow="Legal"
         title={t(page?.title) || "Privacy notice"}
         intro={t(page?.intro)}
-        meta={page?.updatedAt ? <span className="text-[0.78rem] text-[#8c968a]">Last updated {formatDate(page.updatedAt)}</span> : null}
+        meta={page?.updatedAt ? <span className="text-[0.95rem] text-[#8c968a]">Last updated {formatDate(page.updatedAt)}</span> : null}
       />
       <Section>
         {blocks.length > 0 ? <Prose blocks={blocks} className="max-w-3xl" /> : <p className="text-sm text-[#a9b0a7]">This page is being updated.</p>}
-        {settings.contactEmail ? <p className="mt-8 max-w-3xl text-[0.8rem] leading-relaxed text-[#7c877a]">Questions about this page: {settings.contactEmail}</p> : null}
+        {settings.contactEmail ? <p className="mt-8 max-w-3xl text-[1rem] leading-relaxed text-[#7c877a]">Questions about this page: {settings.contactEmail}</p> : null}
       </Section>
     </>
   );

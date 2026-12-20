@@ -61,17 +61,17 @@ export default async function SolutionsPage() {
             <article key={solution.id} id={solution.id} className="card p-6 sm:p-8">
               <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
                 <div>
-                  <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#8ffb74]">
+                  <span className="text-[0.95rem] font-semibold text-[#8ffb74]">
                     0{index + 1} · {solution.label}
                   </span>
                   <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] text-white">{solution.title}</h2>
-                  <p className="mt-3 text-[0.94rem] leading-relaxed text-[#a9b0a7]">{solution.body}</p>
+                  <p className="mt-3 text-[1.02rem] leading-relaxed text-[#a9b0a7]">{solution.body}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {solution.services.map((slug) => {
                       const service = services.find((item) => item.slug === slug);
                       if (!service) return null;
                       return (
-                        <ButtonLink key={slug} href={`/services/${slug}`} variant="secondary" className="!px-3 !py-1.5 !text-[0.78rem]">
+                        <ButtonLink key={slug} href={`/services/${slug}`} variant="secondary" className="!px-3 !py-1.5 !text-[0.95rem]">
                           {t(service.title)}
                         </ButtonLink>
                       );
@@ -80,7 +80,7 @@ export default async function SolutionsPage() {
                 </div>
                 <ul className="space-y-2 self-center">
                   {solution.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-[0.87rem] text-[#c3c8c2]">
+                    <li key={point} className="flex items-start gap-2 text-[1rem] text-[#c3c8c2]">
                       <Check size={15} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
                       {point}
                     </li>

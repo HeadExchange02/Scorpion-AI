@@ -39,16 +39,16 @@ export default async function PortfolioDetailPage({ params }) {
         meta={
           <>
             <WorkKindBadge kind={item.kind} />
-            {item.clientName ? <span className="text-[0.78rem] text-[#9ba399]">{item.clientName}</span> : null}
+            {item.clientName ? <span className="text-[0.95rem] text-[#9ba399]">{item.clientName}</span> : null}
             {(item.tags ?? []).map((tag) => (
-              <span key={tag} className="text-[0.78rem] text-[#9ba399]">
+              <span key={tag} className="text-[0.95rem] text-[#9ba399]">
                 {tag}
               </span>
             ))}
           </>
         }
       >
-        <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#a9b0a7] hover:text-white">
+        <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-[1rem] text-[#a9b0a7] hover:text-white">
           <ArrowLeft size={14} aria-hidden /> All work
         </Link>
       </PageIntro>
@@ -61,15 +61,15 @@ export default async function PortfolioDetailPage({ params }) {
               </div>
             ) : null}
             <h2 className="mt-8 text-xl font-semibold text-white">About this build</h2>
-            {blocks.length > 0 ? <Prose blocks={blocks} className="mt-3" /> : <p className="mt-3 text-[0.96rem] leading-relaxed text-[#b1b7b0]">{t(item.summary)}</p>}
+            {blocks.length > 0 ? <Prose blocks={blocks} className="mt-3" /> : <p className="mt-3 text-[1.05rem] leading-relaxed text-[#b1b7b0]">{t(item.summary)}</p>}
           </div>
           <aside className="space-y-4">
             <div className="card p-5">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">Classification</p>
+              <p className="text-[0.95rem] font-semibold text-[#8c968a]">Classification</p>
               <div className="mt-2">
                 <WorkKindBadge kind={item.kind} />
               </div>
-              <p className="mt-3 text-[0.82rem] leading-relaxed text-[#a3aaa2]">{KIND_NOTE[item.kind] ?? KIND_NOTE.demo}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-[#a3aaa2]">{KIND_NOTE[item.kind] ?? KIND_NOTE.demo}</p>
             </div>
             {item.projectUrl ? (
               <ButtonLink href={item.projectUrl} external variant="secondary" className="w-full">
@@ -78,11 +78,11 @@ export default async function PortfolioDetailPage({ params }) {
             ) : null}
             {others.length > 0 ? (
               <div className="card p-5">
-                <p className="text-[0.8rem] font-semibold text-white">More work</p>
+                <p className="text-[1rem] font-semibold text-white">More work</p>
                 <ul className="mt-3 space-y-2">
                   {others.map((entry) => (
                     <li key={entry._id}>
-                      <Link href={`/portfolio/${entry.slug}`} className="text-[0.85rem] text-[#b7bcb6] hover:text-white">
+                      <Link href={`/portfolio/${entry.slug}`} className="text-[1rem] text-[#b7bcb6] hover:text-white">
                         {t(entry.title)}
                       </Link>
                     </li>

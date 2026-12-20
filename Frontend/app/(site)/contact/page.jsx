@@ -20,6 +20,7 @@ export default async function ContactPage({ searchParams }) {
   const serviceSlug = clean(params?.service);
   const whatsapp = settings.whatsappNumber ? `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, "")}` : null;
   const location = t(settings.location);
+  const hasDirect = Boolean(settings.contactEmail || settings.contactPhone || location || whatsapp || settings.bookingUrl);
 
   return (
     <>
@@ -48,12 +49,13 @@ export default async function ContactPage({ searchParams }) {
             services={services.map((service) => ({ value: service.slug, label: t(service.title) }))}
             agents={agents.map((agent) => ({ value: agent.slug, label: `${agent.name} — ${agent.availability === "available" ? "Available" : "Coming soon"}` }))}
           />
-          <p className="mt-4 text-[0.78rem] leading-relaxed text-[#7c877a]">Submitting the form stores your enquiry in our lead inbox and records your consent. If the notification layer fails, the enquiry is not lost.</p>
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-[#7c877a]">Submitting the form stores your enquiry in our lead inbox and records your consent. If the notification layer fails, the enquiry is not lost.</p>
         </div>
         <aside className="space-y-4">
+          {hasDirect ? (
           <div className="card p-5">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">Direct contact</p>
-            <div className="mt-3 space-y-3 text-[0.88rem]">
+            <p className="text-[0.95rem] font-semibold text-[#8c968a]">Direct contact</p>
+            <div className="mt-3 space-y-3 text-[1rem]">
               {settings.contactEmail ? (
                 <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2.5 text-[#d5d8d4] hover:text-white">
                   <Mail size={15} className="text-[#8ffb74]" aria-hidden />
@@ -88,21 +90,22 @@ export default async function ContactPage({ searchParams }) {
               ) : null}
             </div>
           </div>
+          ) : null}
           <div className="card p-5">
-            <p className="text-[0.8rem] font-semibold text-white">What happens next</p>
+            <p className="text-[1rem] font-semibold text-white">What happens next</p>
             <ol className="mt-3 space-y-2.5">
               {NEXT_STEPS.map((step, index) => (
-                <li key={step} className="flex gap-2.5 text-[0.84rem] leading-relaxed text-[#b7bcb6]">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(77,253,33,0.16)] text-[0.65rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+                <li key={step} className="flex gap-2.5 text-[1rem] leading-relaxed text-[#b7bcb6]">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(77,253,33,0.16)] text-[0.95rem] font-semibold text-[#8ffb74]">{index + 1}</span>
                   {step}
                 </li>
               ))}
             </ol>
           </div>
           <div className="card p-5">
-            <p className="text-[0.8rem] font-semibold text-white">Privacy</p>
-            <p className="mt-2 text-[0.8rem] leading-relaxed text-[#9ba399]">Your details are used to reply to your enquiry and prevent spam. Full detail is in the privacy notice.</p>
-            <a href="/privacy" className="mt-2 inline-block text-[0.8rem] font-medium text-[#8ffb74] hover:text-white">
+            <p className="text-[1rem] font-semibold text-white">Privacy</p>
+            <p className="mt-2 text-[1rem] leading-relaxed text-[#9ba399]">Your details are used to reply to your enquiry and prevent spam. Full detail is in the privacy notice.</p>
+            <a href="/privacy" className="mt-2 inline-block text-[1rem] font-medium text-[#8ffb74] hover:text-white">
               Read the privacy notice
             </a>
           </div>

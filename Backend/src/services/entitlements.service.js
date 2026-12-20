@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import { isValidId } from "../db/model.js";
 import { Agent, Entitlement, EntitlementEvent } from "../models/index.js";
 import { badRequest, notFound } from "../utils/http.js";
 import { audit } from "./audit.service.js";
@@ -64,7 +64,7 @@ function toDate(value, field) {
 
 /** Grant (or re-activate) access. Re-granting a locked/revoked entitlement makes it active again. */
 export async function grantAccess({ userId, agentId, startsAt, expiresAt, durationDays, source = "admin", orderId = null, note = "", actor }) {
-  if (!mongoose.isValidObjectId(agentId)) throw badRequest("Invalid agent.");
+  if (!isValidId(agentId)) throw badRequest("Invalid agent.");
   const agent = await Agent.findOne({ _id: agentId, deletedAt: null }).lean();
   if (!agent) throw notFound("Agent not found.");
   const start = toDate(startsAt, "start date") ?? new Date();
@@ -74,15 +74,14 @@ export async function grantAccess({ userId, agentId, startsAt, expiresAt, durati
 
   const existing = await Entitlement.findOne({ userId: String(userId), agentId });
   const before = snapshot(existing);
-  const entitlement = existing ?? new Entitlement({ userId: String(userId), agentId });
-  entitlement.set({ status: "active", startsAt: start, expiresAt: end ?? null, source, orderId, note, lockedReason: "", grantedBy: actor?.email ?? null, expiryNotifiedAt: null });
-  await entitlement.save();
+  const grant = { status: "active", startsAt: start, expiresAt: end ?? null, source, orderId, note, lockedReason: "", grantedBy: actor?.email ?? null, expiryNotifiedAt: null };
+  const entitlement = existing ? await existing.set(grant).save() : await Entitlement.create({ userId: String(userId), agentId, ...grant });
   await record(entitlement, "grant", before, { actor, reason: note });
   return entitlement;
 }
 
 async function load(entitlementId) {
-  if (!mongoose.isValidObjectId(entitlementId)) throw badRequest("Invalid access record.");
+  if (!isValidId(entitlementId)) throw badRequest("Invalid access record.");
   const entitlement = await Entitlement.findById(entitlementId);
   if (!entitlement) throw notFound("Access record not found.");
   return entitlement;
@@ -143,7 +142,7 @@ export async function lockAllForAgent(agentId, { reason = "", actor }) {
 
 /** Customer view: every agent the user has a record for, with its effective state. */
 export async function listForUser(userId, now = new Date()) {
-  const items = await Entitlement.find({ userId: String(userId), status: { $ne: "revoked" } }).populate({ path: "agentId", select: "slug name tagline icon imageUrl runMode availability status inputSchema price billing deletedAt" }).sort({ createdAt: -1 }).lean();
+  const items = await Entitlement.find({ userId: String(userId), status: { $ne: "revoked" } }).populate({ path: "agentId", model: Agent, select: "slug name tagline icon imageUrl runMode availability status inputSchema price billing deletedAt" }).sort({ createdAt: -1 }).lean();
   return items
     .filter((item) => item.agentId && !item.agentId.deletedAt)
     .map((item) => ({
