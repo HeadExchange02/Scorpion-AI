@@ -1,0 +1,594 @@
+{
+ "services": [
+  {
+   "_id": "ai-agent-development",
+   "slug": "ai-agent-development",
+   "title": {
+    "en": "AI agent development"
+   },
+   "summary": {
+    "en": "One carefully scoped agent with the tools, guardrails and logs your team can trust."
+   },
+   "body": {
+    "en": "We define the job, connect the tools it may use, set the boundaries, and build an approval path for anything sensitive. Delivered in staging, tested against real examples, then launched with monitoring."
+   },
+   "features": {
+    "en": [
+     "Agent brief and boundaries",
+     "Tool and data connections",
+     "Test log with failure cases",
+     "Monitoring and escalation rules"
+    ]
+   },
+   "icon": "bot",
+   "startingPrice": {
+    "amount": 69000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "ai-automation",
+   "slug": "ai-automation",
+   "title": {
+    "en": "AI automation"
+   },
+   "summary": {
+    "en": "Turn a repetitive process into a monitored workflow with a clear owner."
+   },
+   "body": {
+    "en": "A workflow audit, then one workflow rebuilt end-to-end: triggers, enrichment, approvals, retries and alerting. Documented so any teammate can run it."
+   },
+   "features": {
+    "en": [
+     "Automation audit and priorities",
+     "One production workflow",
+     "Failure alerts and retries",
+     "Runbook and handover"
+    ]
+   },
+   "icon": "workflow",
+   "startingPrice": {
+    "amount": 49000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "lead-generation",
+   "slug": "lead-generation",
+   "title": {
+    "en": "Lead generation"
+   },
+   "summary": {
+    "en": "A researched, qualified prospect list with a first-touch sequence you control."
+   },
+   "body": {
+    "en": "We define your ideal customer, build a repeatable research workflow, enrich and de-duplicate the list, and draft outreach for your approval. No scraped spam blasts."
+   },
+   "features": {
+    "en": [
+     "ICP definition",
+     "Enriched prospect list",
+     "Outreach drafts",
+     "Reply handling rules"
+    ]
+   },
+   "icon": "target",
+   "startingPrice": {
+    "amount": 39000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "sales-automation",
+   "slug": "sales-automation",
+   "title": {
+    "en": "Sales automation"
+   },
+   "summary": {
+    "en": "Faster follow-up, cleaner pipeline and reminders your reps actually act on."
+   },
+   "body": {
+    "en": "Pipeline stages, automatic follow-ups, proposal reminders and a weekly digest built on your CRM — not a parallel spreadsheet."
+   },
+   "features": {
+    "en": [
+     "CRM pipeline design",
+     "Follow-up sequences",
+     "Proposal reminders",
+     "Weekly sales digest"
+    ]
+   },
+   "icon": "trending-up",
+   "startingPrice": {
+    "amount": 45000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "customer-support",
+   "slug": "customer-support",
+   "title": {
+    "en": "Customer support agents"
+   },
+   "summary": {
+    "en": "Answers grounded in your own documents, with escalation when confidence drops."
+   },
+   "body": {
+    "en": "We prepare your knowledge base, set tone and refusal rules, connect the helpdesk, and review transcripts weekly until quality is stable."
+   },
+   "features": {
+    "en": [
+     "Knowledge base clean-up",
+     "Helpdesk integration",
+     "Tone and refusal policy",
+     "Weekly transcript review"
+    ]
+   },
+   "icon": "headset",
+   "startingPrice": {
+    "amount": 59000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "ai-websites",
+   "slug": "ai-websites",
+   "title": {
+    "en": "AI-ready websites"
+   },
+   "summary": {
+    "en": "A fast, accessible, editable site that can grow into a product surface."
+   },
+   "body": {
+    "en": "Designed mobile-first, with a private admin for your team, structured data, honest performance budgets and a content model built to grow with your business."
+   },
+   "features": {
+    "en": [
+     "Design system and theme",
+     "Private admin panel",
+     "SEO and analytics setup",
+     "Editor guide"
+    ]
+   },
+   "icon": "monitor-smartphone",
+   "startingPrice": {
+    "amount": 89000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "content-systems",
+   "slug": "content-systems",
+   "title": {
+    "en": "Content systems"
+   },
+   "summary": {
+    "en": "A publishing rhythm with drafts, review and your voice — not filler output."
+   },
+   "body": {
+    "en": "Topic inputs from real customer questions, an outline workflow, brand voice rules, human review, and a calendar that survives busy weeks."
+   },
+   "features": {
+    "en": [
+     "Voice and style rules",
+     "Brief-to-draft workflow",
+     "Review checklist",
+     "Publishing calendar"
+    ]
+   },
+   "icon": "pen-line",
+   "startingPrice": {
+    "amount": 35000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "workflow-automation",
+   "slug": "workflow-automation",
+   "title": {
+    "en": "Workflow automation"
+   },
+   "summary": {
+    "en": "Connect the tools you already own so data stops being copied by hand."
+   },
+   "body": {
+    "en": "We map the process, remove dead steps, automate the hand-offs and add alerts so a broken step tells you before a customer does."
+   },
+   "features": {
+    "en": [
+     "Process map",
+     "Integrated tools",
+     "Error alerting",
+     "SOP documentation"
+    ]
+   },
+   "icon": "git-branch",
+   "startingPrice": {
+    "amount": 42000,
+    "currency": "USD"
+   }
+  },
+  {
+   "_id": "crm-automation",
+   "slug": "crm-automation",
+   "title": {
+    "en": "CRM automation"
+   },
+   "summary": {
+    "en": "A CRM your team will actually use, with automation that removes admin."
+   },
+   "body": {
+    "en": "Fields and stages that match how you sell, automatic activity logging, lead routing, hygiene checks and a dashboard the owner can read in a minute."
+   },
+   "features": {
+    "en": [
+     "Field and stage design",
+     "Lead routing rules",
+     "Data hygiene checks",
+     "Owner dashboard"
+    ]
+   },
+   "icon": "database",
+   "startingPrice": {
+    "amount": 45000,
+    "currency": "USD"
+   }
+  }
+ ],
+ "agents": [
+  {
+   "id": "scorpion-core",
+   "slug": "scorpion-core",
+   "name": "Scorpion Core",
+   "tagline": {
+    "en": "The control layer for your agents and workflows."
+   },
+   "description": {
+    "en": "Core is the agent we run our own studio on: it triages inbound enquiries, drafts replies, records consent, routes leads and keeps the audit trail. It is available to build for your business now, configured around your tools and approval rules."
+   },
+   "capabilities": {
+    "en": [
+     "Triage and qualify inbound enquiries",
+     "Draft replies for human approval",
+     "Route leads into your CRM",
+     "Keep an audit trail of every action"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "available",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "sales-agent",
+   "slug": "sales-agent",
+   "name": "Sales Agent",
+   "tagline": {
+    "en": "Keeps every deal moving between calls."
+   },
+   "description": {
+    "en": "In development. Designed to update pipeline stages, draft follow-ups, flag stalled deals and prepare a short brief before each meeting — always with a rep approving outbound messages."
+   },
+   "capabilities": {
+    "en": [
+     "Pipeline hygiene and stage updates",
+     "Follow-up drafts",
+     "Stalled-deal alerts",
+     "Pre-meeting briefs"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "support-agent",
+   "slug": "support-agent",
+   "name": "Support Agent",
+   "tagline": {
+    "en": "Answers from your knowledge, escalates when unsure."
+   },
+   "description": {
+    "en": "In development. Reads approved help content, answers common questions with citations, respects refund and privacy boundaries, and opens a human ticket when confidence is low."
+   },
+   "capabilities": {
+    "en": [
+     "Grounded answers with sources",
+     "Human handoff rules",
+     "Ticket creation",
+     "Tone and refusal policy"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "lead-generation-agent",
+   "slug": "lead-generation-agent",
+   "name": "Lead Generation Agent",
+   "tagline": {
+    "en": "Researches prospects that actually fit."
+   },
+   "description": {
+    "en": "In development. Builds a target list from your ideal-customer rules, enriches and de-duplicates it, then drafts first-touch messages for your approval."
+   },
+   "capabilities": {
+    "en": [
+     "ICP-driven research",
+     "Enrichment and de-duplication",
+     "Outreach drafts",
+     "Compliance checks"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "marketing-agent",
+   "slug": "marketing-agent",
+   "name": "Marketing Agent",
+   "tagline": {
+    "en": "Plans campaigns and reports what moved."
+   },
+   "description": {
+    "en": "In development. Turns product updates into campaign drafts, keeps a channel calendar, and reports results against the numbers you define."
+   },
+   "capabilities": {
+    "en": [
+     "Campaign briefs",
+     "Channel calendar",
+     "Creative draft variants",
+     "Result reporting"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "content-agent",
+   "slug": "content-agent",
+   "name": "Content Agent",
+   "tagline": {
+    "en": "Drafts in your voice, never publishes unreviewed."
+   },
+   "description": {
+    "en": "In development. Produces outlines and draft articles from real customer questions, follows your style rules, and hands everything to a human editor."
+   },
+   "capabilities": {
+    "en": [
+     "Brief and outline generation",
+     "Style-guide adherence",
+     "Internal-link suggestions",
+     "Editor handover"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "operations-agent",
+   "slug": "operations-agent",
+   "name": "Operations Agent",
+   "tagline": {
+    "en": "Removes manual hand-offs between tools."
+   },
+   "description": {
+    "en": "In development. Watches the workflows you define, syncs records, raises alerts when a step breaks, and produces a weekly operations summary."
+   },
+   "capabilities": {
+    "en": [
+     "Tool-to-tool sync",
+     "Failure alerting",
+     "Approval routing",
+     "Weekly operations summary"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "analytics-agent",
+   "slug": "analytics-agent",
+   "name": "Analytics Agent",
+   "tagline": {
+    "en": "Answers business questions from live data."
+   },
+   "description": {
+    "en": "In development. Answers plain-language questions with the source of every number, and sends a Monday digest on the metrics you actually use."
+   },
+   "capabilities": {
+    "en": [
+     "Plain-language questions",
+     "Source-cited answers",
+     "Scheduled digests",
+     "Anomaly alerts"
+    ]
+   },
+   "useCases": {
+    "en": []
+   },
+   "availability": "coming_soon",
+   "billing": "month",
+   "price": {
+    "amount": 0,
+    "currency": "USD"
+   }
+  }
+ ],
+ "portfolio": [
+  {
+   "_id": "scorpion-ai-website-cms",
+   "slug": "scorpion-ai-website-cms",
+   "title": {
+    "en": "Scorpion AI website & private CMS"
+   },
+   "summary": {
+    "en": "A bilingual marketing site with a staff-only admin for pages, sections, catalogue, leads and publishing. This is the site you are reading."
+   },
+   "body": {
+    "en": "Internal build. Next.js App Router, Express, MongoDB, role-based admin, draft/publish workflow, lead inbox with CSV export, section ordering and an audit log. No client metrics are claimed because this is our own property."
+   },
+   "kind": "internal",
+   "tags": [
+    "Website & CMS"
+   ],
+   "imageUrl": ""
+  },
+  {
+   "_id": "lead-inbox-notification-workflow",
+   "slug": "lead-inbox-notification-workflow",
+   "title": {
+    "en": "Lead inbox & notification workflow"
+   },
+   "summary": {
+    "en": "Validated enquiry intake with consent, spam controls, rate limiting and an optional webhook hand-off that never blocks the visitor."
+   },
+   "body": {
+    "en": "Demo of the intake pattern we deploy for clients: server-side validation, honeypot and time trap, hashed IP rate limit, consent record, notification delivery status stored per lead, and a fallback so the site works when n8n is down."
+   },
+   "kind": "demo",
+   "tags": [
+    "Automation"
+   ],
+   "imageUrl": ""
+  },
+  {
+   "_id": "entitlement-ready-agent-model",
+   "slug": "entitlement-ready-agent-model",
+   "title": {
+    "en": "Entitlement-ready agent data model"
+   },
+   "summary": {
+    "en": "Agents are modelled as first-class records with stable IDs, slugs and price references so per-customer access control works without a rebuild."
+   },
+   "body": {
+    "en": "Architecture note, not a product demo. Each agent carries availability, status and price, and every customer has an access record that admin can lock, unlock or expire at any time. The server checks it on every run."
+   },
+   "kind": "internal",
+   "tags": [
+    "Architecture"
+   ],
+   "imageUrl": ""
+  }
+ ],
+ "faqs": [
+  {
+   "_id": "faq-0",
+   "question": {
+    "en": "What exactly does Scorpion AI do?"
+   },
+   "answer": {
+    "en": "We design, build and manage AI agents, automation workflows and the digital systems around them — mostly for lead handling, sales follow-up, customer support and internal operations."
+   }
+  },
+  {
+   "_id": "faq-1",
+   "question": {
+    "en": "Which agents are available today?"
+   },
+   "answer": {
+    "en": "Only Scorpion Core is available for new builds. Every other agent is marked \"coming soon\" on its card and detail page. Availability is updated in the admin, never guessed."
+   }
+  },
+  {
+   "_id": "faq-2",
+   "question": {
+    "en": "How do you price a project?"
+   },
+   "answer": {
+    "en": "Published prices are indicative starting points. After a free 30-minute scoping call you receive a written scope with a fixed price or a clear monthly rate, and what is out of scope."
+   }
+  },
+  {
+   "_id": "faq-3",
+   "question": {
+    "en": "Do you work in Bangla and English?"
+   },
+   "answer": {
+    "en": "Yes. We work in Bangla and English, and agents can be configured for Bangla, English or mixed conversations with an escalation path when language confidence drops."
+   }
+  },
+  {
+   "_id": "faq-4",
+   "question": {
+    "en": "Who owns the accounts and the data?"
+   },
+   "answer": {
+    "en": "You do. Tools, databases and API keys are created under your organisation wherever possible, and the handover includes documentation so you are not locked in."
+   }
+  },
+  {
+   "_id": "faq-5",
+   "question": {
+    "en": "How long does the first build take?"
+   },
+   "answer": {
+    "en": "A single well-scoped agent or workflow is typically 1–3 weeks from signed scope to staging review, depending on integrations and your review speed. We confirm dates in writing before starting."
+   }
+  },
+  {
+   "_id": "faq-6",
+   "question": {
+    "en": "Can it work if our notification tool is down?"
+   },
+   "answer": {
+    "en": "Yes. Enquiries are saved to the database first and always appear in the admin inbox. Webhook or email notification is a bonus layer, and failures are recorded rather than shown to the visitor."
+   }
+  },
+  {
+   "_id": "faq-7",
+   "question": {
+    "en": "What about my customers' privacy?"
+   },
+   "answer": {
+    "en": "Agents only receive the data they need, access is logged, and we set retention rules with you. We do not publish client data or use it to train third-party public models without written approval."
+   }
+  }
+ ]
+}

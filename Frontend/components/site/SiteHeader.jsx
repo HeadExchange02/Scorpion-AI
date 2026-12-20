@@ -4,31 +4,24 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { t } from "@/lib/format";
 
 export const NAV_LINKS = [
-  { href: "/agents", label: "AI Agents" },
-  { href: "/solutions", label: "Solutions" },
-  { href: "/services", label: "Services" },
-  { href: "/how-it-works", label: "How it works" },
+  { href: "/services", label: "Our services" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/blog", label: "Insights" },
-  { href: "/about", label: "About" },
+  { href: "/hire#plans", label: "Plans" },
 ];
 
 export function SiteHeader({ settings }) {
   const announcement = settings.announcementEnabled ? t(settings.announcement) : "";
   return (
-    <div className="sticky top-0 z-50">
-      {announcement ? (
-        <div className="border-b border-[rgba(124,92,255,0.24)] bg-[rgba(124,92,255,0.12)] px-4 py-2 text-center text-[0.76rem] text-[#d6ccff]">{announcement}</div>
-      ) : null}
-      <header className="relative border-b border-white/[0.07] bg-[#05070f]/85 backdrop-blur-xl">
-        <Container className="flex h-[4.25rem] items-center justify-between gap-4">
+    <>
+      {announcement ? <p className="bg-[#32fa00] px-4 py-2 text-center text-[1rem] text-black">{announcement}</p> : null}
+      <header className="site-header">
+        <Container className="flex h-[4.5rem] items-center justify-between gap-6">
           <Link href="/" aria-label={`${settings.brandName} home`} className="shrink-0">
-            <Logo />
+            <Logo className="h-9" />
           </Link>
-          <SiteNav links={NAV_LINKS} ctaLabel="Build Your AI System" />
+          <SiteNav links={NAV_LINKS} ctaLabel="Hire an agent" />
         </Container>
       </header>
-    </div>
+    </>
   );
 }

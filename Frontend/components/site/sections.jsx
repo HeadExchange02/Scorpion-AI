@@ -25,11 +25,11 @@ export async function SectionRenderer({ section, settings }) {
               const Icon = icons[index % icons.length];
               return (
                 <article key={`${t(item.title)}-${index}`} className="card card-hover p-5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#a48cff]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#8ffb74]">
                     <Icon size={16} aria-hidden />
                   </span>
-                  <h3 className="mt-3.5 text-[0.98rem] font-semibold text-[#eef2f8]">{t(item.title)}</h3>
-                  <p className="mt-2 text-[0.86rem] leading-relaxed text-[#94a3b8]">{t(item.body)}</p>
+                  <h3 className="mt-3.5 text-[0.98rem] font-semibold text-[#f3f4f2]">{t(item.title)}</h3>
+                  <p className="mt-2 text-[0.86rem] leading-relaxed text-[#a3aaa2]">{t(item.body)}</p>
                 </article>
               );
             })}
@@ -58,7 +58,7 @@ export async function SectionRenderer({ section, settings }) {
       if (agents.length === 0) return null;
       const note = t(section.note);
       return (
-        <Section id="agents" className="bg-[rgba(7,11,26,0.55)]">
+        <Section id="agents" className="bg-[rgba(10,11,10,0.55)]">
           <SectionHeading {...heading(section)} action={<ArrowLink href="/agents">See the full team</ArrowLink>} />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {agents.slice(0, 8).map((agent, index) => (
@@ -66,7 +66,7 @@ export async function SectionRenderer({ section, settings }) {
             ))}
           </div>
           {note ? (
-            <p className="mt-5 flex items-start gap-2 text-[0.78rem] leading-relaxed text-[#7d8ca3]">
+            <p className="mt-5 flex items-start gap-2 text-[0.78rem] leading-relaxed text-[#8c968a]">
               <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
               {note}
             </p>
@@ -82,13 +82,13 @@ export async function SectionRenderer({ section, settings }) {
           <SectionHeading {...heading(section)} />
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
-              <article key={`${t(step.title)}-${index}`} className="relative rounded-2xl border border-white/[0.09] bg-[rgba(9,13,28,0.6)] p-5">
+              <article key={`${t(step.title)}-${index}`} className="relative rounded-2xl border border-white/[0.09] bg-[rgba(11,12,11,0.6)] p-5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(124,92,255,0.16)] text-[0.8rem] font-semibold text-[#c9bcff]">{index + 1}</span>
-                  {index < steps.length - 1 ? <ArrowRight size={15} className="text-[#3f4b60]" aria-hidden /> : null}
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(77,253,33,0.16)] text-[0.8rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+                  {index < steps.length - 1 ? <ArrowRight size={15} className="text-[#4d534c]" aria-hidden /> : null}
                 </div>
-                <h3 className="mt-3.5 text-[0.95rem] font-semibold text-[#eef2f8]">{t(step.title)}</h3>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-[#93a1b5]">{t(step.body)}</p>
+                <h3 className="mt-3.5 text-[0.95rem] font-semibold text-[#f3f4f2]">{t(step.title)}</h3>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-[#a1a99f]">{t(step.body)}</p>
               </article>
             ))}
           </div>
@@ -104,7 +104,7 @@ export async function SectionRenderer({ section, settings }) {
       const work = await getPortfolioItems();
       if (work.length === 0) return null;
       return (
-        <Section id="work" className="bg-[rgba(7,11,26,0.55)]">
+        <Section id="work" className="bg-[rgba(10,11,10,0.55)]">
           <SectionHeading {...heading(section)} action={<ArrowLink href="/portfolio">All work</ArrowLink>} />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {work.slice(0, 3).map((item) => (
@@ -126,7 +126,7 @@ export async function SectionRenderer({ section, settings }) {
               <article key={study._id} className="card p-5">
                 <Badge tone="violet">{study.clientName || "Client"}</Badge>
                 <h3 className="mt-3 text-[1rem] font-semibold text-white">{t(study.title)}</h3>
-                <p className="mt-2 text-[0.86rem] leading-relaxed text-[#94a3b8]">{t(study.challenge)}</p>
+                <p className="mt-2 text-[0.86rem] leading-relaxed text-[#a3aaa2]">{t(study.challenge)}</p>
               </article>
             ))}
           </div>
@@ -143,8 +143,8 @@ export async function SectionRenderer({ section, settings }) {
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {quotes.map((item) => (
               <figure key={item._id} className="card p-5">
-                <blockquote className="text-[0.92rem] leading-relaxed text-[#d7dee9]">“{t(item.quote)}”</blockquote>
-                <figcaption className="mt-4 text-[0.78rem] text-[#8b9ab1]">{[item.author, t(item.role), item.company].filter(Boolean).join(" · ")}</figcaption>
+                <blockquote className="text-[0.92rem] leading-relaxed text-[#dfe2de]">“{t(item.quote)}”</blockquote>
+                <figcaption className="mt-4 text-[0.78rem] text-[#9ba399]">{[item.author, t(item.role), item.company].filter(Boolean).join(" · ")}</figcaption>
               </figure>
             ))}
           </div>
@@ -164,7 +164,7 @@ export async function SectionRenderer({ section, settings }) {
               <PricingCard key={plan._id} plan={plan} />
             ))}
           </div>
-          {pricingNote ? <p className="mt-5 max-w-3xl text-[0.78rem] leading-relaxed text-[#7d8ca3]">{pricingNote}</p> : null}
+          {pricingNote ? <p className="mt-5 max-w-3xl text-[0.78rem] leading-relaxed text-[#8c968a]">{pricingNote}</p> : null}
         </Section>
       );
     }
@@ -189,13 +189,13 @@ export async function SectionRenderer({ section, settings }) {
       const eyebrow = t(section.eyebrow);
       return (
         <Section className="pb-20">
-          <div className="card relative overflow-hidden border-[rgba(164,140,255,0.28)] p-7 sm:p-10">
+          <div className="card relative overflow-hidden border-[rgba(143,251,116,0.28)] p-7 sm:p-10">
             <div aria-hidden className="circuit-grid absolute inset-0 opacity-60" />
-            <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[rgba(124,92,255,0.24)] blur-3xl" />
+            <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[rgba(77,253,33,0.24)] blur-3xl" />
             <div className="relative max-w-2xl">
-              {eyebrow ? <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#b7a8ff]">{eyebrow}</span> : null}
+              {eyebrow ? <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#8ffb74]">{eyebrow}</span> : null}
               <h2 className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[2.6rem]">{t(section.heading)}</h2>
-              <p className="mt-4 text-[0.95rem] leading-relaxed text-[#a9b6c9]">{t(section.body)}</p>
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-[#b7bcb6]">{t(section.body)}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href={section.primaryCta?.href || "/contact"}>{t(section.primaryCta?.label) || "Start a conversation"}</ButtonLink>
                 <ButtonLink href={booking} variant="secondary">
@@ -225,10 +225,10 @@ export async function SectionRenderer({ section, settings }) {
               {list.length > 0 ? (
                 <ul className="mt-5 space-y-2">
                   {list.map((item, index) => (
-                    <li key={`${t(item.title)}-${index}`} className="flex items-start gap-2 text-[0.88rem] text-[#a9b6c9]">
-                      <Sparkles size={14} className="mt-0.5 shrink-0 text-[#a48cff]" aria-hidden />
+                    <li key={`${t(item.title)}-${index}`} className="flex items-start gap-2 text-[0.88rem] text-[#b7bcb6]">
+                      <Sparkles size={14} className="mt-0.5 shrink-0 text-[#8ffb74]" aria-hidden />
                       <span>
-                        {t(item.title) ? <strong className="font-semibold text-[#e6ebf4]">{t(item.title)} </strong> : null}
+                        {t(item.title) ? <strong className="font-semibold text-[#eceeec]">{t(item.title)} </strong> : null}
                         {t(item.body)}
                       </span>
                     </li>
@@ -261,11 +261,11 @@ export function TrustStrip() {
     { icon: Layers, label: "You own the accounts" },
   ];
   return (
-    <div className="border-y border-white/[0.06] bg-[rgba(7,11,26,0.45)]">
+    <div className="border-y border-white/[0.06] bg-[rgba(10,11,10,0.45)]">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         {strip.map((item) => (
-          <div key={item.label} className="flex items-center gap-2 text-[0.76rem] text-[#8b9ab1]">
-            <item.icon size={14} className="text-[#7c5cff]" aria-hidden />
+          <div key={item.label} className="flex items-center gap-2 text-[0.76rem] text-[#9ba399]">
+            <item.icon size={14} className="text-[#4dfd21]" aria-hidden />
             {item.label}
           </div>
         ))}

@@ -26,6 +26,13 @@ const nextConfig = {
       { source: "/api/payments/:path*", destination: `${api}/api/payments/:path*` },
     ];
   },
+  async redirects() {
+    // Folded into /hire in the redesign. Temporary (307), so these pages can come back.
+    return [
+      { source: "/agents", destination: "/hire", permanent: false },
+      { source: "/pricing", destination: "/hire#plans", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

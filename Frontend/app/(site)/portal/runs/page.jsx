@@ -23,7 +23,7 @@ export default async function RunsPage({ searchParams }) {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">Run history</h1>
-      <p className="mt-2 text-[0.92rem] text-[#9aa8bd]">Your last 50 agent runs.</p>
+      <p className="mt-2 text-[0.92rem] text-[#a9b0a7]">Your last 50 agent runs.</p>
 
       {selected?.data ? (
         <section className="card mt-6 p-5">
@@ -31,7 +31,7 @@ export default async function RunsPage({ searchParams }) {
             <h2 className="font-semibold text-white">
               {selected.data.agentSlug} · {when(selected.data.createdAt)}
             </h2>
-            <Link href="/portal/runs" className="text-[0.8rem] text-[#9aa8bd] hover:text-white">
+            <Link href="/portal/runs" className="text-[0.8rem] text-[#a9b0a7] hover:text-white">
               Close
             </Link>
           </div>
@@ -45,7 +45,7 @@ export default async function RunsPage({ searchParams }) {
       {runs.length > 0 ? (
         <div className="card mt-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] text-left text-[0.86rem]">
-            <thead className="border-b border-white/[0.07] text-[0.74rem] uppercase tracking-wide text-[#7d8ca3]">
+            <thead className="border-b border-white/[0.07] text-[0.74rem] uppercase tracking-wide text-[#8c968a]">
               <tr>
                 <th className="px-4 py-3 font-semibold">When</th>
                 <th className="px-4 py-3 font-semibold">Agent</th>
@@ -59,16 +59,16 @@ export default async function RunsPage({ searchParams }) {
                 const [label, tone] = STATUS[run.status] ?? [run.status, "muted"];
                 return (
                   <tr key={run._id} className="border-b border-white/[0.05] last:border-0">
-                    <td className="px-4 py-3 text-[#cbd5e1]">{when(run.createdAt)}</td>
-                    <td className="px-4 py-3 text-[#cbd5e1]">{run.agentSlug}</td>
+                    <td className="px-4 py-3 text-[#d5d8d4]">{when(run.createdAt)}</td>
+                    <td className="px-4 py-3 text-[#d5d8d4]">{run.agentSlug}</td>
                     <td className="px-4 py-3">
                       <Badge tone={tone}>{label}</Badge>
-                      {run.status === "denied" && DENIED[run.error] ? <span className="ml-2 text-[0.76rem] text-[#93a1b5]">{DENIED[run.error]}</span> : null}
+                      {run.status === "denied" && DENIED[run.error] ? <span className="ml-2 text-[0.76rem] text-[#a1a99f]">{DENIED[run.error]}</span> : null}
                     </td>
-                    <td className="px-4 py-3 text-[#93a1b5]">{run.durationMs ? `${(run.durationMs / 1000).toFixed(1)} s` : "—"}</td>
+                    <td className="px-4 py-3 text-[#a1a99f]">{run.durationMs ? `${(run.durationMs / 1000).toFixed(1)} s` : "—"}</td>
                     <td className="px-4 py-3 text-right">
                       {run.status === "succeeded" ? (
-                        <Link href={`/portal/runs?id=${run._id}`} className="text-[0.8rem] font-semibold text-[#c2b4ff] hover:text-white">
+                        <Link href={`/portal/runs?id=${run._id}`} className="text-[0.8rem] font-semibold text-[#8ffb74] hover:text-white">
                           View result
                         </Link>
                       ) : null}

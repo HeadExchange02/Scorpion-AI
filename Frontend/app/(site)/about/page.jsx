@@ -46,14 +46,14 @@ export default async function AboutPage() {
           {blocks.length > 0 ? <Prose blocks={blocks} /> : <Prose blocks={[{ type: "paragraph", text: t(page?.intro) }]} />}
           <aside className="space-y-4">
             <div className="card p-5">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">How we work</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">How we work</p>
               <ul className="mt-3 space-y-3">
                 {PRINCIPLES.map((item) => (
                   <li key={item.title} className="flex items-start gap-2">
                     <Check size={14} className="mt-0.5 shrink-0 text-[#6ee7b7]" aria-hidden />
                     <div>
-                      <p className="text-[0.86rem] font-medium text-[#e6ebf4]">{item.title}</p>
-                      <p className="text-[0.8rem] leading-relaxed text-[#8b9ab1]">{item.body}</p>
+                      <p className="text-[0.86rem] font-medium text-[#eceeec]">{item.title}</p>
+                      <p className="text-[0.8rem] leading-relaxed text-[#9ba399]">{item.body}</p>
                     </div>
                   </li>
                 ))}
@@ -63,7 +63,7 @@ export default async function AboutPage() {
               <p className="text-[0.8rem] font-semibold text-white">What we don&apos;t do</p>
               <ul className="mt-3 space-y-2">
                 {DONT.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-[0.82rem] text-[#9aa8bd]">
+                  <li key={item} className="flex items-start gap-2 text-[0.82rem] text-[#a9b0a7]">
                     <X size={13} className="mt-0.5 shrink-0 text-[#f0abfc]" aria-hidden />
                     {item}
                   </li>
@@ -73,7 +73,7 @@ export default async function AboutPage() {
           </aside>
         </div>
       </Section>
-      <Section className="bg-[rgba(7,11,26,0.5)]">
+      <Section className="bg-[rgba(10,11,10,0.5)]">
         <SectionHeading
           eyebrow="Roadmap"
           title="Agents you buy, access you control."

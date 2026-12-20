@@ -6,7 +6,7 @@
     "setup": "npm install && node scripts/setup.mjs",
     "postinstall": "npm --prefix Backend install && npm --prefix Frontend install && npm --prefix Admin install",
     "predev": "node scripts/check-setup.mjs",
-    "dev": "concurrently -n api,web,admin -c magenta,cyan,yellow \"npm --prefix Backend run dev\" \"npm --prefix Frontend run dev\" \"npm --prefix Admin run dev\"",
+    "dev": "concurrently -n backend,frontend -c green,white \"npm --prefix Backend run dev\" \"npm --prefix Frontend run dev\"",
     "dev:api": "npm --prefix Backend run dev",
     "dev:web": "npm --prefix Frontend run dev",
     "dev:admin": "npm --prefix Admin run dev",

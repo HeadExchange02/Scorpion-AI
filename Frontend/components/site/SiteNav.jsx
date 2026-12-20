@@ -3,66 +3,51 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, UserRound, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cx } from "@/components/ui";
+import { AUTH_ENABLED } from "@/lib/features";
 
 export function SiteNav({ links, ctaLabel }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const all = AUTH_ENABLED ? [...links, { href: "/portal", label: "My agents" }] : links;
   const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const item = (link, className) => (
+    <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={isActive(link.href) ? "page" : undefined} className={cx("transition-colors hover:text-[#32fa00]", isActive(link.href) ? "text-[#32fa00]" : "text-white", className)}>
+      {link.label}
+    </Link>
+  );
 
   return (
     <>
-      <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
-            className={cx("rounded-lg px-3 py-2 text-[0.84rem] font-medium transition-colors", isActive(link.href) ? "text-white" : "text-[#9aa8bd] hover:text-white")}
-          >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="hidden items-center gap-2 lg:flex">
-        <Link href="/portal" className={cx("inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.84rem] font-medium transition-colors", isActive("/portal") ? "text-white" : "text-[#9aa8bd] hover:text-white")}>
-          <UserRound size={15} aria-hidden /> My agents
-        </Link>
-        <Link href="/contact" className="btn btn-primary text-[0.82rem]">
+      <div className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Main" className="flex items-center gap-8">
+          {all.map((link) => item(link, "text-[1.05rem]"))}
+        </nav>
+        <Link href="/hire" className="btn btn-primary">
           {ctaLabel}
         </Link>
       </div>
 
-      <div className="flex items-center gap-1.5 lg:hidden">
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#e2e8f0]"
-        >
-          {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-        </button>
-      </div>
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-white md:hidden">
+        {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+      </button>
 
       {open ? (
-        <div id="mobile-nav" className="absolute left-0 right-0 top-full border-b border-white/10 bg-[#070b18]/98 px-5 pb-6 pt-3 backdrop-blur-xl lg:hidden">
+        <div id="mobile-nav" className="absolute left-0 right-0 top-full border-b border-white/15 bg-black px-5 pb-7 pt-2 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className={cx("border-b border-white/5 py-3 text-[0.95rem]", isActive(link.href) ? "text-white" : "text-[#a9b6c9]")}>
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/portal" onClick={() => setOpen(false)} className={cx("border-b border-white/5 py-3 text-[0.95rem]", isActive("/portal") ? "text-white" : "text-[#a9b6c9]")}>
-              My agents / Sign in
-            </Link>
+            {all.map((link) => item(link, "border-b border-white/15 py-4 text-[1.5rem]"))}
           </nav>
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary mt-5 w-full">
+          <Link href="/hire" onClick={() => setOpen(false)} className="btn btn-primary btn-lg mt-6 w-full">
             {ctaLabel}
           </Link>
         </div>

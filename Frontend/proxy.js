@@ -1,23 +1,29 @@
 import { NextResponse } from "next/server";
+import { AUTH_ENABLED } from "@/lib/features";
 
 /**
- * First line of defence only: visitors without a customer session cookie are
- * sent to sign in before opening the portal. The API checks the real session
- * and the agent access on every request.
+ * While customer accounts are off, every account page goes to /hire.
+ * When they are on, visitors without a session cookie are sent to sign in before
+ * opening the portal. The API still checks the real session on every request.
  */
 function hasSessionCookie(request) {
   return request.cookies.getAll().some((cookie) => cookie.name.endsWith("scorpion.session_token"));
 }
 
 export function proxy(request) {
-  if (!hasSessionCookie(request)) {
-    const url = request.nextUrl.clone();
-    const next = `${request.nextUrl.pathname}${request.nextUrl.search}`;
+  const { pathname, search } = request.nextUrl;
+  const url = request.nextUrl.clone();
+  if (!AUTH_ENABLED) {
+    url.pathname = "/hire";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+  if (pathname.startsWith("/portal") && !hasSessionCookie(request)) {
     url.pathname = "/login";
-    url.search = `?next=${encodeURIComponent(next)}`;
+    url.search = `?next=${encodeURIComponent(`${pathname}${search}`)}`;
     return NextResponse.redirect(url);
   }
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/portal", "/portal/:path*"] };
+export const config = { matcher: ["/portal", "/portal/:path*", "/login", "/signup", "/forgot-password", "/reset-password"] };

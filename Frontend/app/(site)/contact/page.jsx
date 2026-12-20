@@ -48,27 +48,27 @@ export default async function ContactPage({ searchParams }) {
             services={services.map((service) => ({ value: service.slug, label: t(service.title) }))}
             agents={agents.map((agent) => ({ value: agent.slug, label: `${agent.name} — ${agent.availability === "available" ? "Available" : "Coming soon"}` }))}
           />
-          <p className="mt-4 text-[0.78rem] leading-relaxed text-[#6f7d92]">Submitting the form stores your enquiry in our lead inbox and records your consent. If the notification layer fails, the enquiry is not lost.</p>
+          <p className="mt-4 text-[0.78rem] leading-relaxed text-[#7c877a]">Submitting the form stores your enquiry in our lead inbox and records your consent. If the notification layer fails, the enquiry is not lost.</p>
         </div>
         <aside className="space-y-4">
           <div className="card p-5">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">Direct contact</p>
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">Direct contact</p>
             <div className="mt-3 space-y-3 text-[0.88rem]">
               {settings.contactEmail ? (
-                <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2.5 text-[#cbd5e1] hover:text-white">
-                  <Mail size={15} className="text-[#a48cff]" aria-hidden />
+                <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-2.5 text-[#d5d8d4] hover:text-white">
+                  <Mail size={15} className="text-[#8ffb74]" aria-hidden />
                   {settings.contactEmail}
                 </a>
               ) : null}
               {settings.contactPhone ? (
-                <a href={`tel:${settings.contactPhone.replace(/[^0-9+]/g, "")}`} className="flex items-center gap-2.5 text-[#cbd5e1] hover:text-white">
-                  <MessageCircle size={15} className="text-[#a48cff]" aria-hidden />
+                <a href={`tel:${settings.contactPhone.replace(/[^0-9+]/g, "")}`} className="flex items-center gap-2.5 text-[#d5d8d4] hover:text-white">
+                  <MessageCircle size={15} className="text-[#8ffb74]" aria-hidden />
                   {settings.contactPhone}
                 </a>
               ) : null}
               {location ? (
-                <p className="flex items-center gap-2.5 text-[#9aa8bd]">
-                  <MapPin size={15} className="text-[#a48cff]" aria-hidden />
+                <p className="flex items-center gap-2.5 text-[#a9b0a7]">
+                  <MapPin size={15} className="text-[#8ffb74]" aria-hidden />
                   {location}
                 </p>
               ) : null}
@@ -92,8 +92,8 @@ export default async function ContactPage({ searchParams }) {
             <p className="text-[0.8rem] font-semibold text-white">What happens next</p>
             <ol className="mt-3 space-y-2.5">
               {NEXT_STEPS.map((step, index) => (
-                <li key={step} className="flex gap-2.5 text-[0.84rem] leading-relaxed text-[#a9b6c9]">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(124,92,255,0.16)] text-[0.65rem] font-semibold text-[#c9bcff]">{index + 1}</span>
+                <li key={step} className="flex gap-2.5 text-[0.84rem] leading-relaxed text-[#b7bcb6]">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(77,253,33,0.16)] text-[0.65rem] font-semibold text-[#8ffb74]">{index + 1}</span>
                   {step}
                 </li>
               ))}
@@ -101,8 +101,8 @@ export default async function ContactPage({ searchParams }) {
           </div>
           <div className="card p-5">
             <p className="text-[0.8rem] font-semibold text-white">Privacy</p>
-            <p className="mt-2 text-[0.8rem] leading-relaxed text-[#8b9ab1]">Your details are used to reply to your enquiry and prevent spam. Full detail is in the privacy notice.</p>
-            <a href="/privacy" className="mt-2 inline-block text-[0.8rem] font-medium text-[#c2b4ff] hover:text-white">
+            <p className="mt-2 text-[0.8rem] leading-relaxed text-[#9ba399]">Your details are used to reply to your enquiry and prevent spam. Full detail is in the privacy notice.</p>
+            <a href="/privacy" className="mt-2 inline-block text-[0.8rem] font-medium text-[#8ffb74] hover:text-white">
               Read the privacy notice
             </a>
           </div>

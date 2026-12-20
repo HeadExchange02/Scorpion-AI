@@ -66,8 +66,9 @@ console.log(`
 Next steps:
   1. Open Backend/.env and set MONGODB_URI (your Atlas connection string).
   2. Set SEED_ADMIN_EMAIL and a strong SEED_ADMIN_PASSWORD (16+ characters), then run:  npm run migrate  and  npm run seed
-  3. Start everything:  npm run dev
+  3. Start Backend + Frontend:  npm run dev
        API      http://localhost:4000/api/health
        Website  http://localhost:3000
-       Admin    http://localhost:3001  (sign in with the seed admin, then set up 2FA)
+     Admin app, when you need it:  npm run dev:admin
+       http://localhost:3001  (sign in with the seed admin, then set up 2FA)
 `);

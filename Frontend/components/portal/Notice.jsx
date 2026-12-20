@@ -5,7 +5,7 @@ const TONES = {
   error: ["border-[rgba(248,113,113,0.35)] bg-[rgba(248,113,113,0.08)] text-[#fecaca]", AlertTriangle],
   success: ["border-[rgba(52,211,153,0.35)] bg-[rgba(16,185,129,0.1)] text-[#bbf7d0]", CheckCircle2],
   warning: ["border-[rgba(251,191,36,0.32)] bg-[rgba(251,191,36,0.08)] text-[#fde68a]", AlertTriangle],
-  info: ["border-[rgba(164,140,255,0.32)] bg-[rgba(124,92,255,0.1)] text-[#d6ccff]", Info],
+  info: ["border-[rgba(143,251,116,0.32)] bg-[rgba(77,253,33,0.1)] text-[#8ffb74]", Info],
 };
 
 export function Notice({ tone = "info", children, className }) {

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import CATALOG from "./fallback-catalog.json";
 
 /**
  * Server-side reads from the Express content API. Responses are cached with
@@ -17,12 +18,12 @@ async function get(path, fallback) {
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(8000),
     });
-    if (res.status === 404) return fallback;
+    if (res.status === 404) return Array.isArray(fallback) ? [] : null;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const body = await res.json();
     return body?.data ?? fallback;
   } catch (error) {
-    console.error(`[content] ${path} failed: ${error.message}`);
+    console.warn(`[content] ${path} failed: ${error.message}`);
     return fallback;
   }
 }
@@ -49,10 +50,10 @@ export const FALLBACK_SETTINGS = {
 
 export const getSettings = cache(async () => ({ ...FALLBACK_SETTINGS, ...(await get("/settings", {})) }));
 export const getPage = cache((slug) => get(`/pages/${encodeURIComponent(slug)}`, null));
-export const getAgents = cache(() => get("/agents", []));
-export const getAgent = cache((slug) => get(`/agents/${encodeURIComponent(slug)}`, null));
-export const getCollection = cache((collection) => get(`/${collection}`, []));
-export const getItem = cache((collection, slug) => get(`/${collection}/${encodeURIComponent(slug)}`, null));
+export const getAgents = cache(() => get("/agents", CATALOG.agents));
+export const getAgent = cache((slug) => get(`/agents/${encodeURIComponent(slug)}`, CATALOG.agents.find((item) => item.slug === slug) ?? null));
+export const getCollection = cache((collection) => get(`/${collection}`, CATALOG[collection] ?? []));
+export const getItem = cache((collection, slug) => get(`/${collection}/${encodeURIComponent(slug)}`, (CATALOG[collection] ?? []).find((item) => item.slug === slug) ?? null));
 
 export const getServices = () => getCollection("services");
 export const getPricingPlans = () => getCollection("pricing");

@@ -15,7 +15,7 @@ export default async function RunAgentPage({ params }) {
   const item = (data ?? []).find((entry) => entry.agent.slug === slug);
 
   const back = (
-    <Link href="/portal" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#9aa8bd] hover:text-white">
+    <Link href="/portal" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#a9b0a7] hover:text-white">
       <ArrowLeft size={14} aria-hidden /> My agents
     </Link>
   );
@@ -44,11 +44,11 @@ export default async function RunAgentPage({ params }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">{item.agent.name}</h1>
-          <p className="mt-1 text-[0.9rem] text-[#9aa8bd]">{t(item.agent.tagline)}</p>
+          <p className="mt-1 text-[0.9rem] text-[#a9b0a7]">{t(item.agent.tagline)}</p>
         </div>
         <div className="flex items-center gap-2">
           <Badge tone={state.tone}>{state.label}</Badge>
-          {item.expiresAt ? <span className="text-[0.8rem] text-[#93a1b5]">until {formatDate(item.expiresAt)}</span> : null}
+          {item.expiresAt ? <span className="text-[0.8rem] text-[#a1a99f]">until {formatDate(item.expiresAt)}</span> : null}
         </div>
       </div>
       {canRun ? (

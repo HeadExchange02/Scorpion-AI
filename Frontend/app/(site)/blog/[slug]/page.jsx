@@ -46,13 +46,13 @@ export default async function BlogPostPage({ params }) {
         intro={t(post.excerpt)}
         meta={
           <>
-            {post.publishedAt ? <span className="text-[0.78rem] text-[#8b9ab1]">{formatDate(post.publishedAt)}</span> : null}
-            <span className="text-[0.78rem] text-[#8b9ab1]">{readingMinutes(post.body)} min read</span>
-            <span className="text-[0.78rem] text-[#8b9ab1]">By {post.authorName || settings.brandName}</span>
+            {post.publishedAt ? <span className="text-[0.78rem] text-[#9ba399]">{formatDate(post.publishedAt)}</span> : null}
+            <span className="text-[0.78rem] text-[#9ba399]">{readingMinutes(post.body)} min read</span>
+            <span className="text-[0.78rem] text-[#9ba399]">By {post.authorName || settings.brandName}</span>
           </>
         }
       >
-        <Link href="/blog" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#9aa8bd] hover:text-white">
+        <Link href="/blog" className="inline-flex items-center gap-1.5 text-[0.82rem] text-[#a9b0a7] hover:text-white">
           <ArrowLeft size={14} aria-hidden /> All insights
         </Link>
       </PageIntro>
@@ -66,15 +66,15 @@ export default async function BlogPostPage({ params }) {
           <article>
             <Prose blocks={bodyBlocks(post.body)} />
           </article>
-          <p className="mt-8 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-[0.8rem] leading-relaxed text-[#8b9ab1]">This note is general information, not specific advice. Write to us to talk through your own situation.</p>
+          <p className="mt-8 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-[0.8rem] leading-relaxed text-[#9ba399]">This note is general information, not specific advice. Write to us to talk through your own situation.</p>
         </div>
         {related.length > 0 ? (
           <div className="mx-auto mt-12 max-w-3xl border-t border-white/[0.07] pt-8">
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#7d8ca3]">Keep reading</p>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#8c968a]">Keep reading</p>
             <ul className="mt-3 space-y-2">
               {related.map((item) => (
                 <li key={item._id}>
-                  <Link href={`/blog/${item.slug}`} className="text-[0.92rem] text-[#c2b4ff] hover:text-white">
+                  <Link href={`/blog/${item.slug}`} className="text-[0.92rem] text-[#8ffb74] hover:text-white">
                     {t(item.title)}
                   </Link>
                 </li>

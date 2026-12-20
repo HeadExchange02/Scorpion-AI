@@ -1,21 +1,26 @@
 @import "tailwindcss";
+/* Only the daisyUI parts this site uses; buttons, cards and fields keep the site styles below. */
+@plugin "daisyui" {
+  themes: false;
+  include: collapse, status;
+}
 
 @theme {
-  --color-ink: #05070f;
-  --color-navy: #070b1a;
-  --color-panel: #0b1022;
-  --color-panel-soft: #10162c;
-  --color-violet: #7c5cff;
-  --color-violet-soft: #a48cff;
-  --color-silver: #c9d1de;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #060706;
+  --color-navy: #0a0b0a;
+  --color-panel: #0d0f0d;
+  --color-panel-soft: #121411;
+  --color-violet: #4dfd21;
+  --color-violet-soft: #8ffb74;
+  --color-silver: #d2d6d1;
+  --font-sans: var(--font-jost), "Century Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root {
-  --brand-accent: #7c5cff;
-  --line: rgba(148, 163, 184, 0.14);
-  --line-strong: rgba(148, 163, 184, 0.26);
-  --text-muted: #94a3b8;
+  --brand-accent: #4dfd21;
+  --line: rgba(163, 170, 162, 0.14);
+  --line-strong: rgba(163, 170, 162, 0.26);
+  --text-muted: #a3aaa2;
   color-scheme: dark;
 }
 
@@ -29,23 +34,20 @@ html {
 }
 
 body {
-  background-color: #05070f;
-  background-image:
-    radial-gradient(60rem 40rem at 8% -10%, rgba(124, 92, 255, 0.18), transparent 65%),
-    radial-gradient(45rem 30rem at 100% 0%, rgba(64, 92, 255, 0.12), transparent 60%),
-    radial-gradient(50rem 40rem at 50% 120%, rgba(124, 92, 255, 0.1), transparent 70%);
-  color: #e9edf5;
+  background-color: #000;
+  color: #eef0ee;
   font-family: var(--font-sans);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(124, 92, 255, 0.4);
+  background: rgba(77, 253, 33, 0.4);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-violet-soft, #a48cff);
+  outline: 2px solid var(--color-violet-soft, #8ffb74);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -57,7 +59,7 @@ a {
 
 .container-site {
   width: 100%;
-  max-width: 78rem;
+  max-width: 84rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -70,11 +72,8 @@ a {
 
 .card {
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)),
-    rgba(9, 13, 28, 0.72);
-  box-shadow: 0 20px 50px -32px rgba(2, 6, 23, 0.9);
+  border-radius: 0.5rem;
+  background: #0a0c0a;
 }
 
 .card-hover {
@@ -86,20 +85,20 @@ a {
 
 .card-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(164, 140, 255, 0.42);
-  box-shadow: 0 24px 60px -30px rgba(124, 92, 255, 0.5);
+  border-color: rgba(143, 251, 116, 0.42);
+  box-shadow: 0 24px 60px -30px rgba(77, 253, 33, 0.5);
 }
 
 .circuit-grid {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(163, 170, 162, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 170, 162, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at 50% 40%, black, transparent 76%);
 }
 
 .text-gradient {
-  background: linear-gradient(96deg, #ffffff 8%, #dfe5f1 42%, #a48cff 100%);
+  background: linear-gradient(96deg, #ffffff 8%, #e7e9e7 42%, #8ffb74 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -110,10 +109,10 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.85rem;
+  border-radius: 999px;
   padding: 0.7rem 1.15rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.2;
   border: 1px solid transparent;
   transition:
@@ -129,28 +128,27 @@ a {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #8b6dff, #6a4df0);
-  color: #ffffff;
-  box-shadow: 0 14px 34px -16px rgba(124, 92, 255, 0.9);
+  background: #32fa00;
+  color: #041000;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #9a80ff, #7a5cff);
+  background: #fff;
 }
 
 .btn-secondary {
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--line-strong);
-  color: #e8ecf5;
+  color: #eeefee;
 }
 
 .btn-secondary:hover {
-  border-color: rgba(164, 140, 255, 0.55);
-  background: rgba(124, 92, 255, 0.12);
+  border-color: rgba(143, 251, 116, 0.55);
+  background: rgba(77, 253, 33, 0.12);
 }
 
 .btn-ghost {
-  color: #cbd5e1;
+  color: #d5d8d4;
   padding-inline: 0.6rem;
 }
 
@@ -168,29 +166,29 @@ a {
   width: 100%;
   border-radius: 0.75rem;
   border: 1px solid var(--line-strong);
-  background: rgba(5, 8, 18, 0.72);
+  background: rgba(7, 8, 7, 0.72);
   padding: 0.65rem 0.8rem;
-  font-size: 0.9rem;
-  color: #eef2f9;
+  font-size: 1rem;
+  color: #f3f4f3;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .field::placeholder {
-  color: #64748b;
+  color: #747d72;
 }
 
 .field:focus {
   outline: none;
-  border-color: rgba(164, 140, 255, 0.7);
-  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+  border-color: rgba(143, 251, 116, 0.7);
+  box-shadow: 0 0 0 3px rgba(77, 253, 33, 0.18);
 }
 
 .label {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   letter-spacing: 0.02em;
-  color: #cbd5e1;
+  color: #d5d8d4;
   margin-bottom: 0.35rem;
 }
 
@@ -198,13 +196,13 @@ a {
   font-size: 1.35rem;
   line-height: 1.35;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #f5f5f4;
   margin-top: 2rem;
   margin-bottom: 0.6rem;
 }
 
 .prose-site p {
-  color: #aeb9cb;
+  color: #bac0b9;
   line-height: 1.85;
   margin-bottom: 1rem;
 }
@@ -241,5 +239,218 @@ a {
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------- landing redesign ---------------------------- */
+
+.display,
+.display-2 {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(2.55rem, 5.4vw, 5rem);
+}
+
+.display-2 {
+  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+}
+
+.btn-lg {
+  padding: 0.95rem 1.6rem;
+  font-size: 1.1rem;
+}
+
+.btn-dark {
+  background: #000;
+  color: #fff;
+}
+
+.btn-dark:hover {
+  background: #1d2a1a;
+}
+
+.btn-outline-dark {
+  border-color: rgba(0, 0, 0, 0.35);
+  color: #000;
+}
+
+.btn-outline-dark:hover {
+  border-color: #000;
+}
+
+/* The header floats over the film; every other page starts below it. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-bottom: -4.5rem;
+  background: #000;
+}
+
+#main {
+  padding-top: 4.5rem;
+}
+
+#main:has(> .film) {
+  padding-top: 0;
+}
+
+/* Keeps the words readable where the 3D scene runs behind them. */
+.film-shade {
+  pointer-events: none;
+  background: linear-gradient(to top, #000 6%, rgba(0, 0, 0, 0.7) 34%, transparent 58%);
+}
+
+@media (min-width: 1024px) {
+  .film-shade {
+    background:
+      linear-gradient(to top, #000, transparent 18%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.82) 22%, transparent 52%);
+  }
+}
+
+.tilt-in {
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 700ms ease;
+}
+
+.tilt-wait {
+  opacity: 0;
+  transform: perspective(1200px) translateY(60px) rotateX(-14deg);
+}
+
+/* Staff badge */
+.badge-space {
+  position: relative;
+  perspective: 1100px;
+  padding-top: 4.5rem;
+}
+
+.badge-strap {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  width: 2.2rem;
+  height: 6.4rem;
+  margin-left: -1.1rem;
+  background: #1c8a00;
+}
+
+.badge-card {
+  position: relative;
+  max-width: 27rem;
+  margin-inline: auto;
+  border-radius: 1rem;
+  background: #f4f6f3;
+  overflow: hidden;
+  transform-origin: 50% -4rem;
+  transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -12deg));
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.badge-turn {
+  animation: badge-turn 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes badge-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(50deg);
+  }
+}
+
+/* Workflow board */
+.flow-space {
+  perspective: 1500px;
+  perspective-origin: 50% 20%;
+}
+
+.flow-board {
+  position: relative;
+  aspect-ratio: 100 / 42;
+  transform-style: preserve-3d;
+  transform: rotateX(34deg) rotateZ(-7deg) scale(0.94);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 26px 26px,
+    #0d120c;
+  box-shadow: 0 1.4rem 0 #1c8a00;
+}
+
+.flow-node {
+  position: absolute;
+  width: 17.4%;
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: #f4f6f3;
+  color: #000;
+  transform: translateZ(34px);
+  box-shadow: -14px 26px 22px -8px rgba(0, 0, 0, 0.75);
+}
+
+.flow-node strong {
+  display: block;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.flow-node span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: #3d443c;
+}
+
+.flow-main {
+  background: #32fa00;
+  transform: translateZ(80px);
+  box-shadow: -30px 54px 34px -12px rgba(0, 0, 0, 0.8);
+}
+
+.flow-main span {
+  color: #0c2a04;
+}
+
+.flow-pulse {
+  stroke-dasharray: 14 40;
+  animation: flow-pulse 1.4s linear infinite;
+}
+
+@keyframes flow-pulse {
+  from {
+    stroke-dashoffset: 54;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .flow-board {
+    aspect-ratio: auto;
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.4rem;
+    transform: rotateX(10deg) rotateY(-8deg);
+  }
+  .flow-board svg {
+    display: none;
+  }
+  .flow-node {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 78%;
+  }
+  .flow-node:nth-of-type(even) {
+    margin-left: 22%;
   }
 }

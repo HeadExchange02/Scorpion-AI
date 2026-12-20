@@ -34,13 +34,13 @@ export function PortalNav({ name }) {
             key={link.href}
             href={link.href}
             aria-current={active(link) ? "page" : undefined}
-            className={cx("whitespace-nowrap rounded-lg px-3 py-2 text-[0.85rem] font-medium transition-colors", active(link) ? "bg-white/[0.07] text-white" : "text-[#9aa8bd] hover:text-white")}
+            className={cx("whitespace-nowrap rounded-lg px-3 py-2 text-[0.85rem] font-medium transition-colors", active(link) ? "bg-white/[0.07] text-white" : "text-[#a9b0a7] hover:text-white")}
           >
             {link.label}
           </Link>
         ))}
       </nav>
-      <div className="flex items-center gap-3 text-[0.82rem] text-[#9aa8bd]">
+      <div className="flex items-center gap-3 text-[0.82rem] text-[#a9b0a7]">
         <span className="truncate">Signed in as {name}</span>
         <button type="button" onClick={signOut} disabled={pending} className="btn btn-ghost px-3 py-1.5 text-[0.8rem]">
           <LogOut size={14} aria-hidden /> Sign out

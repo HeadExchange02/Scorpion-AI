@@ -1,0 +1,9 @@
+{
+  "watch": [
+    "next.config.mjs",
+    "postcss.config.mjs",
+    ".env.local"
+  ],
+  "exec": "next dev -p 3000",
+  "delay": 300
+}

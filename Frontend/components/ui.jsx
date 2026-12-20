@@ -35,12 +35,7 @@ export function ButtonLink({ href, children, variant = "primary", className, ext
 }
 
 export function Eyebrow({ children }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(164,140,255,0.32)] bg-[rgba(124,92,255,0.1)] px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#c2b4ff]">
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#a48cff]" />
-      {children}
-    </span>
-  );
+  return <p className="text-[1rem] text-[#32fa00]">{children}</p>;
 }
 
 export function SectionHeading({ eyebrow, title, body, align = "left", action }) {
@@ -48,8 +43,8 @@ export function SectionHeading({ eyebrow, title, body, align = "left", action })
     <div className={cx("flex flex-col gap-5", align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between")}>
       <div className={cx("max-w-2xl", align === "center" && "mx-auto")}>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        {title ? <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#f4f7fc] sm:text-4xl">{title}</h2> : null}
-        {body ? <p className="mt-4 text-[0.98rem] leading-relaxed text-[#9aa8bd]">{body}</p> : null}
+        {title ? <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#f8f8f8] sm:text-4xl">{title}</h2> : null}
+        {body ? <p className="mt-4 text-[0.98rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -65,10 +60,10 @@ export function Section({ children, id, className }) {
 }
 
 const TONES = {
-  neutral: "border-[rgba(148,163,184,0.28)] bg-white/5 text-[#cbd5e1]",
-  violet: "border-[rgba(164,140,255,0.4)] bg-[rgba(124,92,255,0.14)] text-[#cdc0ff]",
+  neutral: "border-[rgba(163,170,162,0.28)] bg-white/5 text-[#d5d8d4]",
+  violet: "border-[rgba(143,251,116,0.4)] bg-[rgba(77,253,33,0.14)] text-[#8ffb74]",
   success: "border-[rgba(52,211,153,0.35)] bg-[rgba(16,185,129,0.12)] text-[#86efac]",
-  muted: "border-[rgba(148,163,184,0.22)] bg-transparent text-[#93a1b5]",
+  muted: "border-[rgba(163,170,162,0.22)] bg-transparent text-[#a1a99f]",
   warning: "border-[rgba(251,191,36,0.35)] bg-[rgba(251,191,36,0.1)] text-[#fcd34d]",
 };
 
@@ -95,7 +90,7 @@ export function WorkKindBadge({ kind }) {
 
 export function ArrowLink({ href, children, external, className }) {
   const content = (
-    <span className={cx("inline-flex items-center gap-1.5 text-sm font-semibold text-[#c2b4ff] transition-colors hover:text-white", className)}>
+    <span className={cx("inline-flex items-center gap-1.5 text-sm font-semibold text-[#8ffb74] transition-colors hover:text-white", className)}>
       {children}
       <ArrowUpRight size={15} aria-hidden />
     </span>
@@ -119,11 +114,11 @@ export function Prose({ blocks, className }) {
 }
 
 export function CheckList({ items, tone = "success", className }) {
-  const color = tone === "violet" ? "text-[#a48cff]" : "text-[#6ee7b7]";
+  const color = tone === "violet" ? "text-[#8ffb74]" : "text-[#6ee7b7]";
   return (
     <ul className={cx("space-y-2.5", className)}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#b6c2d4]">
+        <li key={item} className="flex items-start gap-2 text-[0.88rem] text-[#c3c8c2]">
           <Check size={15} className={cx("mt-0.5 shrink-0", color)} aria-hidden />
           {item}
         </li>
@@ -137,38 +132,18 @@ export function NumberedSteps({ steps }) {
     <ol className="mt-4 space-y-3">
       {steps.map((step, index) => (
         <li key={step} className="flex gap-3 rounded-xl border border-white/[0.07] p-3.5">
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(164,140,255,0.35)] bg-[rgba(124,92,255,0.14)] text-[0.7rem] font-semibold text-[#c9bcff]">{index + 1}</span>
-          <p className="text-[0.87rem] leading-relaxed text-[#a9b6c9]">{step}</p>
+          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[0.7rem] font-semibold text-[#8ffb74]">{index + 1}</span>
+          <p className="text-[0.87rem] leading-relaxed text-[#b7bcb6]">{step}</p>
         </li>
       ))}
     </ol>
   );
 }
 
-export function Logo({ compact = false }) {
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden focusable="false">
-        <defs>
-          <linearGradient id="scorpion-mark" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#f8fafc" />
-            <stop offset="0.55" stopColor="#b9c2d3" />
-            <stop offset="1" stopColor="#8b6dff" />
-          </linearGradient>
-        </defs>
-        <path d="M16 2.6 27.4 9v14L16 29.4 4.6 23V9Z" fill="rgba(124,92,255,0.12)" stroke="url(#scorpion-mark)" strokeWidth="1.3" />
-        <path d="M11 12.4c-2.6.4-4.1 2.1-4.1 4.4 0 2.9 2.5 4.9 5.9 4.9h2.1m6.4-9.3c2.6.4 4.1 2.1 4.1 4.4 0 2.9-2.5 4.9-5.9 4.9h-1.4" fill="none" stroke="url(#scorpion-mark)" strokeWidth="1.6" strokeLinecap="round" />
-        <circle cx="10.3" cy="11.6" r="2.1" fill="none" stroke="url(#scorpion-mark)" strokeWidth="1.5" />
-        <circle cx="21.8" cy="16.9" r="2.1" fill="none" stroke="url(#scorpion-mark)" strokeWidth="1.5" />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className="text-[1.02rem] font-semibold tracking-[0.14em] text-[#eef2f8]">
-          SCORPION<span className="text-[#a48cff]"> AI</span>
-        </span>
-        {compact ? null : <span className="mt-1 text-[0.55rem] font-medium uppercase tracking-[0.24em] text-[#7d8ca3]">AI business systems</span>}
-      </span>
-    </span>
-  );
+/** The supplied scorpion logo (vector). */
+export function Logo({ className = "h-8" }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/scorpion-logo.svg" alt="Scorpion" width={762} height={186} className={cx("w-auto", className)} />;
 }
 
 /** One look for "nothing here yet" across the site and portal. */
@@ -176,12 +151,12 @@ export function EmptyState({ icon: Icon, title, body, action, className }) {
   return (
     <div className={cx("card flex flex-col items-start gap-3 p-6 sm:p-7", className)}>
       {Icon ? (
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(164,140,255,0.3)] bg-[rgba(124,92,255,0.12)] text-[#c2b4ff]">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(143,251,116,0.3)] bg-[rgba(77,253,33,0.12)] text-[#8ffb74]">
           <Icon size={18} aria-hidden />
         </span>
       ) : null}
       <h2 className="text-lg font-semibold text-white">{title}</h2>
-      {body ? <p className="max-w-lg text-[0.9rem] leading-relaxed text-[#9aa8bd]">{body}</p> : null}
+      {body ? <p className="max-w-lg text-[0.9rem] leading-relaxed text-[#a9b0a7]">{body}</p> : null}
       {action ? <div className="pt-1">{action}</div> : null}
     </div>
   );

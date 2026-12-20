@@ -16,7 +16,7 @@ function Field({ id, label, error, hint, ...props }) {
         {label}
       </label>
       <input id={id} name={id} className="field" aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined} {...props} />
-      {hint && !error ? <p className="mt-1 text-[0.74rem] text-[#7d8ca3]">{hint}</p> : null}
+      {hint && !error ? <p className="mt-1 text-[0.74rem] text-[#8c968a]">{hint}</p> : null}
       {error ? (
         <p id={`${id}-error`} className="mt-1 text-[0.76rem] text-[#fca5a5]">
           {error}
@@ -40,10 +40,10 @@ function Card({ title, intro, children, footer }) {
     <div className="mx-auto w-full max-w-md">
       <div className="card p-6 sm:p-7">
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-white">{title}</h1>
-        {intro ? <p className="mt-2 text-[0.9rem] leading-relaxed text-[#9aa8bd]">{intro}</p> : null}
+        {intro ? <p className="mt-2 text-[0.9rem] leading-relaxed text-[#a9b0a7]">{intro}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
-      {footer ? <p className="mt-5 text-center text-[0.85rem] text-[#9aa8bd]">{footer}</p> : null}
+      {footer ? <p className="mt-5 text-center text-[0.85rem] text-[#a9b0a7]">{footer}</p> : null}
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function LoginForm() {
       footer={
         <>
           New here?{" "}
-          <Link href={`/signup${next !== "/portal" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-[#c2b4ff] hover:text-white">
+          <Link href={`/signup${next !== "/portal" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-[#8ffb74] hover:text-white">
             Create an account
           </Link>
         </>
@@ -97,7 +97,7 @@ export function LoginForm() {
         <Field id="email" label="Email" type="email" autoComplete="email" inputMode="email" maxLength={200} required error={errors.email} />
         <Field id="password" label="Password" type="password" autoComplete="current-password" maxLength={128} required error={errors.password} />
         <div className="flex justify-end">
-          <Link href="/forgot-password" className="text-[0.8rem] text-[#9aa8bd] hover:text-white">
+          <Link href="/forgot-password" className="text-[0.8rem] text-[#a9b0a7] hover:text-white">
             Forgot password?
           </Link>
         </div>
@@ -148,7 +148,7 @@ export function SignupForm() {
       footer={
         <>
           Already have an account?{" "}
-          <Link href={`/login${next !== "/portal" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-[#c2b4ff] hover:text-white">
+          <Link href={`/login${next !== "/portal" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-[#8ffb74] hover:text-white">
             Sign in
           </Link>
         </>
@@ -161,7 +161,7 @@ export function SignupForm() {
         <Field id="password" label="Password" type="password" autoComplete="new-password" minLength={10} maxLength={128} required error={errors.password} hint="At least 10 characters." />
         <Field id="confirm" label="Confirm password" type="password" autoComplete="new-password" maxLength={128} required error={errors.confirm} />
         <Submit pending={pending}>Create account</Submit>
-        <p className="text-[0.74rem] leading-relaxed text-[#6f7d92]">
+        <p className="text-[0.74rem] leading-relaxed text-[#7c877a]">
           By creating an account you agree to our{" "}
           <Link href="/terms" className="underline hover:text-white">
             terms
@@ -196,7 +196,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <Card title="Reset your password" intro="Enter your account email. If it is registered, we will send a reset link." footer={<Link href="/login" className="font-semibold text-[#c2b4ff] hover:text-white">Back to sign in</Link>}>
+    <Card title="Reset your password" intro="Enter your account email. If it is registered, we will send a reset link." footer={<Link href="/login" className="font-semibold text-[#8ffb74] hover:text-white">Back to sign in</Link>}>
       {sent ? (
         <Notice tone="success">If an account exists for that email, a reset link is on its way. The link works for one hour.</Notice>
       ) : (
@@ -236,7 +236,7 @@ export function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <Card title="Reset link needed" footer={<Link href="/forgot-password" className="font-semibold text-[#c2b4ff] hover:text-white">Ask for a new link</Link>}>
+      <Card title="Reset link needed" footer={<Link href="/forgot-password" className="font-semibold text-[#8ffb74] hover:text-white">Ask for a new link</Link>}>
         <Notice tone="warning">{error || "Open the link from your reset email to choose a new password."}</Notice>
       </Card>
     );

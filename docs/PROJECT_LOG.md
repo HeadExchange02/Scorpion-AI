@@ -31,7 +31,7 @@ npm run setup     # installs all parts; creates Backend/.env, Frontend/.env.loca
 # edit Backend/.env: MONGODB_URI, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD (16+ chars)
 npm run migrate   # collections, validators, indexes
 npm run seed      # site content + first super admin
-npm run dev       # API :4000, website :3000, admin :3001
+npm run dev       # Backend :4000 and Frontend :3000 together (nodemon); admin: npm run dev:admin
 npm test          # Backend tests on in-memory MongoDB
 ```
 
@@ -52,9 +52,9 @@ One part only: `npm run dev:api`, `npm run dev:web`, `npm run dev:admin`. After 
 | --- | --- |
 | Backend API | Built (Phase 1 + 3), tested in CI |
 | Database | Built; Atlas connected and collections created (confirmed by Maisha 2026-12-01) |
-| Public website | Built (Phase 2), English only |
+| Public website | Redesigned 2026-12-20 (3D landing, services, portfolio, hire), English only |
 | Admin app | Built (Phase 2), browser-checked 2026-12-01 |
-| Customer portal | Built (Phase 3) |
+| Customer portal | Built (Phase 3), **switched off** since 2026-12-20 |
 | Payments: bKash | Built; **not yet tested against the live bKash sandbox** |
 | Payments: Binance manual (UID) | Built and merged (PR #5) |
 | Payments: Binance Pay merchant API | PR #4, **open, not merged on purpose** |
@@ -110,10 +110,16 @@ payments, hooks, `admin/*`), `services/` (agents, entitlements, n8n, payments, b
 ## Public website (English only)
 
 **What is built**
-- Next.js site: home (built from admin-managed sections), agents, services, solutions, how it works, portfolio, case
-  studies, pricing, about, blog, contact (lead form), privacy, terms, sitemap, robots.
+- **Redesign 2026-12-20**: black, white and neon green from the supplied logo; a live 3D scroll film (three.js) on the
+  landing page. Main pages: landing, services, portfolio, hire (monthly plans + request form, no login).
+- The landing page layout is now in code. The admin "homepage sections" no longer change it; agents, services,
+  portfolio and FAQs still come from the admin. Plans are in `Frontend/lib/plans.js` (no prices set yet).
+- `/agents` and `/pricing` redirect to `/hire`. Solutions, how it works, case studies, about and blog still open by URL
+  but are not in the menu or sitemap.
+- Customer accounts are **off**: login, signup and portal redirect to `/hire` and buy buttons are hidden. Set
+  `NEXT_PUBLIC_AUTH_ENABLED=true` in `Frontend/.env.local` to bring them back.
 - Content comes from the API and refreshes within seconds of an admin save (at most 5 minutes). If the API is down,
-  pages show fallback text.
+  pages show the seed catalogue (`Frontend/lib/fallback-catalog.json`).
 - Design polish (PR #5): empty, loading and error states, portfolio panels.
 - Decision 2026-12-01: English only, no Bangla pages.
 
@@ -204,6 +210,10 @@ server-side gate (`runAgent` with `source: "mcp"`), the `ApiKey` model and Beare
 
 Newest first. Format: `YYYY-MM-DD · Part(s) · what changed (PR / commit)`.
 
+- **2026-12-20** · Website, Root scripts · New black/white/green design from the logo with a 3D landing film; new
+  `/hire` page with monthly plans and a no-login request form; new services and portfolio pages; customer login, portal
+  and online checkout switched off behind `NEXT_PUBLIC_AUTH_ENABLED`; `npm run dev` now starts Backend + Frontend only,
+  both through nodemon (admin: `npm run dev:admin`). Added three and daisyUI to the Frontend.
 - **2026-12-01** · Docs · Added this project log (`docs/PROJECT_LOG.md`) and a link to it in the README.
 - **2026-12-01** · Root scripts, Backend, Admin · Fresh clone runs with `npm run dev`: root `migrate:*`, `dev:web`,
   `dev:admin` scripts, port + MongoDB check before dev, Windows-safe Backend test script; includes the PR #3 admin

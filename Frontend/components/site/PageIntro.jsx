@@ -1,17 +1,14 @@
-import { Container, Eyebrow } from "@/components/ui";
-
-export function PageIntro({ eyebrow, title, intro, meta, children }) {
+export function PageIntro({ title, intro, meta, children }) {
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.06]">
-      <div aria-hidden className="circuit-grid absolute inset-0 opacity-70" />
-      <div aria-hidden className="absolute -top-24 left-1/3 h-64 w-[34rem] -translate-x-1/2 rounded-full bg-[rgba(124,92,255,0.18)] blur-[100px]" />
-      <Container className="relative py-12 sm:py-16">
-        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2rem,4.4vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#f5f8fd]">{title}</h1>
-        {intro ? <p className="mt-4 max-w-2xl text-[0.98rem] leading-relaxed text-[#a3b0c4]">{intro}</p> : null}
-        {meta ? <div className="mt-5 flex flex-wrap items-center gap-2.5">{meta}</div> : null}
-        {children ? <div className="mt-6">{children}</div> : null}
-      </Container>
+    <section className="relative overflow-hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/scorpion-mark.svg" alt="" aria-hidden className="pointer-events-none absolute right-[4%] top-8 hidden w-[34%] lg:block" />
+      <div className="container-site relative py-16 lg:py-24">
+        <h1 className="display max-w-[14ch] text-white">{title}</h1>
+        {intro ? <p className="mt-6 max-w-xl text-[1.2rem] leading-relaxed text-[#b9beb8]">{intro}</p> : null}
+        {meta ? <div className="mt-6 flex flex-wrap items-center gap-2.5">{meta}</div> : null}
+        {children ? <div className="mt-7">{children}</div> : null}
+      </div>
     </section>
   );
 }

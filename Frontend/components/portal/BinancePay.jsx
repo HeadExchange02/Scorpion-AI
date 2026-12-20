@@ -76,7 +76,7 @@ export function BinancePay({ slug, priceUsdt, binance, variant = "secondary", re
         <BinanceMark /> Pay with Binance
       </p>
 
-      <ol className="mt-3 space-y-3 text-[0.82rem] leading-relaxed text-[#b6c2d4]">
+      <ol className="mt-3 space-y-3 text-[0.82rem] leading-relaxed text-[#c3c8c2]">
         <li className="flex gap-2.5">
           <Step n={1} />
           <div className="min-w-0 flex-1">
@@ -92,7 +92,7 @@ export function BinancePay({ slug, priceUsdt, binance, variant = "secondary", re
           <div className="min-w-0 flex-1">
             to this Binance UID{binance.name ? <> ({binance.name})</> : null}:
             <div className="mt-1.5 flex items-center gap-2">
-              <code className="min-w-0 flex-1 truncate rounded-lg border border-white/10 bg-[rgba(5,8,18,0.7)] px-3 py-2 font-mono text-[0.95rem] tracking-wider text-white">{binance.uid}</code>
+              <code className="min-w-0 flex-1 truncate rounded-lg border border-white/10 bg-[rgba(7,8,7,0.7)] px-3 py-2 font-mono text-[0.95rem] tracking-wider text-white">{binance.uid}</code>
               <button type="button" onClick={() => copy(binance.uid, "uid")} className="btn btn-secondary shrink-0 !px-3 !py-2 text-[0.78rem]">
                 {copied === "uid" ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
                 {copied === "uid" ? "Copied" : "Copy"}
@@ -143,7 +143,7 @@ export function BinancePay({ slug, priceUsdt, binance, variant = "secondary", re
           </button>
         </div>
       </form>
-      <p className="mt-3 text-[0.72rem] leading-relaxed text-[#7d8ca3]">We check every payment in Binance before unlocking. Send USDT only; other coins or a different amount delay your access.</p>
+      <p className="mt-3 text-[0.72rem] leading-relaxed text-[#8c968a]">We check every payment in Binance before unlocking. Send USDT only; other coins or a different amount delay your access.</p>
     </div>
   );
 }

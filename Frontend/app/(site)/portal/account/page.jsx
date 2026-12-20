@@ -19,7 +19,7 @@ export default async function AccountPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">Account & orders</h1>
-        <p className="mt-2 text-[0.92rem] text-[#9aa8bd]">Your details, password and payments.</p>
+        <p className="mt-2 text-[0.92rem] text-[#a9b0a7]">Your details, password and payments.</p>
       </div>
 
       {me.data ? (
@@ -36,7 +36,7 @@ export default async function AccountPage() {
         {list.length > 0 ? (
           <div className="card mt-4 overflow-x-auto">
             <table className="w-full min-w-[42rem] text-left text-[0.86rem]">
-              <thead className="border-b border-white/[0.07] text-[0.74rem] uppercase tracking-wide text-[#7d8ca3]">
+              <thead className="border-b border-white/[0.07] text-[0.74rem] uppercase tracking-wide text-[#8c968a]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Date</th>
                   <th className="px-4 py-3 font-semibold">Agent</th>
@@ -51,14 +51,14 @@ export default async function AccountPage() {
                   const [label, tone] = ORDER_STATUS[order.status] ?? [order.status, "muted"];
                   return (
                     <tr key={order.id} className="border-b border-white/[0.05] last:border-0">
-                      <td className="px-4 py-3 text-[#cbd5e1]">{formatDate(order.createdAt)}</td>
-                      <td className="px-4 py-3 text-[#cbd5e1]">{order.agent?.name ?? "—"}</td>
-                      <td className="px-4 py-3 text-[#cbd5e1]">{formatAmount(order.amount)}</td>
+                      <td className="px-4 py-3 text-[#d5d8d4]">{formatDate(order.createdAt)}</td>
+                      <td className="px-4 py-3 text-[#d5d8d4]">{order.agent?.name ?? "—"}</td>
+                      <td className="px-4 py-3 text-[#d5d8d4]">{formatAmount(order.amount)}</td>
                       <td className="px-4 py-3">
                         <Badge tone={tone}>{label}</Badge>
                       </td>
-                      <td className="px-4 py-3 text-[#cbd5e1]">{METHOD[order.method] ?? order.method}</td>
-                      <td className="px-4 py-3 font-mono text-[0.8rem] text-[#93a1b5]">{order.reference || "—"}</td>
+                      <td className="px-4 py-3 text-[#d5d8d4]">{METHOD[order.method] ?? order.method}</td>
+                      <td className="px-4 py-3 font-mono text-[0.8rem] text-[#a1a99f]">{order.reference || "—"}</td>
                     </tr>
                   );
                 })}

@@ -89,18 +89,18 @@ function toInput(properties, required, values) {
 }
 
 export function Output({ output }) {
-  if (output === null || output === undefined) return <p className="text-[0.9rem] text-[#9aa8bd]">The agent finished without returning any text.</p>;
+  if (output === null || output === undefined) return <p className="text-[0.9rem] text-[#a9b0a7]">The agent finished without returning any text.</p>;
   const main =
     typeof output === "string"
       ? output
       : ["reply", "text", "output", "message", "result", "answer", "content"].map((key) => output?.[key]).find((value) => typeof value === "string");
   return (
     <div className="space-y-3">
-      {main ? <div className="whitespace-pre-wrap break-words text-[0.93rem] leading-relaxed text-[#e2e8f0]">{main}</div> : null}
+      {main ? <div className="whitespace-pre-wrap break-words text-[0.93rem] leading-relaxed text-[#e8eae8]">{main}</div> : null}
       {typeof output !== "string" ? (
         <details open={!main} className="rounded-xl border border-white/[0.07] bg-black/20 p-3">
-          <summary className="cursor-pointer text-[0.78rem] font-semibold text-[#9aa8bd]">Full result (JSON)</summary>
-          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words text-[0.78rem] text-[#cbd5e1]">{JSON.stringify(output, null, 2)}</pre>
+          <summary className="cursor-pointer text-[0.78rem] font-semibold text-[#a9b0a7]">Full result (JSON)</summary>
+          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words text-[0.78rem] text-[#d5d8d4]">{JSON.stringify(output, null, 2)}</pre>
         </details>
       ) : null}
     </div>
@@ -173,7 +173,7 @@ export function RunForm({ slug, schema }) {
     <div className="grid gap-6 lg:grid-cols-2">
       <form onSubmit={onSubmit} noValidate className="card space-y-4 p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-white">Inputs</h2>
-        {entries.length === 0 ? <p className="text-[0.88rem] text-[#9aa8bd]">This agent needs no inputs. Press Run.</p> : null}
+        {entries.length === 0 ? <p className="text-[0.88rem] text-[#a9b0a7]">This agent needs no inputs. Press Run.</p> : null}
         {entries.map(([key, prop]) => {
           const widget = widgetFor(prop);
           const id = `in-${key}`;
@@ -184,8 +184,8 @@ export function RunForm({ slug, schema }) {
           return (
             <div key={key}>
               {widget === "checkbox" ? (
-                <label className="flex items-center gap-2.5 text-[0.88rem] text-[#cbd5e1]">
-                  <input type="checkbox" {...common} checked={Boolean(values[key])} onChange={(e) => set(key, e.target.checked)} className="h-4 w-4 accent-[#7c5cff]" />
+                <label className="flex items-center gap-2.5 text-[0.88rem] text-[#d5d8d4]">
+                  <input type="checkbox" {...common} checked={Boolean(values[key])} onChange={(e) => set(key, e.target.checked)} className="h-4 w-4 accent-[#4dfd21]" />
                   {label}
                 </label>
               ) : (
@@ -207,8 +207,8 @@ export function RunForm({ slug, schema }) {
               {widget === "multi" ? (
                 <div role="group" aria-labelledby={id} className="flex flex-wrap gap-3">
                   {prop.items.enum.map((option) => (
-                    <label key={option} className="flex items-center gap-2 text-[0.86rem] text-[#cbd5e1]">
-                      <input type="checkbox" disabled={busy} checked={values[key].includes(option)} onChange={(e) => set(key, e.target.checked ? [...values[key], option] : values[key].filter((item) => item !== option))} className="h-4 w-4 accent-[#7c5cff]" />
+                    <label key={option} className="flex items-center gap-2 text-[0.86rem] text-[#d5d8d4]">
+                      <input type="checkbox" disabled={busy} checked={values[key].includes(option)} onChange={(e) => set(key, e.target.checked ? [...values[key], option] : values[key].filter((item) => item !== option))} className="h-4 w-4 accent-[#4dfd21]" />
                       {option}
                     </label>
                   ))}
@@ -232,7 +232,7 @@ export function RunForm({ slug, schema }) {
                 />
               ) : null}
               {prop.description && !errors[key] ? (
-                <p id={`${id}-help`} className="mt-1 text-[0.74rem] text-[#7d8ca3]">
+                <p id={`${id}-help`} className="mt-1 text-[0.74rem] text-[#8c968a]">
                   {prop.description}
                 </p>
               ) : null}
@@ -260,14 +260,14 @@ export function RunForm({ slug, schema }) {
           ) : null}
         </div>
         <div className="mt-4">
-          {phase === "idle" ? <p className="text-[0.9rem] text-[#7d8ca3]">Fill in the inputs and press Run. The result shows here.</p> : null}
+          {phase === "idle" ? <p className="text-[0.9rem] text-[#8c968a]">Fill in the inputs and press Run. The result shows here.</p> : null}
           {phase === "running" ? (
-            <p className="inline-flex items-center gap-2 text-[0.9rem] text-[#c2b4ff]">
+            <p className="inline-flex items-center gap-2 text-[0.9rem] text-[#8ffb74]">
               <Loader2 size={16} className="animate-spin" aria-hidden /> The agent is working…
             </p>
           ) : null}
           {phase === "waiting" ? (
-            <p className="inline-flex items-center gap-2 text-[0.9rem] text-[#c2b4ff]">
+            <p className="inline-flex items-center gap-2 text-[0.9rem] text-[#8ffb74]">
               <Loader2 size={16} className="animate-spin" aria-hidden /> This agent takes a little longer. You can keep this page open or check your run history later.
             </p>
           ) : null}

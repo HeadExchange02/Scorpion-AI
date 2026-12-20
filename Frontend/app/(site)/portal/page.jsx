@@ -24,7 +24,7 @@ export default async function MyAgentsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">My agents</h1>
-          <p className="mt-2 text-[0.92rem] text-[#9aa8bd]">The agents you have bought. Open one to run it.</p>
+          <p className="mt-2 text-[0.92rem] text-[#a9b0a7]">The agents you have bought. Open one to run it.</p>
         </div>
         <ButtonLink href="/agents" variant="secondary">
           Browse agents
@@ -50,12 +50,12 @@ export default async function MyAgentsPage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="truncate text-lg font-semibold text-white">{item.agent.name}</h2>
-                  <p className="mt-1 line-clamp-2 text-[0.86rem] text-[#9aa8bd]">{t(item.agent.tagline)}</p>
+                  <p className="mt-1 line-clamp-2 text-[0.86rem] text-[#a9b0a7]">{t(item.agent.tagline)}</p>
                 </div>
                 <Badge tone={state.tone}>{state.label}</Badge>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.8rem] text-[#93a1b5]">
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.8rem] text-[#a1a99f]">
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarClock size={13} aria-hidden />
                   {item.expiresAt ? `${item.state === "expired" ? "Expired" : "Expires"} ${formatDate(item.expiresAt)}` : "No expiry date"}

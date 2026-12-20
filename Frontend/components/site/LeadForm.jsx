@@ -24,15 +24,18 @@ function check(values) {
   return errors;
 }
 
-export function LeadForm({ services, agents, defaultAgentSlug = "", defaultService = "", source = "contact", contactEmail = "" }) {
+export function LeadForm({ services, agents, defaultAgentSlug = "", defaultService = "", source = "contact", contactEmail = "", defaultMessage = "" }) {
   const mountedAt = useRef(0);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
   const [captchaToken, setCaptchaToken] = useState("");
+  // Until the script is running, a submit would be a plain GET that puts the answers in the URL.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     mountedAt.current = Date.now();
+    setReady(true);
     window.onScorpionTurnstile = (token) => setCaptchaToken(token);
     return () => {
       delete window.onScorpionTurnstile;
@@ -101,10 +104,10 @@ export function LeadForm({ services, agents, defaultAgentSlug = "", defaultServi
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(16,185,129,0.16)] text-[#6ee7b7]">
           <CheckCircle2 size={20} aria-hidden />
         </span>
-        <h3 className="text-lg font-semibold text-white">Enquiry received. We will reply within one business day.</h3>
-        <p className="text-sm leading-relaxed text-[#9aa8bd]">A copy has been stored in the Scorpion AI lead inbox.</p>
+        <h3 className="text-lg font-semibold text-white">Request received. We will reply within one business day.</h3>
+        <p className="text-sm leading-relaxed text-[#a9b0a7]">We have your details and will write to your email.</p>
         {contactEmail ? (
-          <a href={`mailto:${contactEmail}`} className="text-sm font-medium text-[#c2b4ff] hover:text-white">
+          <a href={`mailto:${contactEmail}`} className="text-sm font-medium text-[#8ffb74] hover:text-white">
             {contactEmail}
           </a>
         ) : null}
@@ -122,7 +125,7 @@ export function LeadForm({ services, agents, defaultAgentSlug = "", defaultServi
       </div>
 
       {status === "error" && message ? (
-        <div role="alert" className="mb-5 flex items-start gap-2 rounded-xl border border-[rgba(248,113,113,0.35)] bg-[rgba(248,113,113,0.08)] p-3 text-[0.84rem] text-[#fecaca]">
+        <div role="alert" className="mb-5 flex items-start gap-2 rounded-xl border border-[rgba(248,113,113,0.35)] bg-[rgba(248,113,113,0.08)] p-3 text-[1rem] text-[#fecaca]">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden />
           <span>{message}</span>
         </div>
@@ -170,22 +173,22 @@ export function LeadForm({ services, agents, defaultAgentSlug = "", defaultServi
             ))}
           </select>
         </Field>
-        <Field label="What should the system do?" htmlFor="message" hint="Share the workflow, the tools you use, and the outcome you want." error={errors.message} full>
-          <textarea id="message" name="message" required rows={5} maxLength={4000} className="field resize-y" aria-invalid={Boolean(errors.message)} />
+        <Field label="What work should the agent do?" htmlFor="message" hint="Share the workflow, the tools you use, and the outcome you want." error={errors.message} full>
+          <textarea id="message" defaultValue={defaultMessage} name="message" required rows={5} maxLength={4000} className="field resize-y" aria-invalid={Boolean(errors.message)} />
         </Field>
       </div>
 
-      <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[0.8rem] leading-relaxed text-[#9aa8bd]">
-        <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-transparent accent-[#7c5cff]" />
+      <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[1rem] leading-relaxed text-[#a9b0a7]">
+        <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-transparent accent-[#4dfd21]" />
         <span>
           I agree to be contacted about this enquiry and accept the{" "}
-          <a href="/privacy" className="text-[#c2b4ff] underline decoration-[rgba(164,140,255,0.4)]">
+          <a href="/privacy" className="text-[#8ffb74] underline decoration-[rgba(143,251,116,0.4)]">
             privacy notice
           </a>
           .
         </span>
       </label>
-      {errors.consent ? <p className="mt-1 text-[0.78rem] text-[#fca5a5]">{errors.consent}</p> : null}
+      {errors.consent ? <p className="mt-1 text-[0.95rem] text-[#fca5a5]">{errors.consent}</p> : null}
 
       {TURNSTILE_KEY ? (
         <>
@@ -194,14 +197,14 @@ export function LeadForm({ services, agents, defaultAgentSlug = "", defaultServi
         </>
       ) : null}
 
-      <button type="submit" disabled={pending} className="btn btn-primary mt-5 w-full sm:w-auto">
+      <button type="submit" disabled={pending || !ready} className="btn btn-primary mt-5 w-full sm:w-auto">
         {pending ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />}
-        {pending ? "Sending…" : "Send enquiry"}
+        {pending ? "Sending…" : "Send request"}
       </button>
 
-      <p className="mt-3 flex items-center gap-1.5 text-[0.72rem] text-[#6f7d92]">
+      <p className="mt-3 flex items-center gap-1.5 text-[0.95rem] text-[#7c877a]">
         <ShieldCheck size={13} aria-hidden />
-        Spam protection and rate limiting active. Your details are never sold.
+        Your details are never sold.
       </p>
     </form>
   );
@@ -214,8 +217,8 @@ function Field({ label, htmlFor, hint, error, children, full = false }) {
         {label}
       </label>
       {children}
-      {hint ? <p className="mt-1 text-[0.72rem] text-[#6f7d92]">{hint}</p> : null}
-      {error ? <p className="mt-1 text-[0.78rem] text-[#fca5a5]">{error}</p> : null}
+      {hint ? <p className="mt-1 text-[0.95rem] text-[#7c877a]">{hint}</p> : null}
+      {error ? <p className="mt-1 text-[0.95rem] text-[#fca5a5]">{error}</p> : null}
     </div>
   );
 }

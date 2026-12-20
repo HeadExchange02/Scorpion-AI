@@ -1,3 +1,4 @@
+import { Jost } from "next/font/google";
 import "./globals.css";
 import { getSettings } from "@/lib/content";
 import { siteUrl, t } from "@/lib/format";
@@ -19,16 +20,14 @@ export async function generateMetadata() {
   };
 }
 
-export const viewport = { themeColor: "#05070f" };
+/* Jost is drawn on the same geometric skeleton as the lettering in the scorpion logo. */
+const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
+
+export const viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-      </head>
+    <html lang="en" className={jost.variable} data-scroll-behavior="smooth">
       <body className="antialiased">{children}</body>
     </html>
   );

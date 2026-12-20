@@ -12,11 +12,11 @@ export function Hero({ section }) {
   return (
     <section className="relative overflow-hidden">
       <div aria-hidden className="circuit-grid absolute inset-0" />
-      <div aria-hidden className="absolute -top-32 left-1/2 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-[rgba(124,92,255,0.22)] blur-[110px]" />
+      <div aria-hidden className="absolute -top-32 left-1/2 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-[rgba(77,253,33,0.22)] blur-[110px]" />
       <Container className="relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
         <div>
           {eyebrow ? (
-            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(164,140,255,0.34)] bg-[rgba(124,92,255,0.12)] px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#c9bcff]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(143,251,116,0.34)] bg-[rgba(77,253,33,0.12)] px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8ffb74]">
               <Sparkles size={12} aria-hidden />
               {eyebrow}
             </span>
@@ -25,14 +25,14 @@ export function Hero({ section }) {
           <h1 className="mt-6 text-balance text-[clamp(2.3rem,5.4vw,3.9rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
             {remainder ? (
               <>
-                <span className="text-[#f7f9fd]">{first}.</span> <span className="text-gradient">{remainder}</span>
+                <span className="text-[#fafafa]">{first}.</span> <span className="text-gradient">{remainder}</span>
               </>
             ) : (
               <span className="text-gradient">{heading}</span>
             )}
           </h1>
 
-          <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-[#a3b0c4] sm:text-[1.06rem]">{t(section.body)}</p>
+          <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-[#b1b7b0] sm:text-[1.06rem]">{t(section.body)}</p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <ButtonLink href={section.primaryCta?.href || "/contact"} className="!px-5 !py-3">
@@ -49,7 +49,7 @@ export function Hero({ section }) {
             <TrustItem icon={<Globe2 size={14} aria-hidden />} label="Remote-first delivery" />
           </div>
 
-          {note ? <p className="mt-5 max-w-xl text-[0.75rem] leading-relaxed text-[#6f7d92]">{note}</p> : null}
+          {note ? <p className="mt-5 max-w-xl text-[0.75rem] leading-relaxed text-[#7c877a]">{note}</p> : null}
         </div>
 
         <HeroConsole />
@@ -60,8 +60,8 @@ export function Hero({ section }) {
 
 function TrustItem({ icon, label }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2 text-[0.74rem] text-[#a9b6c9]">
-      <span className="text-[#a48cff]" aria-hidden>
+    <div className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2 text-[0.74rem] text-[#b7bcb6]">
+      <span className="text-[#8ffb74]" aria-hidden>
         {icon}
       </span>
       {label}
@@ -79,16 +79,16 @@ const STEPS = [
 function HeroConsole() {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_70%_20%,rgba(124,92,255,0.28),transparent_65%)] blur-2xl" />
+      <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_70%_20%,rgba(77,253,33,0.28),transparent_65%)] blur-2xl" />
       <div className="card relative overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[rgba(164,140,255,0.32)] bg-[rgba(124,92,255,0.16)] text-[#c9bcff]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[rgba(143,251,116,0.32)] bg-[rgba(77,253,33,0.16)] text-[#8ffb74]">
               <Bot size={14} aria-hidden />
             </span>
             <div>
               <p className="text-[0.78rem] font-semibold text-white">Scorpion Core</p>
-              <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[#6f7d92]">Interface concept</p>
+              <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[#7c877a]">Interface concept</p>
             </div>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,211,153,0.3)] bg-[rgba(16,185,129,0.1)] px-2 py-0.5 text-[0.62rem] font-semibold text-[#86efac]">
@@ -99,37 +99,37 @@ function HeroConsole() {
 
         <div className="space-y-2.5 p-4">
           {STEPS.map((step, index) => (
-            <div key={step.title} className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[rgba(5,8,18,0.55)] p-3">
+            <div key={step.title} className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[rgba(7,8,7,0.55)] p-3">
               <span
                 className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[0.65rem] font-semibold ${
-                  step.done ? "border-[rgba(52,211,153,0.35)] bg-[rgba(16,185,129,0.14)] text-[#6ee7b7]" : "border-[rgba(164,140,255,0.35)] bg-[rgba(124,92,255,0.14)] text-[#c9bcff]"
+                  step.done ? "border-[rgba(52,211,153,0.35)] bg-[rgba(16,185,129,0.14)] text-[#6ee7b7]" : "border-[rgba(143,251,116,0.35)] bg-[rgba(77,253,33,0.14)] text-[#8ffb74]"
                 }`}
               >
                 {step.done ? <Check size={12} aria-hidden /> : index + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[0.8rem] font-medium text-[#e8edf5]">{step.title}</p>
-                <p className="mt-0.5 text-[0.7rem] leading-relaxed text-[#7d8ca3]">{step.meta}</p>
+                <p className="text-[0.8rem] font-medium text-[#eeefee]">{step.title}</p>
+                <p className="mt-0.5 text-[0.7rem] leading-relaxed text-[#8c968a]">{step.meta}</p>
               </div>
-              <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide ${step.done ? "border-[rgba(52,211,153,0.25)] text-[#6ee7b7]" : "border-[rgba(148,163,184,0.24)] text-[#93a1b5]"}`}>{step.state}</span>
+              <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide ${step.done ? "border-[rgba(52,211,153,0.25)] text-[#6ee7b7]" : "border-[rgba(163,170,162,0.24)] text-[#a1a99f]"}`}>{step.state}</span>
             </div>
           ))}
 
           <div className="grid grid-cols-2 gap-2.5 pt-1">
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#6f7d92]">Human control</p>
-              <p className="mt-1 text-[0.78rem] font-medium text-[#dbe3ef]">Outbound needs approval</p>
+              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#7c877a]">Human control</p>
+              <p className="mt-1 text-[0.78rem] font-medium text-[#e4e6e4]">Outbound needs approval</p>
             </div>
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#6f7d92]">Evidence</p>
-              <p className="mt-1 text-[0.78rem] font-medium text-[#dbe3ef]">Every step logged</p>
+              <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#7c877a]">Evidence</p>
+              <p className="mt-1 text-[0.78rem] font-medium text-[#e4e6e4]">Every step logged</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="absolute -bottom-4 -left-3 hidden rounded-xl border border-[rgba(164,140,255,0.32)] bg-[#0b1022]/95 px-3 py-2 shadow-xl backdrop-blur sm:block">
-        <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#8b9ab1]">Available now</p>
+      <div className="absolute -bottom-4 -left-3 hidden rounded-xl border border-[rgba(143,251,116,0.32)] bg-[#0d0f0d]/95 px-3 py-2 shadow-xl backdrop-blur sm:block">
+        <p className="text-[0.62rem] uppercase tracking-[0.12em] text-[#9ba399]">Available now</p>
         <p className="text-[0.78rem] font-semibold text-white">Scorpion Core</p>
       </div>
     </div>
